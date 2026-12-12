@@ -1,0 +1,4 @@
+# Install only after verifying the dedicated personal-account principal.
+[credentials]
+shared_credential_profile = "finalfm-ops"
+shared_credential_file = "/etc/finalfm/aws-credentials"

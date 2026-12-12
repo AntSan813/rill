@@ -1,0 +1,45 @@
+.analytics-panel { min-width: 0; }
+.analytics-period { display: flex; flex-direction: column; gap: 7px; flex-shrink: 0; font-size: 11px; color: var(--muted-foreground); }
+.analytics-period select { width: auto; flex-shrink: 0; min-height: 40px; height: 40px; padding: 8px 12px; font-size: 13px; }
+.analytics-total-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.analytics-section { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--border); min-width: 0; }
+.analytics-section-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.analytics-trends { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 26px; margin: 20px 0 8px; }
+.analytics-trends figure { min-width: 0; }
+.analytics-trends figcaption { font-size: 12px; margin-bottom: 16px; }
+.analytics-trends svg { display: block; width: 100%; height: 100px; border-bottom: 1px solid var(--border); }
+.analytics-bar-audience { fill: var(--chart-2); }
+.analytics-bar-minutes { fill: var(--chart-1); }
+.analytics-axis { display: flex; justify-content: space-between; gap: 12px; font-size: 10px; color: var(--muted-foreground); margin-top: 9px; }
+.analytics-details-toggle { display: inline-block; font-size: 11px; color: var(--muted-foreground); text-decoration: underline; text-underline-offset: 4px; min-height: 40px; padding: 6px 0; }
+.analytics-table-scroll { width: 100%; min-width: 0; max-height: 370px; overflow: auto; margin-top: 14px; border: 1px solid var(--border); border-radius: 7px; }
+.analytics-table-scroll table { width: 100%; border-collapse: collapse; font-size: 11px; line-height: 1.8; }
+.analytics-table-scroll caption { padding: 12px 14px; text-align: left; color: var(--muted-foreground); font-size: 10px; }
+.analytics-table-scroll th, .analytics-table-scroll td { text-align: right; vertical-align: top; padding: 10px 14px; border-top: 1px solid var(--border); }
+.analytics-table-scroll th:first-child { text-align: left; }
+.analytics-table-scroll thead th { white-space: nowrap; color: var(--muted-foreground); font-weight: 500; background: var(--muted); }
+.analytics-table-scroll tbody th { font-weight: 450; min-width: 190px; max-width: 310px; overflow-wrap: anywhere; }
+.analytics-table-scroll tbody th strong { font-weight: 550; }
+.analytics-table-scroll th small, .analytics-table-scroll th code { display: block; font-size: 10px; color: var(--muted-foreground); margin-top: 5px; }
+.analytics-table-scroll summary { color: var(--muted-foreground); font-size: 10px; cursor: pointer; }
+.analytics-inline-metrics { display: flex; gap: 18px 28px; flex-wrap: wrap; margin-top: 18px; }
+.analytics-inline-metrics > div { min-width: 75px; }
+.analytics-inline-metrics dt { font-size: 11px; line-height: 1.8; color: var(--muted-foreground); }
+.analytics-inline-metrics dd { font: 700 21px/1.5 var(--font-heading); }
+.analytics-current-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px; margin-top: 16px; }
+.analytics-current-grid dl > div { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; border-top: 1px solid var(--border); padding: 9px 0; font-size: 11px; line-height: 1.8; }
+.analytics-current-grid dt { color: var(--muted-foreground); }
+.analytics-current-grid dd { text-align: right; overflow-wrap: anywhere; }
+.analytics-reference-links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 18px; font-size: 11px; color: var(--muted-foreground); }
+.analytics-reference-links a { text-decoration: underline; text-underline-offset: 4px; }
+.analytics-definitions { margin-top: 12px; font-size: 11px; line-height: 1.8; color: var(--muted-foreground); }
+.analytics-definitions summary { cursor: pointer; min-height: 36px; padding: 7px 0; }
+.analytics-definitions .feedback-help { margin-top: 5px; }
+@media (max-width: 1000px) { .analytics-total-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 640px) {
+  .analytics-trends, .analytics-current-grid { grid-template-columns: minmax(0,1fr); gap: 24px; }
+  .analytics-total-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px 12px; }
+  .analytics-total-grid > div { padding-left: 11px; }
+  .analytics-total-grid dd { font-size: 28px; }
+  .analytics-table-scroll th, .analytics-table-scroll td { padding: 9px 10px; }
+}

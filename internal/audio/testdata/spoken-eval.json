@@ -1,0 +1,373 @@
+[
+  {
+    "id": "number-01",
+    "original": "It's called OpenEvidence, a Miami startup founded in 2022 by Daniel Nadler, and it's now valued at $15 billion.",
+    "normalized": "It's called OpenEvidence, a Miami startup founded in 2022 by Daniel Nadler, and it's now valued at fifteen billion dollars.",
+    "expected": [
+      {
+        "value": "15000000000",
+        "unit": "USD"
+      }
+    ],
+    "source": "production sentence 63: confirmed OpenEvidence regression"
+  },
+  {
+    "id": "number-02",
+    "original": "The reported figure is $1.5 billion.",
+    "normalized": "The reported figure is one point five billion dollars.",
+    "expected": [
+      {
+        "value": "1500000000",
+        "unit": "USD"
+      }
+    ]
+  },
+  {
+    "id": "number-03",
+    "original": "The reported figure is $80B.",
+    "normalized": "The reported figure is eighty billion dollars.",
+    "expected": [
+      {
+        "value": "80000000000",
+        "unit": "USD"
+      }
+    ]
+  },
+  {
+    "id": "number-04",
+    "original": "The reported figure is $1.25T.",
+    "normalized": "The reported figure is one point two five trillion dollars.",
+    "expected": [
+      {
+        "value": "1250000000000",
+        "unit": "USD"
+      }
+    ]
+  },
+  {
+    "id": "number-05",
+    "original": "The reported figure is $250 million.",
+    "normalized": "The reported figure is two hundred fifty million dollars.",
+    "expected": [
+      {
+        "value": "250000000",
+        "unit": "USD"
+      }
+    ]
+  },
+  {
+    "id": "number-06",
+    "original": "The reported figure is $100.",
+    "normalized": "The reported figure is one hundred dollars.",
+    "expected": [
+      {
+        "value": "100",
+        "unit": "USD"
+      }
+    ]
+  },
+  {
+    "id": "number-07",
+    "original": "The reported figure is $4.99.",
+    "normalized": "The reported figure is four dollars and ninety-nine cents.",
+    "expected": [
+      {
+        "value": "4.99",
+        "unit": "USD"
+      }
+    ]
+  },
+  {
+    "id": "number-08",
+    "original": "The reported figure is €2bn.",
+    "normalized": "The reported figure is two billion euros.",
+    "expected": [
+      {
+        "value": "2000000000",
+        "unit": "EUR"
+      }
+    ]
+  },
+  {
+    "id": "number-09",
+    "original": "The reported figure is £300.",
+    "normalized": "The reported figure is three hundred pounds.",
+    "expected": [
+      {
+        "value": "300",
+        "unit": "GBP"
+      }
+    ]
+  },
+  {
+    "id": "number-10",
+    "original": "The reported figure is US$15 billion.",
+    "normalized": "The reported figure is fifteen billion dollars.",
+    "expected": [
+      {
+        "value": "15000000000",
+        "unit": "USD"
+      }
+    ]
+  },
+  {
+    "id": "number-11",
+    "original": "The reported figure is $1.",
+    "normalized": "The reported figure is one dollar.",
+    "expected": [
+      {
+        "value": "1",
+        "unit": "USD"
+      }
+    ]
+  },
+  {
+    "id": "number-12",
+    "original": "The reported figure is $0.01.",
+    "normalized": "The reported figure is one cent.",
+    "expected": [
+      {
+        "value": "0.01",
+        "unit": "USD"
+      }
+    ]
+  },
+  {
+    "id": "number-13",
+    "original": "The reported figure is $1,234.",
+    "normalized": "The reported figure is one thousand two hundred thirty-four dollars.",
+    "expected": [
+      {
+        "value": "1234",
+        "unit": "USD"
+      }
+    ]
+  },
+  {
+    "id": "number-14",
+    "original": "The reported figures are $2k, then $2K.",
+    "normalized": "The reported figures are two thousand dollars, then two thousand dollars.",
+    "expected": [
+      {
+        "value": "2000",
+        "unit": "USD"
+      },
+      {
+        "value": "2000",
+        "unit": "USD"
+      }
+    ]
+  },
+  {
+    "id": "number-15",
+    "original": "The reported figures are $2m, then $2M, then $2mn.",
+    "normalized": "The reported figures are two million dollars, then two million dollars, then two million dollars.",
+    "expected": [
+      {
+        "value": "2000000",
+        "unit": "USD"
+      },
+      {
+        "value": "2000000",
+        "unit": "USD"
+      },
+      {
+        "value": "2000000",
+        "unit": "USD"
+      }
+    ]
+  },
+  {
+    "id": "number-16",
+    "original": "The reported figures are $2b, then $2B, then $2bn.",
+    "normalized": "The reported figures are two billion dollars, then two billion dollars, then two billion dollars.",
+    "expected": [
+      {
+        "value": "2000000000",
+        "unit": "USD"
+      },
+      {
+        "value": "2000000000",
+        "unit": "USD"
+      },
+      {
+        "value": "2000000000",
+        "unit": "USD"
+      }
+    ]
+  },
+  {
+    "id": "number-17",
+    "original": "The reported figures are $2tn, then $2T.",
+    "normalized": "The reported figures are two trillion dollars, then two trillion dollars.",
+    "expected": [
+      {
+        "value": "2000000000000",
+        "unit": "USD"
+      },
+      {
+        "value": "2000000000000",
+        "unit": "USD"
+      }
+    ]
+  },
+  {
+    "id": "number-18",
+    "original": "The reported figure is $1 thousand.",
+    "normalized": "The reported figure is one thousand dollars.",
+    "expected": [
+      {
+        "value": "1000",
+        "unit": "USD"
+      }
+    ]
+  },
+  {
+    "id": "number-19",
+    "original": "The reported figure is $1 million.",
+    "normalized": "The reported figure is one million dollars.",
+    "expected": [
+      {
+        "value": "1000000",
+        "unit": "USD"
+      }
+    ]
+  },
+  {
+    "id": "number-20",
+    "original": "The reported figure is $1 trillion.",
+    "normalized": "The reported figure is one trillion dollars.",
+    "expected": [
+      {
+        "value": "1000000000000",
+        "unit": "USD"
+      }
+    ]
+  },
+  {
+    "id": "number-21",
+    "original": "The reported figure is $400 to $500 million.",
+    "normalized": "The reported figure is four hundred to five hundred million dollars.",
+    "expected": [
+      {
+        "value": "400000000",
+        "unit": "USD"
+      },
+      {
+        "value": "500000000",
+        "unit": "USD"
+      }
+    ]
+  },
+  {
+    "id": "number-22",
+    "original": "The reported figure is $400–$500 million.",
+    "normalized": "The reported figure is four hundred to five hundred million dollars.",
+    "expected": [
+      {
+        "value": "400000000",
+        "unit": "USD"
+      },
+      {
+        "value": "500000000",
+        "unit": "USD"
+      }
+    ]
+  },
+  {
+    "id": "number-23",
+    "original": "The reported figure is $400-500 million.",
+    "normalized": "The reported figure is four hundred to five hundred million dollars.",
+    "expected": [
+      {
+        "value": "400000000",
+        "unit": "USD"
+      },
+      {
+        "value": "500000000",
+        "unit": "USD"
+      }
+    ]
+  },
+  {
+    "id": "number-24",
+    "original": "The reported figure is 3.7%.",
+    "normalized": "The reported figure is three point seven percent.",
+    "expected": [
+      {
+        "value": "3.7",
+        "unit": "percent"
+      }
+    ]
+  },
+  {
+    "id": "number-25",
+    "original": "The reported figure is 90%.",
+    "normalized": "The reported figure is ninety percent.",
+    "expected": [
+      {
+        "value": "90",
+        "unit": "percent"
+      }
+    ]
+  },
+  {
+    "id": "number-26",
+    "original": "The reported figure is 3.7 percent.",
+    "normalized": "The reported figure is three point seven percent.",
+    "expected": [
+      {
+        "value": "3.7",
+        "unit": "percent"
+      }
+    ]
+  },
+  {
+    "id": "number-27",
+    "original": "The reported figure is $1.05 million.",
+    "normalized": "The reported figure is one point zero five million dollars.",
+    "expected": [
+      {
+        "value": "1050000",
+        "unit": "USD"
+      }
+    ]
+  },
+  {
+    "id": "number-28",
+    "original": "The reported figure is €2.50.",
+    "normalized": "The reported figure is two euros and fifty cents.",
+    "expected": [
+      {
+        "value": "2.50",
+        "unit": "EUR"
+      }
+    ]
+  },
+  {
+    "id": "number-29",
+    "original": "The reported figure is £1.01.",
+    "normalized": "The reported figure is one pound and one penny.",
+    "expected": [
+      {
+        "value": "1.01",
+        "unit": "GBP"
+      }
+    ]
+  },
+  {
+    "id": "number-30",
+    "original": "The reported figures are $1.50 billion, then $0.44.",
+    "normalized": "The reported figures are one point five zero billion dollars, then forty-four cents.",
+    "expected": [
+      {
+        "value": "1500000000",
+        "unit": "USD"
+      },
+      {
+        "value": "0.44",
+        "unit": "USD"
+      }
+    ]
+  }
+]

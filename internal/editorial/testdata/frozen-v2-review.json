@@ -1,0 +1,57 @@
+{
+  "Task": "editorial_review",
+  "Instructions": "Frozen review instructions.",
+  "Input": {
+    "brief": {
+      "channel": {},
+      "story": {
+        "id": "frozen-story",
+        "sources": [
+          {
+            "excerpt": "Frozen reporting.",
+            "id": "report-a"
+          }
+        ]
+      }
+    },
+    "dialogue": {
+      "format": "two_host",
+      "turns": [
+        {
+          "host_id": "mara",
+          "text": "Frozen reporting.",
+          "kind": "fact",
+          "source_ids": [
+            "report-a"
+          ]
+        },
+        {
+          "host_id": "jules",
+          "text": "The outcome remains uncertain.",
+          "kind": "commentary",
+          "source_ids": []
+        }
+      ]
+    }
+  },
+  "Schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "approved",
+      "issues"
+    ],
+    "properties": {
+      "approved": {
+        "type": "boolean"
+      },
+      "issues": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "MaxOutputTokens": 0
+}

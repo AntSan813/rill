@@ -1,0 +1,11 @@
+CREATE INDEX lineage_story_reports ON story_reports(story_id,report_id);
+CREATE INDEX lineage_source_report ON source_reports(report_id,source_id);
+CREATE INDEX lineage_fetch_report ON fetch_reports(report_id,fetch_id);
+CREATE INDEX lineage_story_segments ON segments(story_id,id);
+CREATE INDEX lineage_segment_shows ON show_segments(segment_id,show_id);
+CREATE INDEX lineage_station_shows ON shows(channel_id,created_at);
+CREATE INDEX lineage_segment_coverage ON station_segment_coverage(segment_id,station_id);
+CREATE INDEX lineage_judgment_story ON story_judgments(story_id);
+CREATE INDEX lineage_completion_segment ON listener_completion_facts(segment_id,listener_id);
+CREATE INDEX lineage_history_segment ON listener_history(segment_id,listener_id);
+CREATE INDEX lineage_time_segment ON listener_segment_time(segment_id,listener_id,session_id);

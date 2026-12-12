@@ -1,0 +1,89 @@
+/* The Listen pages: a playable card per station, and each station's page with the story on air and its stories. */
+.listen-directory, .listen-station { min-height: calc(100dvh - 170px); padding: 48px 0 80px; }
+.listen-intro { max-width: 760px; margin-bottom: 40px; }
+.listen-intro h1, .listen-station-head h1 { font: 760 clamp(44px, 6vw, 84px)/.92 var(--font-heading); font-variation-settings: "wdth" 84; letter-spacing: -.05em; text-wrap: balance; overflow-wrap: anywhere; }
+.listen-intro p, .listen-station-head p { max-width: 52ch; margin-top: 18px; color: var(--muted-foreground); font-size: 18px; line-height: 1.55; }
+
+/* Station cards */
+.listen-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 0; margin: 0; list-style: none; }
+.listen-card { display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr); gap: 22px; align-items: start; padding: 16px; border-radius: var(--radius-sheet); background: var(--card); box-shadow: var(--card-edge); transition: box-shadow var(--motion-standard); }
+.listen-card[data-playing] { box-shadow: var(--card-edge), 0 0 0 2px var(--primary); }
+.listen-card-art { display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; border-radius: 20px; background: radial-gradient(120% 100% at 50% 0%, color-mix(in srgb, var(--artwork-tint) 22%, var(--surface-raised)), var(--surface-raised)); }
+.listen-card-art .style-preview { width: 86%; }
+.listen-card-art .style-preview > .player-stage { width: 100%; }
+.listen-card-body { display: grid; gap: 8px; min-width: 0; padding: 6px 4px 4px 0; }
+.listen-card-body h2 a { display: inline-flex; align-items: center; gap: 8px; color: var(--foreground); font: 720 26px/1.1 var(--font-heading); letter-spacing: -.03em; text-decoration: none; }
+.listen-card-body h2 a svg { color: var(--primary); }
+.listen-card-body h2 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.listen-card-body > p { color: var(--muted-foreground); font-size: 15px; line-height: 1.5; }
+.listen-card-body > small { color: var(--muted-foreground); font-size: 13px; }
+.listen-card-body ol, .listen-list ol { display: grid; gap: 4px; padding: 0; margin: 6px 0 0; list-style: none; }
+.listen-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 8px; }
+.listen-card-actions [data-slot="button"] { border-radius: 999px; }
+.listen-card-now { display: grid; gap: 6px; min-width: 0; flex: 1; overflow: hidden; color: var(--muted-foreground); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.listen-card-now i { position: relative; display: block; height: 3px; overflow: hidden; border-radius: 3px; background: var(--border); }
+.listen-card-now i::after { content: ""; position: absolute; inset: 0; background: var(--primary); transform-origin: left; transform: scaleX(var(--progress, 0)); }
+
+/* Story rows, on cards and on the station page */
+:is(.listen-card-body, .listen-list) li button { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; padding: 8px 10px 8px 8px; border-radius: 12px; text-align: left; transition: background var(--motion-quick); }
+:is(.listen-card-body, .listen-list) li button:hover, :is(.listen-card-body, .listen-list) li button[aria-current] { background: var(--surface-raised); }
+:is(.listen-card-body, .listen-list) li button > svg { color: var(--primary); }
+:is(.listen-card-body, .listen-list) li strong { display: -webkit-box; overflow: hidden; font-size: 14px; font-weight: 600; line-height: 1.35; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+:is(.listen-card-body, .listen-list) li small { display: block; margin-top: 3px; color: var(--muted-foreground); font-size: 12px; }
+.listen-thumb { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: radial-gradient(circle at 35% 30%, var(--card-mid), var(--card-deep)); }
+.listen-playing { display: flex; align-items: flex-end; gap: 2px; width: 14px; height: 14px; }
+.listen-playing i { flex: 1; height: 40%; border-radius: 1px; background: var(--primary); }
+.listen-playing[data-on] i { animation: listen-bars 900ms ease-in-out infinite; }
+.listen-playing[data-on] i:nth-child(2) { animation-delay: -300ms; }
+.listen-playing[data-on] i:nth-child(3) { animation-delay: -600ms; }
+@keyframes listen-bars { 50% { height: 100%; } }
+@media (prefers-reduced-motion: reduce) { .listen-playing[data-on] i { animation: none; height: 70%; } }
+
+/* Station page */
+.listen-station > .public-text-link { margin-bottom: 26px; }
+.listen-station-head { margin-bottom: 36px; }
+.listen-station-head small, .listen-now-status { display: block; color: var(--primary); font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.listen-station-head small { margin-bottom: 12px; }
+/* The story list sits beside the player and its transcript; phones put it straight after the player. */
+.listen-station-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); grid-template-rows: auto 1fr; grid-template-areas: "now list" "evidence list"; gap: 0 32px; align-items: start; }
+.listen-station-layout > :is(.listen-now, .public-message, .public-loading) { grid-area: now; }
+.listen-evidence { grid-area: evidence; min-width: 0; padding: 4px 24px 0; }
+.listen-list { grid-area: list; }
+.listen-now { min-width: 0; padding: 24px; border-radius: var(--radius-sheet); background: var(--card); box-shadow: var(--card-edge); }
+.listen-now-top { display: grid; grid-template-columns: minmax(140px, 200px) minmax(0, 1fr); gap: 24px; align-items: center; }
+.listen-now-stage { display: grid; place-items: center; aspect-ratio: 1; border-radius: 20px; background: var(--surface-raised); }
+.listen-now-stage .style-preview { width: 88%; }
+.listen-now-stage .style-preview > .player-stage { width: 100%; }
+.listen-now-body { display: grid; gap: 10px; min-width: 0; }
+.listen-now-body h2 { font: 720 clamp(24px, 2.4vw, 34px)/1.12 var(--font-heading); letter-spacing: -.03em; overflow-wrap: anywhere; }
+.listen-now-body p { color: var(--muted-foreground); font-size: 15px; line-height: 1.6; }
+.listen-now-body small { color: var(--muted-foreground); font-size: 13px; }
+.listen-transport { display: flex; align-items: center; gap: 16px; margin: 24px 0 18px; }
+.listen-transport input { flex: 1; min-width: 0; height: 16px; margin: 0; accent-color: var(--primary); cursor: pointer; }
+.listen-transport input:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; border-radius: 8px; }
+.listen-now > .station-ad-slot { margin-top: 18px; }
+.listen-list { min-width: 0; }
+.listen-evidence > .public-evidence { margin-top: 20px; }
+.listen-more { margin-top: 12px; border-radius: 999px; }
+.listen-directory > .listen-more { display: flex; margin: 28px auto 0; }
+.listen-list > h2 { font: 700 22px/1.2 var(--font-heading); letter-spacing: -.02em; }
+.listen-list > p { margin: 6px 0 10px; color: var(--muted-foreground); font-size: 14px; line-height: 1.5; }
+
+@media (max-width: 1000px) {
+  .listen-cards { grid-template-columns: minmax(0, 1fr); }
+  .listen-station-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "now" "list" "evidence"; gap: 24px; }
+  .listen-evidence { padding: 0; }
+}
+@media (max-width: 767px) {
+  .listen-directory, .listen-station { padding: 30px 0 48px; }
+  .listen-intro h1, .listen-station-head h1 { font-size: clamp(40px, 12vw, 54px); }
+  .listen-intro p, .listen-station-head p { margin-top: 12px; font-size: 16px; }
+  .listen-card { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .listen-card-art { aspect-ratio: 16 / 10; }
+  /* The art is 16:10, so half its width leaves the square player a margin above and below. */
+  .listen-card-art .style-preview { width: 50%; }
+  .listen-now { padding: 18px; }
+  .listen-now-top { grid-template-columns: 110px minmax(0, 1fr); gap: 16px; }
+  .listen-now-body p { display: none; }
+  .listen-transport { gap: 12px; }
+}

@@ -1,0 +1,72 @@
+/* Stories: the station's reporting as a searchable list, grouped by day. */
+
+.story-library { --gutter: 38px; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; padding: 0 var(--gutter) 48px; }
+/* Top space belongs to the header, not the scroller: a pinned toolbar sticks at
+   the scroller's padding edge, which would leave rows visible above it. */
+.story-library > .page-header { margin-bottom: 0; padding-top: 32px; }
+
+/* Search and topics stay pinned under the header as one compact row. */
+.library-toolbar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; margin-top: 22px; padding: 12px 0; background: var(--background); border-bottom: 1px solid var(--border); }
+.search-input { position: relative; flex: 0 1 340px; min-width: 220px; }
+.search-input > svg { position: absolute; left: 12px; top: 50%; translate: 0 -50%; width: 17px; height: 17px; color: var(--muted-foreground); pointer-events: none; }
+.search-input [data-slot="input"] { min-height: 40px; height: 40px; padding-left: 38px; font-size: 14px; background: var(--card); }
+.search-input input::placeholder { color: var(--muted-foreground); }
+/* Topics scroll sideways instead of wrapping, so the pinned row keeps its height. */
+.filter-list { display: flex; flex: 1; min-width: 0; gap: 6px; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+.filter-list::-webkit-scrollbar { display: none; }
+.filter-list button { flex: 0 0 auto; height: 36px; padding: 0 12px; border: 1px solid var(--border); border-radius: 999px; font-size: 12px; font-weight: 550; color: var(--muted-foreground); }
+.filter-list button:hover { color: var(--foreground); border-color: var(--input); background: var(--card); }
+.filter-list button[aria-pressed="true"] { color: var(--primary); background: var(--surface-selected); border-color: color-mix(in srgb, var(--primary) 45%, var(--border)); }
+
+.library-day > h2 { margin: 28px 0 4px; font: 700 16px/1.3 var(--font-heading); letter-spacing: -.3px; }
+.library-list { list-style: none; margin: 0; padding: 0; }
+.library-story { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; column-gap: 16px; padding: 12px 0; }
+.library-story + .library-story { border-top: 1px solid var(--border); }
+
+/* The story's cover, the same one Up next shows, carries its play control. */
+.library-art { position: relative; display: grid; place-items: center; }
+.library-art > .story-cover { width: 100%; }
+.library-play { position: absolute; display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid transparent; border-radius: 50%; background: color-mix(in srgb, var(--background) 72%, transparent); color: var(--foreground); transition: background-color var(--motion-quick) var(--motion-ease-out), border-color var(--motion-quick) var(--motion-ease-out), color var(--motion-quick) var(--motion-ease-out); }
+.library-play svg { width: 14px; height: 14px; }
+.library-play:hover:not(:disabled), .library-story[aria-current] .library-play { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+.library-play:disabled { cursor: default; color: var(--muted-foreground); border: 1px dashed color-mix(in srgb, var(--foreground) 35%, transparent); }
+
+.library-story-body { min-width: 0; }
+.library-story h3 { width: fit-content; max-width: min(75ch, 100%); margin: 0; font: 650 15px/1.45 var(--font-sans); letter-spacing: -.1px; }
+.library-title { display: inline; padding: 0; text-align: left; font: inherit; color: var(--foreground); text-wrap: pretty; }
+.library-title:hover:not(:disabled) { color: var(--primary); }
+.library-story-body > p { max-width: 75ch; margin-top: 2px; font-size: 13px; line-height: 1.6; color: var(--muted-foreground); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.library-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin-top: 5px; font-size: 12px; color: var(--muted-foreground); }
+.library-publisher { color: var(--foreground); font-weight: 600; }
+.library-source-link { padding: 0; font-size: 12px; color: var(--muted-foreground); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; }
+.library-source-link:hover:not(:disabled) { color: var(--primary); }
+.library-now { display: inline-flex; align-items: center; gap: 6px; color: var(--primary); font-weight: 600; }
+.library-now .queue-air-indicator { width: 12px; height: 12px; margin: 0; }
+.library-now .queue-air-indicator i { height: 6px; }
+.library-now .queue-air-indicator i:nth-child(2) { height: 11px; }
+
+.library-empty { padding: 48px 20px; text-align: center; }
+.library-empty > svg { width: 28px; height: 28px; margin: 0 auto 18px; color: var(--primary); }
+.library-empty h2 { font: 700 27px/1.25 var(--font-heading); letter-spacing: -.7px; }
+.library-empty p { margin-top: 12px; font-size: 14px; color: var(--muted-foreground); }
+
+@media (min-width: 1100px) {
+  .library-story-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 36px; }
+  .library-story-body > h3, .library-story-body > p { grid-column: 1; }
+  .library-meta { grid-column: 2; grid-row: 1 / 3; justify-content: flex-end; max-width: 350px; margin-top: 0; }
+}
+
+@media (max-width: 950px) {
+  .story-library { --gutter: 28px; }
+}
+@media (max-width: 700px) {
+  .story-library { --gutter: 24px; padding-bottom: 32px; }
+  .story-library > .page-header { padding-top: 25px; }
+  /* Phones scroll the toolbar away with the page; the header's search button returns to it. */
+  .library-toolbar { position: static; flex-direction: column; align-items: stretch; gap: 12px; margin-top: 18px; padding: 0 0 14px; }
+  .search-input { flex: none; min-width: 0; }
+  .filter-list { flex: none; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); mask-image: none; }
+  .library-story { grid-template-columns: 48px minmax(0, 1fr); column-gap: 14px; align-items: start; padding: 12px 0; }
+  .library-play { width: 30px; height: 30px; }
+  .library-story-body > p { -webkit-line-clamp: 2; }
+}

@@ -1,0 +1,10 @@
+{
+  "did": "did:plc:aaaaaaaaaaaaaaaaaaaaaaaa",
+  "handle": "account0.example",
+  "displayName": "Synthetic Account 0",
+  "description": "Synthetic public account for local tests.",
+  "labels": [],
+  "verification": {
+    "verifiedStatus": "valid"
+  }
+}

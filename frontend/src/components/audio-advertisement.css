@@ -1,0 +1,16 @@
+.audio-advertisement { width: 100%; max-width: 560px; margin: auto 0; padding: 28px 24px; border: 1px solid transparent; border-radius: var(--radius-card); background: var(--card); box-shadow: var(--card-edge); }
+.audio-advertisement > .section-kicker { color: var(--primary); }
+.audio-advertisement h2 { font: 700 30px/1.25 var(--font-heading); letter-spacing: -.8px; margin: 16px 0 12px; }
+.audio-advertisement p { color: var(--muted-foreground); font-size: 14px; line-height: 1.8; }
+.audio-advertisement .audio-advertisement-timing { font-size: 12px; margin-top: 20px; }
+.audio-advertisement-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.audio-advertisement-actions [data-slot="button"] { min-height: 40px; }
+@media (max-width: 760px) {
+  .audio-advertisement { padding: 22px 18px; margin: 16px 0; }
+  .audio-advertisement h2 { font-size: 26px; }
+}
+
+.audio-advertisement progress, .queue-empty progress { display: block; width: 100%; height: 4px; margin-top: 12px; border: 0; border-radius: 2px; overflow: hidden; background: var(--border); color: var(--primary); appearance: none; }
+.audio-advertisement progress::-webkit-progress-bar, .queue-empty progress::-webkit-progress-bar { background: var(--border); }
+.audio-advertisement progress::-webkit-progress-value, .queue-empty progress::-webkit-progress-value { background: var(--primary); }
+.audio-advertisement progress::-moz-progress-bar, .queue-empty progress::-moz-progress-bar { background: var(--primary); }

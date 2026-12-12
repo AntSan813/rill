@@ -1,0 +1,712 @@
+[
+  {
+    "category": "currency",
+    "input": "$15 billion",
+    "expected": "fifteen billion dollars"
+  },
+  {
+    "category": "currency",
+    "input": "$1.5 billion",
+    "expected": "one point five billion dollars"
+  },
+  {
+    "category": "currency",
+    "input": "$80B",
+    "expected": "eighty billion dollars"
+  },
+  {
+    "category": "currency",
+    "input": "$1.25T",
+    "expected": "one point two five trillion dollars"
+  },
+  {
+    "category": "currency",
+    "input": "$250 million",
+    "expected": "two hundred fifty million dollars"
+  },
+  {
+    "category": "currency",
+    "input": "$100",
+    "expected": "one hundred dollars"
+  },
+  {
+    "category": "currency",
+    "input": "$4.99",
+    "expected": "four dollars and ninety-nine cents"
+  },
+  {
+    "category": "currency",
+    "input": "€2bn",
+    "expected": "two billion euros"
+  },
+  {
+    "category": "currency",
+    "input": "£300",
+    "expected": "three hundred pounds"
+  },
+  {
+    "category": "currency",
+    "input": "US$15 billion",
+    "expected": "fifteen billion dollars"
+  },
+  {
+    "category": "currency",
+    "input": "$1",
+    "expected": "one dollar"
+  },
+  {
+    "category": "currency",
+    "input": "$2",
+    "expected": "two dollars"
+  },
+  {
+    "category": "currency",
+    "input": "$0",
+    "expected": "zero dollars"
+  },
+  {
+    "category": "currency",
+    "input": "$1 billion",
+    "expected": "one billion dollars"
+  },
+  {
+    "category": "currency",
+    "input": "$1 million",
+    "expected": "one million dollars"
+  },
+  {
+    "category": "currency",
+    "input": "$1 thousand",
+    "expected": "one thousand dollars"
+  },
+  {
+    "category": "currency",
+    "input": "$1 trillion",
+    "expected": "one trillion dollars"
+  },
+  {
+    "category": "currency",
+    "input": "$1,234",
+    "expected": "one thousand two hundred thirty-four dollars"
+  },
+  {
+    "category": "currency",
+    "input": "$12,345,678",
+    "expected": "twelve million three hundred forty-five thousand six hundred seventy-eight dollars"
+  },
+  {
+    "category": "currency",
+    "input": "$100,000",
+    "expected": "one hundred thousand dollars"
+  },
+  {
+    "category": "currency",
+    "input": "$124,426",
+    "expected": "one hundred twenty-four thousand four hundred twenty-six dollars"
+  },
+  {
+    "category": "currency",
+    "input": "$1,000,000,000,000",
+    "expected": "one trillion dollars"
+  },
+  {
+    "category": "currency",
+    "input": "$999,999,999,999,999",
+    "expected": "nine hundred ninety-nine trillion nine hundred ninety-nine billion nine hundred ninety-nine million nine hundred ninety-nine thousand nine hundred ninety-nine dollars"
+  },
+  {
+    "category": "currency",
+    "input": "$21",
+    "expected": "twenty-one dollars"
+  },
+  {
+    "category": "currency",
+    "input": "$40",
+    "expected": "forty dollars"
+  },
+  {
+    "category": "currency",
+    "input": "$101",
+    "expected": "one hundred one dollars"
+  },
+  {
+    "category": "currency",
+    "input": "$1.00",
+    "expected": "one dollar"
+  },
+  {
+    "category": "currency",
+    "input": "$1.01",
+    "expected": "one dollar and one cent"
+  },
+  {
+    "category": "currency",
+    "input": "$0.44",
+    "expected": "forty-four cents"
+  },
+  {
+    "category": "currency",
+    "input": "$0.01",
+    "expected": "one cent"
+  },
+  {
+    "category": "currency",
+    "input": "$0.00",
+    "expected": "zero dollars"
+  },
+  {
+    "category": "currency",
+    "input": "$4.9",
+    "expected": "four dollars and ninety cents"
+  },
+  {
+    "category": "currency",
+    "input": "$4.999",
+    "expected": "four point nine nine nine dollars"
+  },
+  {
+    "category": "currency",
+    "input": "$1.05 million",
+    "expected": "one point zero five million dollars"
+  },
+  {
+    "category": "currency",
+    "input": "$1.50 billion",
+    "expected": "one point five zero billion dollars"
+  },
+  {
+    "category": "currency",
+    "input": "€1",
+    "expected": "one euro"
+  },
+  {
+    "category": "currency",
+    "input": "€0.01",
+    "expected": "one cent"
+  },
+  {
+    "category": "currency",
+    "input": "€2.50",
+    "expected": "two euros and fifty cents"
+  },
+  {
+    "category": "currency",
+    "input": "£1",
+    "expected": "one pound"
+  },
+  {
+    "category": "currency",
+    "input": "£1.01",
+    "expected": "one pound and one penny"
+  },
+  {
+    "category": "currency",
+    "input": "£0.02",
+    "expected": "two pence"
+  },
+  {
+    "category": "currency",
+    "input": "US$4.99",
+    "expected": "four dollars and ninety-nine cents"
+  },
+  {
+    "category": "currency",
+    "input": "$ 15 billion",
+    "expected": "fifteen billion dollars"
+  },
+  {
+    "category": "currency",
+    "input": "$15 billion",
+    "expected": "fifteen billion dollars"
+  },
+  {
+    "category": "currency",
+    "input": "$15 billion",
+    "expected": "fifteen billion dollars"
+  },
+  {
+    "category": "currency",
+    "input": "$1 MILLION",
+    "expected": "one million dollars"
+  },
+  {
+    "category": "currency",
+    "input": "$15 billion.",
+    "expected": "fifteen billion dollars."
+  },
+  {
+    "category": "currency",
+    "input": "Pay ($100), then $2.",
+    "expected": "Pay (one hundred dollars), then two dollars."
+  },
+  {
+    "category": "suffix",
+    "input": "$2k",
+    "expected": "two thousand dollars"
+  },
+  {
+    "category": "suffix",
+    "input": "$2K",
+    "expected": "two thousand dollars"
+  },
+  {
+    "category": "suffix",
+    "input": "$2m",
+    "expected": "two million dollars"
+  },
+  {
+    "category": "suffix",
+    "input": "$2M",
+    "expected": "two million dollars"
+  },
+  {
+    "category": "suffix",
+    "input": "$2mn",
+    "expected": "two million dollars"
+  },
+  {
+    "category": "suffix",
+    "input": "$2bn",
+    "expected": "two billion dollars"
+  },
+  {
+    "category": "suffix",
+    "input": "$2b",
+    "expected": "two billion dollars"
+  },
+  {
+    "category": "suffix",
+    "input": "$2B",
+    "expected": "two billion dollars"
+  },
+  {
+    "category": "suffix",
+    "input": "$2tn",
+    "expected": "two trillion dollars"
+  },
+  {
+    "category": "suffix",
+    "input": "$2T",
+    "expected": "two trillion dollars"
+  },
+  {
+    "category": "range",
+    "input": "$400 to $500 million",
+    "expected": "four hundred to five hundred million dollars"
+  },
+  {
+    "category": "range",
+    "input": "$400–$500 million",
+    "expected": "four hundred to five hundred million dollars"
+  },
+  {
+    "category": "range",
+    "input": "$400-500 million",
+    "expected": "four hundred to five hundred million dollars"
+  },
+  {
+    "category": "range",
+    "input": "$400–500M",
+    "expected": "four hundred to five hundred million dollars"
+  },
+  {
+    "category": "range",
+    "input": "US$400 to $500 million",
+    "expected": "four hundred to five hundred million dollars"
+  },
+  {
+    "category": "range",
+    "input": "€2-3bn",
+    "expected": "two to three billion euros"
+  },
+  {
+    "category": "range",
+    "input": "£100 to £200",
+    "expected": "one hundred to two hundred pounds"
+  },
+  {
+    "category": "range",
+    "input": "$1.5 to $2.5 billion",
+    "expected": "one point five to two point five billion dollars"
+  },
+  {
+    "category": "range",
+    "input": "$400 million to $500 million",
+    "expected": "four hundred to five hundred million dollars"
+  },
+  {
+    "category": "range",
+    "input": "$400 million to $1 billion",
+    "expected": "four hundred million to one billion dollars"
+  },
+  {
+    "category": "range",
+    "input": "$1,000-$2,000",
+    "expected": "one thousand to two thousand dollars"
+  },
+  {
+    "category": "percent",
+    "input": "3.7%",
+    "expected": "three point seven percent"
+  },
+  {
+    "category": "percent",
+    "input": "90%",
+    "expected": "ninety percent"
+  },
+  {
+    "category": "percent",
+    "input": "3.7 percent",
+    "expected": "three point seven percent"
+  },
+  {
+    "category": "percent",
+    "input": "0%",
+    "expected": "zero percent"
+  },
+  {
+    "category": "percent",
+    "input": "1%",
+    "expected": "one percent"
+  },
+  {
+    "category": "percent",
+    "input": "100%",
+    "expected": "one hundred percent"
+  },
+  {
+    "category": "percent",
+    "input": "50.1%",
+    "expected": "fifty point one percent"
+  },
+  {
+    "category": "percent",
+    "input": "900%",
+    "expected": "nine hundred percent"
+  },
+  {
+    "category": "percent",
+    "input": "1,000%",
+    "expected": "one thousand percent"
+  },
+  {
+    "category": "percent",
+    "input": "0.05%",
+    "expected": "zero point zero five percent"
+  },
+  {
+    "category": "percent",
+    "input": "3.70%",
+    "expected": "three point seven zero percent"
+  },
+  {
+    "category": "percent",
+    "input": "3.7 Percent",
+    "expected": "three point seven percent"
+  },
+  {
+    "category": "percent",
+    "input": "90 %",
+    "expected": "ninety percent"
+  },
+  {
+    "category": "percent",
+    "input": "90 percent",
+    "expected": "ninety percent"
+  },
+  {
+    "category": "percent",
+    "input": "Up 3.7%, then 90%.",
+    "expected": "Up three point seven percent, then ninety percent."
+  },
+  {
+    "category": "percent",
+    "input": "6.5 to 7.5 percent",
+    "expected": "six point five to seven point five percent"
+  },
+  {
+    "category": "unchanged",
+    "input": "2026",
+    "expected": "2026"
+  },
+  {
+    "category": "unchanged",
+    "input": "In 2025 and 2026.",
+    "expected": "In 2025 and 2026."
+  },
+  {
+    "category": "unchanged",
+    "input": "GPT-5.1",
+    "expected": "GPT-5.1"
+  },
+  {
+    "category": "unchanged",
+    "input": "iOS 18.7",
+    "expected": "iOS 18.7"
+  },
+  {
+    "category": "unchanged",
+    "input": "Claude 4",
+    "expected": "Claude 4"
+  },
+  {
+    "category": "unchanged",
+    "input": "3:30",
+    "expected": "3:30"
+  },
+  {
+    "category": "unchanged",
+    "input": "10:45 PM",
+    "expected": "10:45 PM"
+  },
+  {
+    "category": "unchanged",
+    "input": "2026-10-26",
+    "expected": "2026-10-26"
+  },
+  {
+    "category": "unchanged",
+    "input": "October 26, 2026",
+    "expected": "October 26, 2026"
+  },
+  {
+    "category": "unchanged",
+    "input": "26/10/2026",
+    "expected": "26/10/2026"
+  },
+  {
+    "category": "unchanged",
+    "input": "Section 230",
+    "expected": "Section 230"
+  },
+  {
+    "category": "unchanged",
+    "input": "Section 3.7",
+    "expected": "Section 3.7"
+  },
+  {
+    "category": "unchanged",
+    "input": "+1 (415) 555-0123",
+    "expected": "+1 (415) 555-0123"
+  },
+  {
+    "category": "unchanged",
+    "input": "415-555-0123",
+    "expected": "415-555-0123"
+  },
+  {
+    "category": "unchanged",
+    "input": "21st",
+    "expected": "21st"
+  },
+  {
+    "category": "unchanged",
+    "input": "1st, 2nd, 3rd, 4th",
+    "expected": "1st, 2nd, 3rd, 4th"
+  },
+  {
+    "category": "unchanged",
+    "input": "42 million",
+    "expected": "42 million"
+  },
+  {
+    "category": "unchanged",
+    "input": "300,000",
+    "expected": "300,000"
+  },
+  {
+    "category": "unchanged",
+    "input": "1.5 billion",
+    "expected": "1.5 billion"
+  },
+  {
+    "category": "unchanged",
+    "input": "6.5",
+    "expected": "6.5"
+  },
+  {
+    "category": "unchanged",
+    "input": "1 dollar",
+    "expected": "1 dollar"
+  },
+  {
+    "category": "unchanged",
+    "input": "eighty percent",
+    "expected": "eighty percent"
+  },
+  {
+    "category": "unchanged",
+    "input": "fifteen billion dollars",
+    "expected": "fifteen billion dollars"
+  },
+  {
+    "category": "unchanged",
+    "input": "¥300",
+    "expected": "¥300"
+  },
+  {
+    "category": "unchanged",
+    "input": "A$15",
+    "expected": "A$15"
+  },
+  {
+    "category": "unchanged",
+    "input": "C$15",
+    "expected": "C$15"
+  },
+  {
+    "category": "unchanged",
+    "input": "USD 15",
+    "expected": "USD 15"
+  },
+  {
+    "category": "unchanged",
+    "input": "-$5",
+    "expected": "-$5"
+  },
+  {
+    "category": "unchanged",
+    "input": "$-5",
+    "expected": "$-5"
+  },
+  {
+    "category": "unchanged",
+    "input": "-3.7%",
+    "expected": "-3.7%"
+  },
+  {
+    "category": "unchanged",
+    "input": "$1,00",
+    "expected": "$1,00"
+  },
+  {
+    "category": "unchanged",
+    "input": "$12,34,567",
+    "expected": "$12,34,567"
+  },
+  {
+    "category": "unchanged",
+    "input": "$1.2.3",
+    "expected": "$1.2.3"
+  },
+  {
+    "category": "unchanged",
+    "input": "$1e6",
+    "expected": "$1e6"
+  },
+  {
+    "category": "unchanged",
+    "input": "$5mm",
+    "expected": "$5mm"
+  },
+  {
+    "category": "unchanged",
+    "input": "$15 billionaires",
+    "expected": "fifteen dollars billionaires"
+  },
+  {
+    "category": "unchanged",
+    "input": "$1st",
+    "expected": "$1st"
+  },
+  {
+    "category": "unchanged",
+    "input": "v3.7%",
+    "expected": "v3.7%"
+  },
+  {
+    "category": "unchanged",
+    "input": "3.7 percentage",
+    "expected": "3.7 percentage"
+  },
+  {
+    "category": "unchanged",
+    "input": "3%ile",
+    "expected": "3%ile"
+  },
+  {
+    "category": "unchanged",
+    "input": "$400 to €500 million",
+    "expected": "$400 to €500 million"
+  },
+  {
+    "category": "unchanged",
+    "input": "$400 million to $500",
+    "expected": "$400 million to $500"
+  },
+  {
+    "category": "unchanged",
+    "input": "$1000000000000000",
+    "expected": "$1000000000000000"
+  },
+  {
+    "category": "unchanged",
+    "input": "1000000000000000%",
+    "expected": "1000000000000000%"
+  },
+  {
+    "category": "unchanged",
+    "input": "",
+    "expected": ""
+  },
+  {
+    "category": "unchanged",
+    "input": "No figures here.",
+    "expected": "No figures here."
+  },
+  {
+    "category": "mixed",
+    "input": "In 2026, GPT-5.1 cost $15 billion, up 3.7% at 3:30.",
+    "expected": "In 2026, GPT-5.1 cost fifteen billion dollars, up three point seven percent at 3:30."
+  },
+  {
+    "category": "unchanged",
+    "input": ".5%",
+    "expected": ".5%"
+  },
+  {
+    "category": "unchanged",
+    "input": ".50 percent",
+    "expected": ".50 percent"
+  },
+  {
+    "category": "unchanged",
+    "input": ".1,000%",
+    "expected": ".1,000%"
+  },
+  {
+    "category": "unchanged",
+    "input": "$.50",
+    "expected": "$.50"
+  },
+  {
+    "category": "unchanged",
+    "input": "$1.2.3%",
+    "expected": "$1.2.3%"
+  },
+  {
+    "category": "unchanged",
+    "input": "10.3.7%",
+    "expected": "10.3.7%"
+  },
+  {
+    "category": "unchanged",
+    "input": "$5%",
+    "expected": "$5%"
+  },
+  {
+    "category": "unchanged",
+    "input": "$5millionaires",
+    "expected": "$5millionaires"
+  },
+  {
+    "category": "unchanged",
+    "input": "$1,00%",
+    "expected": "$1,00%"
+  },
+  {
+    "category": "unchanged",
+    "input": "1.2.3 percent",
+    "expected": "1.2.3 percent"
+  }
+]

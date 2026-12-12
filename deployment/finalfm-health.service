@@ -1,0 +1,18 @@
+[Unit]
+Description=Rill HTTPS, workflows, memory, storage and backup health
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# /etc/finalfm/host.json supplies the public HTTPS origin.
+# Remove --defer-cloud-backup when cloud recovery is activated.
+ExecStart=/usr/bin/python3 /srv/finalfm/ops/health_check.py --defer-cloud-backup
+# Allow the bounded HTTPS, loopback and Docker probes to emit their findings.
+TimeoutStartSec=60
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+SyslogIdentifier=finalfm-health

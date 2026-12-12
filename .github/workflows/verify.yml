@@ -1,0 +1,105 @@
+name: Pre-merge checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FINALFM_TEXT_PROVIDER: preview
+  FINALFM_SPEECH_PROVIDER: none
+  CI: 'true'
+
+jobs:
+  browser:
+    needs: release
+    name: Browser shard ${{ matrix.shard }}/4
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22.23.2'
+          cache: npm
+      - run: npm ci
+      - run: npm exec --workspace frontend -- playwright install --with-deps chromium
+      - name: Download the one release build
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          artifact-ids: ${{ needs.release.outputs.artifact-id }}
+          path: .tools/candidate
+          # Downloads by ID otherwise extract into a per-artifact subfolder.
+          merge-multiple: true
+      - name: Serve the bundled frontend for browser checks
+        run: |
+          mkdir -p frontend/dist
+          tar -xzf .tools/candidate/*.tar.gz --strip-components=1 -C frontend/dist web
+      - name: Run fixture browser shard with one worker
+        # Stop Playwright before the job deadline so failure reports can upload.
+        run: FINALFM_E2E_BUILT=1 npm run test:e2e -- --workers=1 --retries=0 --shard=${{ matrix.shard }}/4 --global-timeout=1200000
+      - name: Retain browser failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: fixture-browser-failures-${{ github.sha }}-shard-${{ matrix.shard }}-attempt-${{ github.run_attempt }}
+          path: |
+            frontend/test-results/
+            frontend/playwright-report/
+          if-no-files-found: ignore
+          include-hidden-files: true
+          retention-days: 7
+
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CGO_ENABLED: '1'
+      CC: gcc-13
+    outputs:
+      artifact-id: ${{ steps.candidate.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5.5.0
+        with:
+          go-version: '1.27.1'
+          cache: false # scripts/go.sh owns the optional local cache paths.
+      - name: Install static Opus build dependencies
+        run: sudo apt-get update && sudo apt-get install -y pkg-config libopus-dev
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22.23.2'
+          cache: npm
+      - run: npm ci
+      - name: Tests, checks and one release build
+        run: make ci-nonbrowser
+      # Workflow success requires this job and all browser shards. No aggregator.
+      - name: Retain release archive
+        id: candidate
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: finalfm-linux-amd64-${{ github.sha }}
+          path: |
+            .tools/release/*.tar.gz
+            .tools/release/SHA256SUMS
+            .tools/release/release.json
+          if-no-files-found: error
+          include-hidden-files: true # Exact paths above; never upload .tools wholesale.
+          overwrite: true # A deliberate release-job rerun replaces its own archive.
+          retention-days: 14

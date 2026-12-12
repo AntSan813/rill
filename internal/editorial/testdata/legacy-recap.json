@@ -1,0 +1,120 @@
+{
+  "show": {
+    "hosts": [
+      {
+        "id": "mara",
+        "name": "Mara",
+        "role": "anchor",
+        "personality": "Warm, clear and perceptive. Make the story easy to follow, explain what the reporting actually supports, and invite Jules into the conversation. Sound like a well-informed friend, with concise observations and room for uncertainty.",
+        "voice": "marin",
+        "delivery": "Warm, grounded and conversational. Varied phrasing and natural pauses; an inviting radio anchor rather than a formal announcer."
+      },
+      {
+        "id": "jules",
+        "name": "Jules",
+        "role": "co-host",
+        "personality": "Curious, technically literate and lightly witty. Ask the question a busy listener would ask, find the practical implication, and react to Mara's actual point. Use occasional dry humor when it fits, while keeping speculation clear and avoiding manufactured disagreement.",
+        "voice": "cedar",
+        "delivery": "Curious and upbeat, with a slightly quicker conversational pace. Expressive questions, small thoughtful pauses and occasional dry amusement, without exaggerated enthusiasm."
+      }
+    ],
+    "id": "2f82a8e2b8f55497596df8fc",
+    "channel_id": "ai-tech",
+    "created_at": "2026-10-01T12:01:00Z",
+    "writer": "preview",
+    "producer_fingerprint": "aad7ae2145b42af600fc9f3c",
+    "items": [
+      {
+        "position": 0,
+        "segment_id": "39aa3de5c330eb36c5dde81f",
+        "story_id": "c2ed839089eac8801457b776",
+        "title": "Source-grounded robot navigation study",
+        "mode": "recap",
+        "breaking": false,
+        "bridge_after": []
+      }
+    ]
+  },
+  "segment": {
+    "hosts": [
+      {
+        "id": "mara",
+        "name": "Mara",
+        "role": "anchor",
+        "personality": "Warm, clear and perceptive. Make the story easy to follow, explain what the reporting actually supports, and invite Jules into the conversation. Sound like a well-informed friend, with concise observations and room for uncertainty.",
+        "voice": "marin",
+        "delivery": "Warm, grounded and conversational. Varied phrasing and natural pauses; an inviting radio anchor rather than a formal announcer."
+      },
+      {
+        "id": "jules",
+        "name": "Jules",
+        "role": "co-host",
+        "personality": "Curious, technically literate and lightly witty. Ask the question a busy listener would ask, find the practical implication, and react to Mara's actual point. Use occasional dry humor when it fits, while keeping speculation clear and avoiding manufactured disagreement.",
+        "voice": "cedar",
+        "delivery": "Curious and upbeat, with a slightly quicker conversational pace. Expressive questions, small thoughtful pauses and occasional dry amusement, without exaggerated enthusiasm."
+      }
+    ],
+    "id": "39aa3de5c330eb36c5dde81f",
+    "story_id": "c2ed839089eac8801457b776",
+    "story_version": 1,
+    "title": "Source-grounded robot navigation study",
+    "mode": "recap",
+    "turns": [
+      {
+        "host_id": "mara",
+        "text": "A recap of this story: Source-grounded robot navigation study",
+        "kind": "fact",
+        "source_ids": [
+          "cc7fb8f76ad74d6d4d375d85"
+        ]
+      },
+      {
+        "host_id": "jules",
+        "text": "What does the report say?",
+        "kind": "question",
+        "source_ids": []
+      },
+      {
+        "host_id": "mara",
+        "text": "Example News, published on October 1, 2026, reports: This is fictional evidence for a behavioral test.",
+        "kind": "fact",
+        "source_ids": [
+          "cc7fb8f76ad74d6d4d375d85"
+        ]
+      },
+      {
+        "host_id": "jules",
+        "text": "What should we look for next?",
+        "kind": "question",
+        "source_ids": []
+      },
+      {
+        "host_id": "mara",
+        "text": "Further reporting may add context or change the picture. The source links are available alongside this segment.",
+        "kind": "commentary",
+        "source_ids": []
+      }
+    ],
+    "sources": [
+      {
+        "id": "cc7fb8f76ad74d6d4d375d85",
+        "url": "https://example.com/legacy",
+        "publisher": "Example News",
+        "title": "Source-grounded robot navigation study",
+        "excerpt": "This is fictional evidence for a behavioral test.",
+        "published_at": "2026-10-01T11:00:00Z",
+        "retrieved_at": "2026-10-01T12:00:00Z",
+        "labels": [
+          "AI",
+          "Research"
+        ]
+      }
+    ],
+    "memories": [],
+    "created_at": "2026-10-01T12:01:00Z",
+    "estimated_seconds": 22,
+    "writer": "preview",
+    "review": "source-excerpt-preview"
+  },
+  "cache_key": "8ef37976032899e7f913e362"
+}

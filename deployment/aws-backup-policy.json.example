@@ -1,0 +1,64 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "InspectDedicatedRecoveryBucket",
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket",
+        "s3:GetBucketPublicAccessBlock",
+        "s3:GetBucketOwnershipControls",
+        "s3:GetBucketVersioning",
+        "s3:GetEncryptionConfiguration",
+        "s3:GetBucketPolicyStatus"
+      ],
+      "Resource": "arn:aws:s3:::REPLACE_WITH_BACKUP_BUCKET",
+      "Condition": {
+        "StringEquals": {
+          "s3:ResourceAccount": "REPLACE_WITH_PERSONAL_ACCOUNT_ID",
+          "aws:PrincipalArn": "arn:aws:iam::REPLACE_WITH_PERSONAL_ACCOUNT_ID:user/REPLACE_WITH_BACKUP_USER"
+        },
+        "Bool": {
+          "aws:SecureTransport": "true"
+        }
+      }
+    },
+    {
+      "Sid": "CreateEncryptedRecoveryArchive",
+      "Effect": "Allow",
+      "Action": "s3:PutObject",
+      "Resource": "arn:aws:s3:::REPLACE_WITH_BACKUP_BUCKET/recovery/*",
+      "Condition": {
+        "StringEquals": {
+          "s3:ResourceAccount": "REPLACE_WITH_PERSONAL_ACCOUNT_ID",
+          "aws:PrincipalArn": "arn:aws:iam::REPLACE_WITH_PERSONAL_ACCOUNT_ID:user/REPLACE_WITH_BACKUP_USER",
+          "s3:x-amz-server-side-encryption": "AES256"
+        },
+        "Bool": {
+          "aws:SecureTransport": "true"
+        },
+        "Null": {
+          "s3:if-none-match": "false"
+        }
+      }
+    },
+    {
+      "Sid": "ReadExactRecoveryArchiveVersions",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:GetObjectVersion"
+      ],
+      "Resource": "arn:aws:s3:::REPLACE_WITH_BACKUP_BUCKET/recovery/*",
+      "Condition": {
+        "StringEquals": {
+          "s3:ResourceAccount": "REPLACE_WITH_PERSONAL_ACCOUNT_ID",
+          "aws:PrincipalArn": "arn:aws:iam::REPLACE_WITH_PERSONAL_ACCOUNT_ID:user/REPLACE_WITH_BACKUP_USER"
+        },
+        "Bool": {
+          "aws:SecureTransport": "true"
+        }
+      }
+    }
+  ]
+}

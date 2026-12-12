@@ -1,0 +1,8 @@
+{
+  "id": "fixture-owned-station",
+  "owner_id": "fixture-owner",
+  "visibility": "private",
+  "name": "Owner's Fixture Desk",
+  "description": "Synthetic owned station export for isolated evaluation.",
+  "brief": "AI and technology news; skip event ticket sales."
+}

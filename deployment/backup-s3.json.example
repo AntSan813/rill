@@ -1,0 +1,6 @@
+{
+  "bucket": "REPLACE_WITH_BACKUP_BUCKET",
+  "region": "us-east-2",
+  "expected_account_id": "REPLACE_WITH_PERSONAL_ACCOUNT_ID",
+  "expected_principal_arn": "arn:aws:iam::REPLACE_WITH_PERSONAL_ACCOUNT_ID:user/REPLACE_WITH_BACKUP_USER"
+}

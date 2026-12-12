@@ -1,0 +1,11 @@
+{
+  "default": "primary",
+  "hosts": {
+    "primary": {
+      "address": "192.0.2.10",
+      "user": "ubuntu",
+      "key": "rill-deploy-ed25519",
+      "ingress": "cloudflare-tunnel"
+    }
+  }
+}

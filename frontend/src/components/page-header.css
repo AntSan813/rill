@@ -1,0 +1,27 @@
+/* Every page shares one header, one section heading, one card rhythm and one empty state. */
+.page-header { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 14px 24px; margin-bottom: 28px; }
+.page-title { min-width: 0; }
+.page-title h1 { width: fit-content; max-width: 100%; margin: 0; font: 700 32px/1.15 var(--font-heading); letter-spacing: -1px; text-wrap: balance; overflow-wrap: anywhere; }
+.page-status { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-top: 8px; color: var(--muted-foreground); font-size: 13px; line-height: 1.5; }
+.page-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-height: 40px; }
+
+.section-heading { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px 16px; margin-bottom: 20px; }
+.section-heading > div:first-child { min-width: 0; }
+.section-heading h2 { margin: 0; font: 700 20px/1.3 var(--font-heading); letter-spacing: -.3px; overflow-wrap: anywhere; }
+.section-heading p { margin-top: 4px; color: var(--muted-foreground); font-size: 13px; line-height: 1.55; }
+.section-heading-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+.page-sections, .page-sections > fieldset { display: grid; gap: 16px; min-width: 0; }
+.page-section { min-width: 0; padding: 24px; border-radius: var(--radius-card); background: var(--card); box-shadow: var(--card-edge); }
+.page-section > .section-heading { margin-bottom: 0; }
+.page-section > * + * { margin-top: 18px; }
+
+/* One quiet empty state for every list. */
+.page-empty { padding: 18px 20px; border-radius: 14px; background: color-mix(in srgb, var(--foreground) 4%, transparent); color: var(--muted-foreground); font-size: 13px; line-height: 1.6; }
+.page-empty strong { display: block; margin-bottom: 2px; color: var(--foreground); font-weight: 600; }
+
+@media (max-width: 760px) {
+  .page-header { margin-bottom: 22px; }
+  .page-title h1 { font-size: 27px; }
+  .page-section { padding: 20px; }
+}

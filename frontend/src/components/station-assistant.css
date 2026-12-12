@@ -1,0 +1,7 @@
+.station-assistant { max-width: 860px; }
+.station-assistant h2,.station-assistant h3 { margin: 0 0 10px; }
+.station-assistant-proposal { display: grid; gap: 20px; border-top: 1px solid var(--border); padding-top: 24px; }
+.station-assistant-proposal > div > p { line-height: 1.6; color: var(--muted-foreground); }
+.station-assistant .station-form-actions { flex-wrap: wrap; }
+.station-create-assistant-choice { margin-bottom: 20px; }
+@media(max-width: 640px) { .station-assistant .station-editor-grid { grid-template-columns: 1fr; } }

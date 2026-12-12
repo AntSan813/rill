@@ -1,0 +1,9 @@
+.station-usage-limit { min-width:0; }
+.station-usage-form { margin-top:1.75rem; }
+.station-usage-form label { display:block; font-size:.8rem; font-weight:500; }
+.station-usage-form input { display:block; margin-top:.5rem; max-width:16rem; font-variant-numeric:tabular-nums; }
+.station-usage-form button { margin-top:1rem; }
+.station-usage-limit .usage-help, .station-usage-limit .usage-error, .station-usage-limit .usage-notice { font-size:.8rem; line-height:1.6; margin-top:.75rem; }
+.station-usage-limit .usage-help { color:var(--muted-foreground); }
+.station-usage-limit .usage-error { color:var(--destructive); }
+.station-usage-limit .usage-notice { color:var(--healthy); }

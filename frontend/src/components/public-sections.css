@@ -1,0 +1,104 @@
+/* Sections of the public pages below the crate: feature tiles, how it works and the closing card. */
+.features, .how { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: clamp(40px, 8vh, 88px) 24px 0; }
+
+.feature-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 0; margin: 0; list-style: none; }
+.feature-tile { display: grid; grid-template-rows: auto auto 1fr; padding: 12px 12px 22px; border-radius: var(--radius-sheet); background: var(--card); box-shadow: var(--card-edge); }
+.feature-visual { position: relative; display: grid; place-items: center; height: clamp(230px, 30vh, 290px); overflow: hidden; border-radius: 20px; background: radial-gradient(120% 100% at 50% 0%, color-mix(in srgb, var(--artwork-tint) 22%, var(--surface-raised)), var(--surface-raised)); }
+.feature-tile h3 { margin: 20px 10px 0; font: 720 24px/1.1 var(--font-heading); letter-spacing: -.025em; text-wrap: balance; }
+.feature-tile p { margin: 8px 10px 0; color: var(--muted-foreground); font-size: 15px; line-height: 1.5; }
+
+/* Shader layers fill their picture behind its content. */
+.signature-layer { position: absolute; inset: 0; z-index: 0; }
+
+/* The voice ring: the mark inside a smoke ring that follows the story's voices. */
+/* The mark sits at the ring's centre; the story's title and progress keep to the bottom edge, clear of the smoke. */
+.voice-ring { position: relative; isolation: isolate; display: grid; place-items: center; width: 100%; height: 100%; }
+.voice-ring > :not(.signature-layer) { position: relative; z-index: 1; }
+.voice-ring .rill-mark { --mark-disc: var(--primary); --mark-groove: var(--primary-foreground); filter: drop-shadow(0 10px 28px rgb(0 0 0 / .35)); }
+.voice-ring .hands-free-now { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); }
+.hands-free-now { display: grid; gap: 8px; width: min(calc(100% - 32px), 260px); }
+.hands-free-now strong { overflow: hidden; font: 650 14px/1.3 var(--font-heading); text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+.hands-free-now i { position: relative; height: 3px; overflow: hidden; border-radius: 3px; background: var(--border); }
+.hands-free-now i::after { content: ""; position: absolute; inset: 0; background: var(--primary); transform-origin: left; transform: scaleX(var(--progress, 0)); }
+
+/* Read along */
+.read-along { position: relative; overflow: hidden; display: grid; align-content: start; gap: 12px; width: calc(100% - 32px); height: calc(100% - 32px); padding: 16px; border-radius: 16px; background: var(--card); box-shadow: var(--card-edge); }
+.read-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.read-head span { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: radial-gradient(circle at 35% 30%, var(--card-mid), var(--card-deep)); }
+.read-head strong { overflow: hidden; font: 680 13px/1.2 var(--font-heading); text-overflow: ellipsis; white-space: nowrap; }
+.read-along ol { display: grid; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.read-along ol li { position: relative; padding-left: 18px; font-size: 13.5px; line-height: 1.45; }
+.read-along ol li i { position: absolute; left: 0; top: .5em; width: 8px; height: 8px; border-radius: 50%; background: var(--host-first); }
+.read-along ol li[data-voice="1"] i { background: var(--host-second); }
+.read-word { color: color-mix(in srgb, var(--muted-foreground) 55%, transparent); transition: color var(--motion-quick); }
+.read-word[data-lit] { color: var(--foreground); }
+.read-word[data-current] { border-radius: 3px; background: color-mix(in srgb, var(--primary) 26%, transparent); }
+.read-along ul { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 0 0; margin: auto 0 0; border-top: 1px solid var(--border); list-style: none; }
+.read-source { display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 999px; background: var(--surface-raised); font-size: 12px; font-weight: 600; opacity: 0; transform: translateY(6px) scale(.94); transition: opacity var(--motion-standard) var(--motion-ease-out), transform var(--motion-gentle) cubic-bezier(.3, 1.4, .5, 1); }
+.read-source[data-shown] { opacity: 1; transform: none; }
+/* Newsprint covers the card, then a sweep clears it left to right to the transcript. */
+.signature-newsprint { z-index: 2; border-radius: inherit; mask-image: linear-gradient(90deg, transparent calc(var(--reveal, 1) * 130% - 20%), #000 calc(var(--reveal, 1) * 130% - 5%)); }
+
+/* Then you're caught up: story titles play under a pulsing border, which settles when they're done. */
+.settle { position: relative; isolation: isolate; display: grid; justify-items: center; align-content: center; gap: 12px; width: 100%; height: 100%; padding: 28px; text-align: center; }
+.settle > :not(.signature-layer) { position: relative; z-index: 1; }
+.settle .rill-mark { --mark-disc: var(--primary); --mark-groove: var(--primary-foreground); }
+.settle-stories, .settle-done { display: grid; grid-area: 2 / 1; place-items: center; min-height: 3.2em; }
+.settle-story { grid-area: 1 / 1; max-width: 22ch; font: 650 15px/1.3 var(--font-heading); opacity: 0; transform: translateY(6px); transition: opacity var(--motion-standard), transform var(--motion-standard) var(--motion-ease-out); }
+/* The next title waits for the last to fade, so two never overlap. */
+.settle-story[data-current] { opacity: 1; transform: none; transition-delay: var(--motion-standard); }
+.settle-done { gap: 4px; opacity: 0; transition: opacity var(--motion-gentle); }
+.settle-done strong { font: 720 22px var(--font-heading); letter-spacing: -.02em; }
+.settle-done span { color: var(--muted-foreground); font-size: 13px; }
+.settle[data-done] .settle-done { opacity: 1; }
+
+/* How it works: three short steps on one line. */
+.how h2 { font: 720 clamp(28px, 3vw, 40px)/1 var(--font-heading); letter-spacing: -.035em; text-align: center; }
+.how ol { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 0; margin: 32px 0 0; list-style: none; text-align: center; }
+/* One hairline joins the three icons. */
+.how ol::before { content: ""; position: absolute; top: 26px; left: 16.7%; right: 16.7%; border-top: 1px dashed var(--border); }
+.how li { position: relative; display: grid; align-content: start; justify-items: center; gap: 6px; }
+.how li span { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 8px; border-radius: 50%; background: var(--card); box-shadow: var(--card-edge); color: var(--primary); }
+.how strong { font: 680 19px/1.2 var(--font-heading); }
+.how p { max-width: 28ch; color: var(--muted-foreground); font-size: 15px; line-height: 1.5; }
+
+/* The closing card. */
+.closing { position: relative; z-index: 1; padding: clamp(40px, 8vh, 88px) 24px clamp(48px, 10vh, 112px); }
+.closing-card { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(280px, 1fr); gap: clamp(28px, 5vw, 80px); align-items: end; max-width: 1180px; margin: 0 auto; padding: clamp(36px, 5.5vw, 72px); border-radius: 32px; background: var(--primary); color: var(--primary-foreground); }
+.closing-card > .rill-mark { position: absolute; z-index: -1; right: -110px; top: -150px; --mark-disc: color-mix(in srgb, var(--primary-foreground) 7%, transparent); --mark-groove: color-mix(in srgb, var(--primary-foreground) 12%, transparent); }
+.closing h2 { max-width: 11ch; font: 760 clamp(44px, 5.6vw, 84px)/.92 var(--font-heading); font-variation-settings: "wdth" 84; letter-spacing: -.05em; text-wrap: balance; }
+.closing-copy p { max-width: 40ch; margin-top: 22px; font-size: 18px; line-height: 1.55; color: color-mix(in srgb, var(--primary-foreground) 80%, var(--primary)); }
+.closing-actions { display: grid; justify-items: start; gap: 18px; }
+.closing-actions > [data-slot="button"] { background: var(--primary-foreground); color: var(--primary); }
+.closing-actions .closing-link { display: inline-flex; align-items: center; gap: 6px; color: var(--primary-foreground); font-weight: 650; text-decoration: none; }
+.closing .request-access-form { margin-top: 0; }
+.closing .request-access-form > label { color: var(--primary-foreground); }
+.closing .request-access-form [data-slot="input"] { border-color: transparent; background: color-mix(in srgb, var(--primary-foreground) 9%, var(--primary)); color: var(--primary-foreground); }
+.closing .request-access-form [data-slot="input"]::placeholder { color: color-mix(in srgb, var(--primary-foreground) 55%, var(--primary)); }
+.closing .request-access-form [data-slot="input"]:focus-visible { outline: 2px solid var(--primary-foreground); outline-offset: 2px; }
+.closing .request-access-form [data-slot="button"] { background: var(--primary-foreground); color: var(--primary); }
+.closing :is(.request-access-success, .request-access-error) { margin-top: 0; color: var(--primary-foreground); font-weight: 600; }
+.closing-sign-in { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 14px; }
+.closing-sign-in [data-slot="button"] { border-color: color-mix(in srgb, var(--primary-foreground) 35%, transparent); background: transparent; color: var(--primary-foreground); }
+
+@media (max-width: 767px) {
+  .features, .how { padding: 40px 0 0; }
+  .how { padding-inline: var(--gutter); }
+  /* Phones swipe through the tiles sideways instead of scrolling past three of them. */
+  .feature-tiles { display: flex; gap: 12px; overflow-x: auto; padding: 0 var(--gutter) 6px; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .feature-tile { flex: 0 0 84%; scroll-snap-align: start; }
+  .feature-visual { height: 250px; }
+  .feature-tile h3 { font-size: 21px; }
+  .how ol { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 22px; text-align: left; }
+  .how ol::before { top: 26px; bottom: 26px; left: 26px; right: auto; border-top: 0; border-left: 1px dashed var(--border); }
+  /* The outer rows take any height the icon adds, so a short step's title and text stay together. */
+  .how li { grid-template: 1fr auto auto 1fr / 52px minmax(0, 1fr); gap: 0 14px; justify-items: start; }
+  .how li span { grid-row: 1 / -1; margin: 0; }
+  .how strong { grid-area: 2 / 2; }
+  .how p { grid-area: 3 / 2; max-width: none; margin-top: 4px; font-size: 14px; }
+  .closing { padding: 40px var(--gutter) 48px; }
+  .closing-card { grid-template-columns: minmax(0, 1fr); padding: 32px 22px; border-radius: 26px; }
+  .closing-card > .rill-mark { width: 260px; height: 260px; right: -90px; top: -100px; }
+  .closing h2 { font-size: clamp(40px, 12vw, 52px); }
+  .closing-copy p { margin-top: 14px; font-size: 16px; }
+}

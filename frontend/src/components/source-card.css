@@ -1,0 +1,28 @@
+.source-card { gap: 14px; height: 100%; }
+.source-card .source-card-identity { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+.source-card .source-card-initials { display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px; border-radius: 10px; background: var(--station-tone-surface); color: var(--station-tone); font: 700 17px/1 var(--font-heading); }
+.source-card .source-card-name { flex: 1; min-width: 0; }
+.source-card h3 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 0 0 8px; font-size: 19px; line-height: 1.25; letter-spacing: -.3px; overflow-wrap: anywhere; }
+.source-card .source-card-identity > button { flex: 0 0 auto; margin: -4px -8px 0 0; }
+.source-card .source-card-kind { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 12px; color: var(--muted-foreground); }
+.source-card .source-card-kind > span:last-child:not([data-slot]) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.source-card .source-card-account { align-items: flex-start; flex-wrap: wrap; }
+.source-card .source-card-account > span:last-child:not([data-slot]) { white-space: normal; overflow-wrap: anywhere; }
+.source-card .source-card-status { display: flex; flex-wrap: wrap; align-content: flex-start; align-items: flex-start; gap: 8px; min-height: 48px; font-size: 12px; line-height: 1.6; color: var(--muted-foreground); }
+.source-card .source-card-status > span:last-child:not([data-slot]) { flex: 1 1 140px; overflow-wrap: anywhere; }
+.source-card .source-card-activity { min-height: 54px; }
+.source-card .source-card-volume, .source-card .source-card-latest { font-size: 13px; margin: 0; line-height: 1.6; }
+.source-card .source-card-latest { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 6px; overflow-wrap: anywhere; }
+.source-card .catalog-tags { margin: 0; }
+.source-card .catalog-tags > span { font-size: 12px; }
+.source-card .source-card-footer { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--border); margin-top: auto; padding-top: 14px; }
+.source-card .source-card-footer p { margin: 0; overflow-wrap: anywhere; }
+.source-card .source-card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.source-card button { min-height: 36px; font-size: 12px; }
+.source-card .source-card-identity > button { min-width: 36px; }
+.source-items-dialog .feed-preview-count { font-size: 12px; }
+@media (max-width: 700px) {
+  .source-card .source-card-latest { -webkit-line-clamp: 1; }
+  .source-card button { min-height: 40px; }
+  .source-card .source-card-identity > button { min-width: 40px; }
+}

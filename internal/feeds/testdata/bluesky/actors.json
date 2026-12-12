@@ -1,0 +1,54 @@
+{
+  "actors": [
+    {
+      "did": "did:plc:aaaaaaaaaaaaaaaaaaaaaaaa",
+      "handle": "account0.example",
+      "displayName": "Synthetic Account 0",
+      "description": "Synthetic public account for local tests.",
+      "labels": [],
+      "verification": {
+        "verifiedStatus": "valid"
+      }
+    },
+    {
+      "did": "did:plc:bbbbbbbbbbbbbbbbbbbbbbbb",
+      "handle": "account1.example",
+      "displayName": "Synthetic Account 1",
+      "description": "Synthetic public account for local tests.",
+      "labels": [
+        {
+          "val": "bot"
+        }
+      ]
+    },
+    {
+      "did": "did:plc:cccccccccccccccccccccccc",
+      "handle": "account2.example",
+      "displayName": "Synthetic Account 2",
+      "description": "Synthetic public account for local tests.",
+      "labels": [
+        {
+          "val": "!no-unauthenticated"
+        }
+      ]
+    },
+    {
+      "did": "did:plc:dddddddddddddddddddddddd",
+      "handle": "account3.example",
+      "displayName": "Synthetic Account 3",
+      "description": "Synthetic public account for local tests.",
+      "labels": [
+        {
+          "val": "sexual"
+        }
+      ]
+    },
+    {
+      "did": "did:plc:eeeeeeeeeeeeeeeeeeeeeeee",
+      "handle": "account4.example",
+      "displayName": "Synthetic Account 4",
+      "description": "Synthetic public account for local tests.",
+      "labels": []
+    }
+  ]
+}

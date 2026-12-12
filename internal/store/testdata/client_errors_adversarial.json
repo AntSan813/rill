@@ -1,0 +1,254 @@
+[
+  {
+    "case": "quoted_equals_single",
+    "input": "Invalid token='pvtQ8zY2'",
+    "sensitive": [
+      "pvtQ8zY2"
+    ]
+  },
+  {
+    "case": "quoted_equals_double",
+    "input": "Invalid token=\"pvtM7xR3\"",
+    "sensitive": [
+      "pvtM7xR3"
+    ]
+  },
+  {
+    "case": "query_quote",
+    "input": "Invalid ?token='pvtK9sW4'",
+    "sensitive": [
+      "pvtK9sW4"
+    ]
+  },
+  {
+    "case": "fragment_quote",
+    "input": "Rejected #access_token=\"pvtH6nU5\"",
+    "sensitive": [
+      "pvtH6nU5"
+    ]
+  },
+  {
+    "case": "json_token",
+    "input": "Invalid {\"token\":\"pvtF4vT6\"}",
+    "sensitive": [
+      "pvtF4vT6"
+    ]
+  },
+  {
+    "case": "parenthetical_secret",
+    "input": "Invalid token=(pvtJ3wS7)",
+    "sensitive": [
+      "pvtJ3wS7"
+    ]
+  },
+  {
+    "case": "angle_secret",
+    "input": "Invalid token=<pvtB2yP8>",
+    "sensitive": [
+      "pvtB2yP8"
+    ]
+  },
+  {
+    "case": "curly_quote_secret",
+    "input": "Invalid token=“pvtD8qN9”",
+    "sensitive": [
+      "pvtD8qN9"
+    ]
+  },
+  {
+    "case": "fullwidth_quote_secret",
+    "input": "Invalid ｔｏｋｅｎ＝＂pvtL5hC2＂",
+    "sensitive": [
+      "pvtL5hC2"
+    ]
+  },
+  {
+    "case": "long_quoted_secret",
+    "input": "Invalid token=\"pvtG9xU2wL7zQ5mN3tR6vY8k\"",
+    "sensitive": [
+      "pvtG9xU2wL7zQ5mN3tR6vY8k"
+    ]
+  },
+  {
+    "case": "unquoted_secret",
+    "input": "Invalid token=pvtZ6rM4",
+    "sensitive": [
+      "pvtZ6rM4"
+    ]
+  },
+  {
+    "case": "query_unquoted_secret",
+    "input": "Invalid ?token=pvtE5kJ7",
+    "sensitive": [
+      "pvtE5kJ7"
+    ]
+  },
+  {
+    "case": "quoted_local_email",
+    "input": "Address \"Private Address\"@example.test invalid",
+    "sensitive": [
+      "Private Address"
+    ]
+  },
+  {
+    "case": "email_quoted_prefix",
+    "input": "Address \"private.local\"@example.test invalid",
+    "sensitive": [
+      "private.local"
+    ]
+  },
+  {
+    "case": "email_plus",
+    "input": "Address private.new+label@example.test invalid",
+    "sensitive": [
+      "private.new"
+    ]
+  },
+  {
+    "case": "email_unicode",
+    "input": "Address privé@example.test invalid",
+    "sensitive": [
+      "privé"
+    ]
+  },
+  {
+    "case": "unix_three_word_user",
+    "input": "Failed loading \"/Users/Alice PrivateMiddle Smith/cache.js\"",
+    "sensitive": [
+      "PrivateMiddle"
+    ]
+  },
+  {
+    "case": "windows_three_word_user",
+    "input": "Failed loading \"C:\\Users\\Alice PrivateMiddle Smith\\cache.js\"",
+    "sensitive": [
+      "PrivateMiddle"
+    ]
+  },
+  {
+    "case": "private_project_directory",
+    "input": "Failed loading \"/Users/alice/Acquisition Target Pluto FY2027/forecast.xlsx\"",
+    "sensitive": [
+      "Target Pluto"
+    ]
+  },
+  {
+    "case": "private_terminal_filename",
+    "input": "Failed loading \"/Users/alice/private AcquisitionTarget.xlsx\"",
+    "sensitive": [
+      "AcquisitionTarget.xlsx"
+    ]
+  },
+  {
+    "case": "relative_private_filename",
+    "input": "Failed loading \"files/private ProjectSecret.txt\"",
+    "sensitive": [
+      "ProjectSecret.txt"
+    ]
+  },
+  {
+    "case": "windows_terminal_filename",
+    "input": "Failed loading \"C:\\Users\\alice\\private AcquisitionTarget.xlsx\"",
+    "sensitive": [
+      "AcquisitionTarget.xlsx"
+    ]
+  },
+  {
+    "case": "tilde_private_filename",
+    "input": "Failed loading \"~/private SecretSchedule.txt\"",
+    "sensitive": [
+      "SecretSchedule.txt"
+    ]
+  },
+  {
+    "case": "encoded_path",
+    "input": "Failed loading %2FUsers%2Falice%2FProjectSecret.txt",
+    "sensitive": [
+      "ProjectSecret"
+    ]
+  },
+  {
+    "case": "escaped_space_path",
+    "input": "Failed loading /Users/Alice\\ PrivateMiddle\\ Smith/cache.js",
+    "sensitive": [
+      "PrivateMiddle"
+    ]
+  },
+  {
+    "case": "no_space_parenthesis_path",
+    "input": "Failed loading /Users/alice/Private(ProjectSecret)/cache.js",
+    "sensitive": [
+      "ProjectSecret"
+    ]
+  },
+  {
+    "case": "no_space_bracket_path",
+    "input": "Failed loading /Users/alice/Private[ProjectSecret]/cache.js",
+    "sensitive": [
+      "ProjectSecret"
+    ]
+  },
+  {
+    "case": "fullwidth_path_new",
+    "input": "Failed loading ／Users／alice／ProjectSecret.txt",
+    "sensitive": [
+      "ProjectSecret"
+    ]
+  },
+  {
+    "case": "url_credentials",
+    "input": "Fetch failed https://alice:SecretPass@example.test/x",
+    "sensitive": [
+      "SecretPass"
+    ]
+  },
+  {
+    "case": "scheme_relative_new",
+    "input": "Fetch failed //internal.example.test/ProjectSecret",
+    "sensitive": [
+      "ProjectSecret"
+    ]
+  },
+  {
+    "case": "url_unicode_delimiter_new",
+    "input": "Fetch failed【https://example.test/ProjectSecret】",
+    "sensitive": [
+      "ProjectSecret"
+    ]
+  },
+  {
+    "case": "url_encoded_secret",
+    "input": "Fetch failed https://example.test/?token=pvtG7zW2",
+    "sensitive": [
+      "pvtG7zW2"
+    ]
+  },
+  {
+    "case": "blob_url",
+    "input": "Fetch failed blob:https://example.test/opaqueSecret",
+    "sensitive": [
+      "opaqueSecret"
+    ]
+  },
+  {
+    "case": "mailto",
+    "input": "Cannot open mailto:private.new@example.test",
+    "sensitive": [
+      "private.new"
+    ]
+  },
+  {
+    "case": "unicode_hex_normalized",
+    "input": "Identifier ａｂｃ１２３ rejected",
+    "sensitive": [
+      "abc123"
+    ]
+  },
+  {
+    "case": "separated_long_credentials",
+    "input": "Invalid secret=Qm7Lu2Xr9Vz4-Tp8Nk5Ws3Gh6-Fj9Ry2Uv7Za4",
+    "sensitive": [
+      "Qm7Lu2Xr9Vz4"
+    ]
+  }
+]

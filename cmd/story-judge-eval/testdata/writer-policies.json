@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "reviewer": {
+    "model": {"provider": "openai-compatible", "model": "synthetic-checker"},
+    "effort": "low"
+  },
+  "writers": [
+    {
+      "id": "fixture-low",
+      "policy": "frozen",
+      "settings": {
+        "model": {"provider": "openai-compatible", "model": "synthetic-writer-low"},
+        "effort": "low"
+      }
+    },
+    {
+      "id": "fixture-none",
+      "policy": "current",
+      "settings": {
+        "model": {"provider": "openai-compatible", "model": "synthetic-writer-none"},
+        "effort": "none"
+      }
+    }
+  ]
+}

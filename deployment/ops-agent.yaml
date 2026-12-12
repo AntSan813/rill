@@ -1,0 +1,31 @@
+# Merge into /etc/google-cloud-ops-agent/config.yaml on the dedicated beta VM.
+# See docs/deployment.md. Host installation and Cloud Logging delivery still
+# require a real-host check; this file does not configure IAM or retention.
+logging:
+  receivers:
+    finalfm_journal:
+      type: systemd_journald
+  processors:
+    finalfm_service_only:
+      type: exclude_logs
+      match_any:
+        - 'NOT (jsonPayload._SYSTEMD_UNIT = "finalfm.service" OR jsonPayload._SYSTEMD_UNIT = "finalfm@blue.service" OR jsonPayload._SYSTEMD_UNIT = "finalfm@green.service")'
+    finalfm_json:
+      type: parse_json
+      field: MESSAGE
+    finalfm_severity:
+      type: modify_fields
+      fields:
+        severity:
+          move_from: jsonPayload.severity
+          map_values:
+            WARN: WARNING
+  service:
+    pipelines:
+      # The dedicated host's application records have one collection path.
+      # Do not duplicate them through the built-in syslog pipeline.
+      default_pipeline:
+        receivers: []
+      finalfm:
+        receivers: [finalfm_journal]
+        processors: [finalfm_service_only, finalfm_json, finalfm_severity]

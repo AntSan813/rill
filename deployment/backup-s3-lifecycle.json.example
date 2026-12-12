@@ -1,0 +1,27 @@
+{
+  "Rules": [
+    {
+      "ID": "RillRecoveryCurrent14DaysNoncurrent7Days",
+      "Status": "Enabled",
+      "Filter": {
+        "Prefix": "recovery/"
+      },
+      "Expiration": {
+        "Days": 14
+      },
+      "NoncurrentVersionExpiration": {
+        "NoncurrentDays": 7
+      }
+    },
+    {
+      "ID": "RillRecoveryExpiredDeleteMarkers",
+      "Status": "Enabled",
+      "Filter": {
+        "Prefix": "recovery/"
+      },
+      "Expiration": {
+        "ExpiredObjectDeleteMarker": true
+      }
+    }
+  ]
+}

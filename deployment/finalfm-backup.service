@@ -1,0 +1,18 @@
+[Unit]
+Description=Rill daily local recovery archive
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /srv/finalfm/ops/scheduled_backup.py --keep 3
+TimeoutStartSec=20min
+TimeoutStopSec=120
+UMask=0077
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+SyslogIdentifier=finalfm-backup

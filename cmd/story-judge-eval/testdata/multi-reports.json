@@ -1,0 +1,25 @@
+[
+  {
+    "id": "court-rule",
+    "title": "Court adopts a new reporting rule",
+    "summary": "The rule takes effect in January and applies to small companies.",
+    "published_at": "2026-10-13T12:00:00Z",
+    "reports": [
+      {
+        "publisher": "Example Press",
+        "title": "Court adopts reporting rule",
+        "excerpt": "The court adopted a reporting rule.",
+        "article_text": "The court adopted the rule after a public hearing. It takes effect in January. The court said small companies must file a report annually.",
+        "url": "https://example.invalid/court-rule",
+        "published_at": "2026-10-13T10:00:00Z"
+      },
+      {
+        "publisher": "Other Press",
+        "title": "Small companies prepare for the rule",
+        "excerpt": "Small companies must prepare an annual report starting in January.",
+        "url": "https://other.invalid/reporting-rule",
+        "published_at": "2026-10-13T11:00:00Z"
+      }
+    ]
+  }
+]

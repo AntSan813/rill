@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "inputs": [
+    {
+      "id": "synthetic-case",
+      "spec": {
+        "channel": {
+          "id": "synthetic-station",
+          "name": "Synthetic fixture station",
+          "hosts": [
+            {"id": "mara", "name": "Mara"},
+            {"id": "jules", "name": "Jules"}
+          ]
+        },
+        "input": {
+          "story": {
+            "id": "synthetic-story",
+            "title": "Synthetic fixture evidence",
+            "sources": [
+              {"id": "synthetic-report", "excerpt": "Synthetic evidence for testing command plumbing; no real reporting or model output."}
+            ]
+          },
+          "max_words": 50
+        },
+        "citation_ids": ["synthetic-report"],
+        "max_words": 50,
+        "instructions": "Synthetic fixture instructions. Write only supplied evidence, keep citation IDs in source_ids metadata and use the exact host IDs.",
+        "review_instructions": "Synthetic fixture checker instructions. Check claims only against the supplied evidence.",
+        "story_id": "synthetic-story",
+        "writing_evidence_version": "reporting-input-v2"
+      }
+    }
+  ]
+}

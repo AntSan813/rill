@@ -1,0 +1,146 @@
+{
+  "about": [
+    {
+      "title": "The news, told to you.",
+      "text": "Rill turns the day’s reporting into spoken stories. Pick a station, press play, and stories follow one another until you’ve heard what’s new. Listening is free and does not require an account."
+    },
+    {
+      "title": "Why it exists",
+      "text": "There’s more news than ever and less time to read it. Most of us end up skimming headlines, falling behind or tuning out altogether. Listening fits the parts of the day that reading doesn’t: the commute, the gym, the dishes."
+    },
+    {
+      "title": "How a story is made",
+      "text": "Rill follows the news sites and blogs on each station. When something new is published, AI reads the reporting, writes a clear script, checks it against the sources and records it in natural voices. Every story keeps its transcript and links to the original articles."
+    },
+    {
+      "title": "Built on other people’s reporting",
+      "text": "Rill doesn’t do its own reporting. Every story starts with journalists’ work and links back to it, so you can read the full piece and support the outlets behind it."
+    },
+    {
+      "title": "Mistakes happen",
+      "text": "AI can get things wrong. Before you rely on something important, check the original sources, and tell us when a story misses the mark."
+    },
+    {
+      "title": "Make your own station",
+      "text": "Invited creators choose the sources, shape how their stories sound and edit each one before it airs. You can request an invitation on the Create page."
+    }
+  ],
+  "landing": {
+    "title": "Keep up. Then get on with your day.",
+    "text": "The news you’d normally read, told to you instead, so you can listen while life carries on.",
+    "intro": {
+      "title": "The same news. A better way to get it.",
+      "text": "Rill follows the news sites and blogs you’d read anyway and tells you what they’re reporting. No feeds to scroll, no articles to wade through. Just what happened, told clearly."
+    },
+    "features": [
+      {
+        "title": "Living under a rock?",
+        "text": "Back from a trip, a busy week or a break from the news? Press play and hear what you missed."
+      },
+      {
+        "title": "Rather listen than read?",
+        "text": "The same stories from the same sources, without staring at a screen. Just press play."
+      },
+      {
+        "title": "Too busy to keep up?",
+        "text": "Listen on the commute, at the gym or while you cook. When you’ve heard what’s new, Rill stops."
+      }
+    ],
+    "steps_title": "How it works",
+    "steps": [
+      {
+        "title": "Rill reads the news",
+        "text": "It follows news sites and blogs as they publish."
+      },
+      {
+        "title": "It writes the story",
+        "text": "AI turns the reporting into a clear spoken story and checks it against the original."
+      },
+      {
+        "title": "You listen",
+        "text": "On your phone or computer. Free, no account needed."
+      }
+    ]
+  },
+  "creators": {
+    "title": "Built for creators",
+    "text": "Pick the sources you trust, shape how your stories sound, and edit any script before it airs. Rill writes and records the stories. You stay the editor.",
+    "features": [
+      {
+        "title": "Follow the sources you trust",
+        "text": "News sites, blogs, RSS feeds and Bluesky accounts. Articles about the same event become one story."
+      },
+      {
+        "title": "Choose a format",
+        "text": "A conversation, an explainer, a quick take, or a host with a critic. Or let each story decide."
+      },
+      {
+        "title": "Give it a sound and a look",
+        "text": "Pick each host’s voice, the player your listeners see and the sound between stories."
+      },
+      {
+        "title": "Write the brief",
+        "text": "Say what your station covers, what it leaves out and how scripts should sound."
+      },
+      {
+        "title": "Edit before it airs",
+        "text": "Read every script in Drafts and change anything before you publish it."
+      },
+      {
+        "title": "Stay on budget",
+        "text": "Set a weekly usage limit, and see what your listeners play, without your own listening mixed in."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Describe your station",
+        "text": "The assistant suggests a starting setup you can change."
+      },
+      {
+        "title": "Shape it",
+        "text": "Sources, format, voices and a brief."
+      },
+      {
+        "title": "Publish",
+        "text": "Review the drafts and put your stories on air."
+      }
+    ]
+  },
+  "privacy": [
+    {
+      "title": "Listening without an account",
+      "text": "Public listening streams existing public recordings. It does not create an account or send listening history or completion records to your account. Normal server request logs may include network and browser information, such as your IP address, browser, requested address and request time."
+    },
+    {
+      "title": "Account and browser settings",
+      "text": "Signing in uses a session cookie to keep your account connected. Rill also uses browser storage for appearance and playback preferences and, when you are signed in, listening and session features. Private account features require an invitation and sign-in."
+    },
+    {
+      "title": "Advertising",
+      "text": "When advertising is enabled, third-party vendors, including Google, may use cookies and identifiers to serve and measure ads based on visits to Rill and other sites. You can opt out of personalized advertising through the choices linked below. Required privacy choices must be in place before applicable advertising is enabled."
+    },
+    {
+      "title": "Published content and links",
+      "text": "Public recordings include transcripts and links to their sources. Those external sites have their own privacy practices. Publish only content you intend to make public; existing private account content is not part of public listening."
+    }
+  ],
+  "contact": "",
+  "privacy_links": [
+    {
+      "title": "How Google uses data from sites that use its services",
+      "url": "https://policies.google.com/technologies/partner-sites"
+    },
+    {
+      "title": "Google privacy policy",
+      "url": "https://policies.google.com/privacy"
+    },
+    {
+      "title": "Opt out of personalized ads in Google Ads settings",
+      "url": "https://www.google.com/settings/ads"
+    },
+    {
+      "title": "Other advertisers' opt-out choices",
+      "url": "https://optout.aboutads.info/"
+    }
+  ]
+}

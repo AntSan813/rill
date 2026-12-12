@@ -1,0 +1,14 @@
+{
+  "project_id": "fictional-finalfm",
+  "project_cwd": "/fictional/finalfm",
+  "harness": "codex",
+  "station_id": "fictional-agent-station",
+  "api_origin": "https://fixture.invalid",
+  "checks": [
+    {
+      "command": ["scripts/go.sh", "test", "./..."],
+      "check": "scripts/go.sh test ./...",
+      "scope": "Fictional local fixture suite only; deployment and generated voice are unverified."
+    }
+  ]
+}

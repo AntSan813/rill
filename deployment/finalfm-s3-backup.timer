@@ -1,0 +1,11 @@
+[Unit]
+Description=Rill hourly retry of private S3 recovery copy
+
+[Timer]
+OnCalendar=*-*-* *:15:00 UTC
+RandomizedDelaySec=2min
+Persistent=true
+Unit=finalfm-s3-backup.service
+
+[Install]
+WantedBy=timers.target

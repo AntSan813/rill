@@ -1,0 +1,7 @@
+/* Sources: the account's own sources and the shared catalog beside them. */
+
+.sources-page .owned-sources { margin-top: 28px; border-top: 0; padding-top: 0; }
+.sources-loading { display: flex; align-items: center; gap: 8px; margin-top: 24px; }
+.sources-error { display: flex; align-items: center; gap: 12px; margin-top: 24px; color: var(--destructive); font-size: 13px; }
+.sources-catalog { margin-top: 36px; border-top: 0; padding-top: 0; }
+.sources-catalog .section-heading a { color: var(--primary); font-weight: 600; }

@@ -1,0 +1,29 @@
+/* The waiting surface shares the story's type: kicker, title, body, then actions. */
+.station-wait { min-width: 0; }
+.station-wait h2 { margin-top: 16px; }
+.station-wait .wait-body { max-width: 46ch; margin-top: 18px; color: var(--muted-foreground); font-size: 17px; line-height: 1.55; text-wrap: pretty; }
+.station-wait[data-wait="caught-up"] .wait-light, .station-wait[data-wait="listening"] .wait-light { background: var(--healthy); box-shadow: 0 0 0 4px color-mix(in srgb, var(--healthy) 22%, transparent); }
+.station-wait[data-wait="paused"] .wait-light { background: var(--muted-foreground); box-shadow: 0 0 0 4px color-mix(in srgb, var(--muted-foreground) 22%, transparent); }
+.station-wait[data-wait="blocked"] .wait-light { background: var(--destructive); box-shadow: 0 0 0 4px color-mix(in srgb, var(--destructive) 22%, transparent); }
+.station-wait[data-wait="preparing"] .wait-light { animation: wait-breathe 2.4s ease-in-out infinite; }
+@keyframes wait-breathe { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--host-first) 10%, transparent); } }
+.wait-steps { display: flex; align-items: center; gap: 0; margin: 24px 0 0; padding: 0; list-style: none; }
+.wait-steps li { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 0 14px; border-radius: 999px; background: color-mix(in srgb, var(--foreground) 9%, transparent); color: var(--muted-foreground); font-size: 13px; font-weight: 550; }
+.wait-steps li + li { position: relative; margin-left: 30px; }
+.wait-steps li + li::before { content: ""; position: absolute; right: calc(100% + 3px); top: 50%; width: 24px; height: 1px; background: color-mix(in srgb, var(--foreground) 22%, transparent); }
+.wait-steps li i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.wait-steps li svg { width: 13px; height: 13px; }
+.wait-steps li[data-state="done"] { color: var(--healthy); }
+.wait-steps li[data-state="now"] { color: var(--foreground); background: color-mix(in srgb, var(--host-first) 22%, transparent); }
+.wait-steps li[data-state="now"] i { background: var(--host-first); }
+.wait-estimate { margin-top: 10px; color: var(--muted-foreground); font-size: 13px; line-height: 1.5; }
+.station-wait-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.station-wait-actions [data-slot="button"] { height: 44px; padding-inline: 18px; }
+@media (max-width: 700px) {
+  .station-wait .wait-body { font-size: 15px; margin-top: 12px; }
+  .wait-steps { margin-top: 18px; }
+  .wait-steps li { padding-inline: 9px; gap: 5px; font-size: 12px; }
+  .wait-steps li + li { margin-left: 16px; }
+  .wait-steps li + li::before { width: 10px; }
+  .station-wait-actions { margin-top: 20px; }
+}

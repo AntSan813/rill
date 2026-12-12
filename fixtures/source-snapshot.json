@@ -1,0 +1,86 @@
+{
+  "articles": [
+    {
+      "id": "demo-01-open-weights-inference",
+      "url": "https://press.example.org/2026/12/open-weights-fp4-kernels",
+      "publisher": "Systems Dispatch",
+      "title": "Open-weights inference engines cut 70B memory footprint by 42% with fused FP4 kernels",
+      "excerpt": "A new compiler pass fuses dequantization and grouped-query attention in SRAM, allowing 70-billion-parameter open-weights models to serve 32k-token contexts on a single 48 GB workstation GPU with under 18 ms inter-token latency.",
+      "published_at": "2026-12-12T04:00:00Z",
+      "retrieved_at": "2026-12-12T04:15:00Z",
+      "labels": [
+        "Technology",
+        "AI",
+        "Models"
+      ]
+    },
+    {
+      "id": "demo-02-open-weights-benchmark",
+      "url": "https://bench.example.org/reports/fp4-accuracy-retention",
+      "publisher": "Compute Review",
+      "title": "Independent evaluation confirms fused FP4 retains 99.1% of BF16 coding and reasoning accuracy",
+      "excerpt": "Across six coding, math, and long-context retrieval suites, fused FP4 quantization stayed within 0.9 percentage points of BF16 baselines while cutting per-million-token energy consumption by 38% on mid-tier server GPUs.",
+      "published_at": "2026-12-12T03:30:00Z",
+      "retrieved_at": "2026-12-12T04:15:00Z",
+      "labels": [
+        "Technology",
+        "AI",
+        "Models"
+      ]
+    },
+    {
+      "id": "demo-03-sqlite-wal-checkpoint",
+      "url": "https://dbnotes.example.org/sqlite-concurrent-writers",
+      "publisher": "Data Systems Weekly",
+      "title": "Single-node SQLite WAL services handle 18,000 mixed reads and writes per second in new field report",
+      "excerpt": "Engineering teams moving moderate-scale SaaS backends onto embedded SQLite with WAL mode, immediate write transactions, and periodic S3 snapshots reported lower tail latency and a 70% drop in operational incident pages.",
+      "published_at": "2026-12-12T02:00:00Z",
+      "retrieved_at": "2026-12-12T04:15:00Z",
+      "labels": [
+        "Technology",
+        "Infrastructure"
+      ]
+    },
+    {
+      "id": "demo-04-opus-speech-bitrate",
+      "url": "https://audio.example.org/2026/opus-32k-voice-study",
+      "publisher": "Broadcast Engineering Journal",
+      "title": "Listening study shows 32 kbps VBR Opus matches 128 kbps MP3 for conversational speech",
+      "excerpt": "Double-blind tests with 420 listeners across headphones and car speakers found no statistically significant preference between 32 kbps mono variable-bitrate Opus in MP4 containers and legacy 128 kbps MP3 streams for two-host news dialogue.",
+      "published_at": "2026-12-11T21:00:00Z",
+      "retrieved_at": "2026-12-12T04:15:00Z",
+      "labels": [
+        "Technology",
+        "Products"
+      ]
+    },
+    {
+      "id": "demo-05-durable-workflows-ai",
+      "url": "https://infra.example.org/2026/durable-execution-llm-pipelines",
+      "publisher": "Cloud Architecture Notes",
+      "title": "Why production AI teams are moving multi-stage LLM pipelines onto durable workflow engines",
+      "excerpt": "Instead of retrying whole multi-step generation jobs after provider rate limits or 503 outages, teams are checkpointing draft, verification, and synthesis steps as durable workflows with bounded backoff and idempotent receipts.",
+      "published_at": "2026-12-11T18:00:00Z",
+      "retrieved_at": "2026-12-12T04:15:00Z",
+      "labels": [
+        "Technology",
+        "AI",
+        "Infrastructure"
+      ]
+    },
+    {
+      "id": "demo-06-eval-frozen-inputs",
+      "url": "https://evals.example.org/2026/frozen-snapshot-bakeoffs",
+      "publisher": "Applied AI Quarterly",
+      "title": "Frozen-input model bake-offs expose hidden verbosity drift in production LLM upgrades",
+      "excerpt": "Replaying identical historical evidence bundles across candidate models revealed that several cheaper releases passed automated schema checks while silently doubling spoken word counts and inflating downstream TTS bills.",
+      "published_at": "2026-12-11T14:30:00Z",
+      "retrieved_at": "2026-12-12T04:15:00Z",
+      "labels": [
+        "Technology",
+        "AI",
+        "Models"
+      ]
+    }
+  ]
+}

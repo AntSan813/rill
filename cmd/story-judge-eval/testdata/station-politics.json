@@ -1,0 +1,17 @@
+{
+  "id": "fixture-politics",
+  "name": "The Fixture Politics Desk",
+  "description": "Synthetic politics reporting for evaluator dry runs.",
+  "labels": ["Politics"],
+  "brief": "Legacy politics mission, retained for the baseline binary.",
+  "producer_brief": {
+    "version": 1,
+    "persona": {"archetype": "explainer", "note": "Explain what the decision means."},
+    "audience": {"knowledge": "informed", "wants": ["stay_current", "understand_why"]},
+    "mission": {"statement": "Explain government and court decisions.", "always_cover": ["Court rulings"], "leave_out": ["Celebrity politics"]},
+    "airtime": {"event_promotion": "skip", "politics": "mention", "policy": "deep"},
+    "updates": "lead_with_change",
+    "sourcing": {"single_source": true, "label_opinion": true, "responses": true},
+    "style": {"do": ["Use plain language"], "avoid": ["hype words"]}
+  }
+}

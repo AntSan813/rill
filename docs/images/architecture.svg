@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 660" width="1240" height="660" role="img" aria-label="Rill System Architecture and Temporal Durable Production Pipeline">
+  <defs>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1b1422"/>
+      <stop offset="100%" stop-color="#22192b"/>
+    </linearGradient>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#f7c04a"/>
+    </marker>
+    <marker id="arrowLilac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#b9a6ff"/>
+    </marker>
+    <marker id="arrowRose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#ff94a8"/>
+    </marker>
+    <marker id="arrowMint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#8fe0b0"/>
+    </marker>
+  </defs>
+
+  <rect x="2" y="2" width="1236" height="656" rx="22" fill="url(#canvasBg)" stroke="#4a3a55" stroke-width="1.5"/>
+
+  <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <!-- Header -->
+    <text x="34" y="44" font-size="21" font-weight="700" fill="#f7eff6" letter-spacing="-0.3">Rill System Architecture &amp; Durable Production Pipeline</text>
+    <text x="34" y="66" font-size="13" fill="#c5b4c7">Single-binary Go server + SQLite WAL + React 19 Sleeve player · Opaque IDs only cross the Temporal history boundary</text>
+
+    <!-- Legend pills -->
+    <g transform="translate(884, 26)">
+      <rect x="0" y="0" width="96" height="24" rx="12" fill="#31253c" stroke="#f7c04a" stroke-opacity="0.6"/>
+      <circle cx="14" cy="12" r="4" fill="#f7c04a"/>
+      <text x="24" y="16" font-size="11" font-weight="600" fill="#f7eff6">Core Flow</text>
+
+      <rect x="106" y="0" width="106" height="24" rx="12" fill="#31253c" stroke="#b9a6ff" stroke-opacity="0.6"/>
+      <circle cx="120" cy="12" r="4" fill="#b9a6ff"/>
+      <text x="130" y="16" font-size="11" font-weight="600" fill="#f7eff6">Temporal</text>
+
+      <rect x="222" y="0" width="104" height="24" rx="12" fill="#31253c" stroke="#8fe0b0" stroke-opacity="0.6"/>
+      <circle cx="236" cy="12" r="4" fill="#8fe0b0"/>
+      <text x="246" y="16" font-size="11" font-weight="600" fill="#f7eff6">Immutable</text>
+    </g>
+
+    <!-- =================================================================== -->
+    <!-- BAND 1: Ingestion, Storage, Editorial Curation & Listening          -->
+    <!-- =================================================================== -->
+    <rect x="28" y="88" width="1184" height="210" rx="16" fill="#251b2e" stroke="#4a3a55" stroke-width="1.2"/>
+    <rect x="44" y="102" width="12" height="12" rx="3" fill="#f7c04a"/>
+    <text x="64" y="113" font-size="12.5" font-weight="700" fill="#f7c04a" letter-spacing="0.8">BAND 1 · ACQUISITION, CURATION &amp; FINITE LISTENING</text>
+
+    <!-- Node 1.1: Connectors (x=44..298, w=254) -->
+    <rect x="44" y="130" width="254" height="148" rx="12" fill="#31253c" stroke="#5b4968" stroke-width="1.2"/>
+    <text x="60" y="155" font-size="14" font-weight="700" fill="#f7eff6">Multi-Connector Ingestion</text>
+    <text x="60" y="177" font-size="12" fill="#c5b4c7">• RSS / Atom feeds (8 MiB cap)</text>
+    <text x="60" y="196" font-size="12" fill="#c5b4c7">• robots.txt Website scraper</text>
+    <text x="60" y="215" font-size="12" fill="#c5b4c7">• Bluesky public DID feeds</text>
+    <text x="60" y="234" font-size="12" fill="#c5b4c7">• Bounded fuller-article capture</text>
+    <rect x="56" y="246" width="230" height="22" rx="6" fill="#251b2e"/>
+    <text x="171" y="261" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8fe0b0">SSRF-hardened public dialer</text>
+
+    <!-- Arrow 1.1 -> 1.2 -->
+    <line x1="298" y1="204" x2="332" y2="204" stroke="#f7c04a" stroke-width="2" marker-end="url(#arrowGold)"/>
+
+    <!-- Node 1.2: SQLite WAL (x=340..604, w=264) -->
+    <rect x="340" y="130" width="264" height="148" rx="12" fill="#31253c" stroke="#f7c04a" stroke-opacity="0.7" stroke-width="1.3"/>
+    <text x="356" y="155" font-size="14" font-weight="700" fill="#f7eff6">SQLite WAL (110 Tables)</text>
+    <text x="356" y="177" font-size="12" fill="#c5b4c7">• Source reports &amp; versions</text>
+    <text x="356" y="196" font-size="12" fill="#c5b4c7">• Stories, Storylines &amp; coverage</text>
+    <text x="356" y="215" font-size="12" fill="#c5b4c7">• Micro-USD weekly usage ledger</text>
+    <text x="356" y="234" font-size="12" fill="#c5b4c7">• Telemetry &amp; 41 Insight rollups</text>
+    <rect x="352" y="246" width="240" height="22" rx="6" fill="#251b2e"/>
+    <text x="472" y="261" text-anchor="middle" font-size="10.5" font-weight="600" fill="#f7c04a">WAL + FK + txlock=immediate</text>
+
+    <!-- Arrow 1.2 -> 1.3 -->
+    <line x1="604" y1="204" x2="638" y2="204" stroke="#f7c04a" stroke-width="2" marker-end="url(#arrowGold)"/>
+
+    <!-- Node 1.3: Editorial Curation (x=646..900, w=254) -->
+    <rect x="646" y="130" width="254" height="148" rx="12" fill="#31253c" stroke="#5b4968" stroke-width="1.2"/>
+    <text x="662" y="155" font-size="14" font-weight="700" fill="#f7eff6">Editorial Curation Engine</text>
+    <text x="662" y="177" font-size="12" fill="#c5b4c7">• Event &amp; storyline matching</text>
+    <text x="662" y="196" font-size="12" fill="#c5b4c7">• Producer Briefs &amp; airtime weights</text>
+    <text x="662" y="215" font-size="12" fill="#c5b4c7">• Story Judge v6 (skip → deep)</text>
+    <text x="662" y="234" font-size="12" fill="#c5b4c7">• 4 presentation formats &amp; depth</text>
+    <rect x="658" y="246" width="230" height="22" rx="6" fill="#251b2e"/>
+    <text x="773" y="261" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ff94a8">Owner-scoped source isolation</text>
+
+    <!-- Arrow 1.3 -> 1.4 -->
+    <line x1="900" y1="204" x2="934" y2="204" stroke="#f7c04a" stroke-width="2" marker-end="url(#arrowGold)"/>
+
+    <!-- Node 1.4: Sleeve React Player (x=942..1196, w=254) -->
+    <rect x="942" y="130" width="254" height="148" rx="12" fill="#31253c" stroke="#8fe0b0" stroke-opacity="0.7" stroke-width="1.3"/>
+    <text x="958" y="155" font-size="14" font-weight="700" fill="#f7eff6">Finite Queue &amp; Sleeve UI</text>
+    <text x="958" y="177" font-size="12" fill="#c5b4c7">• Arrivals → Fresh → Unheard</text>
+    <text x="958" y="196" font-size="12" fill="#c5b4c7">• Unified radial grooved-disc stage</text>
+    <text x="958" y="215" font-size="12" fill="#c5b4c7">• Synced transcript &amp; citations</text>
+    <text x="958" y="234" font-size="12" fill="#c5b4c7">• Screen-off queue continuation</text>
+    <rect x="954" y="246" width="230" height="22" rx="6" fill="#251b2e"/>
+    <text x="1069" y="261" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8fe0b0">React 19 + SSR fallback + Studio</text>
+
+    <!-- Vertical bridge between Band 1 and Band 2 -->
+    <path d="M 773 278 L 773 316 L 149 316 L 149 336" fill="none" stroke="#b9a6ff" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrowLilac)"/>
+    <rect x="336" y="304" width="330" height="24" rx="12" fill="#1b1422" stroke="#b9a6ff" stroke-opacity="0.7"/>
+    <text x="501" y="320" text-anchor="middle" font-size="11" font-weight="600" fill="#b9a6ff">Dispatches opaque Operation ID + 6h Deadline</text>
+
+    <!-- Return path from Immutable Cache back to Sleeve Player -->
+    <path d="M 1106 382 L 1106 286" fill="none" stroke="#8fe0b0" stroke-width="2" marker-end="url(#arrowMint)"/>
+
+    <!-- =================================================================== -->
+    <!-- BAND 2: Temporal Durable Production Pipeline                        -->
+    <!-- =================================================================== -->
+    <rect x="28" y="340" width="1184" height="292" rx="16" fill="#251b2e" stroke="#b9a6ff" stroke-opacity="0.6" stroke-width="1.3"/>
+    <rect x="44" y="354" width="12" height="12" rx="3" fill="#b9a6ff"/>
+    <text x="64" y="365" font-size="12.5" font-weight="700" fill="#b9a6ff" letter-spacing="0.8">BAND 2 · TEMPORAL DURABLE PRODUCTION PIPELINE (OPTIONAL; IN-PROCESS FALLBACK BY DEFAULT)</text>
+
+    <!-- Stage 2.1: StationPreparation (x=44..254, w=210) -->
+    <rect x="44" y="384" width="210" height="168" rx="12" fill="#31253c" stroke="#b9a6ff" stroke-opacity="0.7" stroke-width="1.2"/>
+    <text x="58" y="408" font-size="13.5" font-weight="700" fill="#f7eff6">StationPreparation</text>
+    <text x="58" y="425" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#b9a6ff">rill.station-prep.v1</text>
+    <text x="58" y="449" font-size="11.5" fill="#c5b4c7">• Selects next 2 targets</text>
+    <text x="58" y="467" font-size="11.5" fill="#c5b4c7">• Checks weekly budgets</text>
+    <text x="58" y="485" font-size="11.5" fill="#c5b4c7">• Durable backoff sleep</text>
+    <text x="58" y="502" font-size="11.5" fill="#c5b4c7">  on 429 / 5xx / pauses</text>
+    <rect x="56" y="518" width="186" height="22" rx="6" fill="#251b2e"/>
+    <text x="149" y="533" text-anchor="middle" font-size="10.5" font-weight="600" fill="#f7c04a">Effect receipts fence retries</text>
+
+    <!-- Arrow 2.1 -> 2.2 -->
+    <line x1="254" y1="466" x2="278" y2="466" stroke="#b9a6ff" stroke-width="2" marker-end="url(#arrowLilac)"/>
+
+    <!-- Stage 2.2: Child Dialogue Workflow (x=286..748, w=462) -->
+    <rect x="286" y="384" width="462" height="168" rx="12" fill="#2b2036" stroke="#ff94a8" stroke-opacity="0.7" stroke-width="1.3"/>
+    <text x="302" y="408" font-size="13.5" font-weight="700" fill="#f7eff6">Child Workflow: Dialogue</text>
+    <text x="732" y="408" text-anchor="end" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#ff94a8">rill.dialogue.v1</text>
+
+    <!-- Inner steps inside Dialogue -->
+    <rect x="302" y="424" width="96" height="60" rx="8" fill="#31253c" stroke="#5b4968"/>
+    <text x="350" y="446" text-anchor="middle" font-size="12" font-weight="700" fill="#f7eff6">1. Draft</text>
+    <text x="350" y="463" text-anchor="middle" font-size="10.5" fill="#c5b4c7">Writer LLM</text>
+    <text x="350" y="476" text-anchor="middle" font-size="10" fill="#a894ae">+ citations</text>
+
+    <line x1="398" y1="454" x2="416" y2="454" stroke="#f7c04a" stroke-width="1.7" marker-end="url(#arrowGold)"/>
+
+    <rect x="422" y="424" width="96" height="60" rx="8" fill="#31253c" stroke="#5b4968"/>
+    <text x="470" y="446" text-anchor="middle" font-size="12" font-weight="700" fill="#f7eff6">2. Cut</text>
+    <text x="470" y="463" text-anchor="middle" font-size="10.5" fill="#c5b4c7">Optional</text>
+    <text x="470" y="476" text-anchor="middle" font-size="10" fill="#a894ae">word ceiling</text>
+
+    <line x1="518" y1="454" x2="536" y2="454" stroke="#f7c04a" stroke-width="1.7" marker-end="url(#arrowGold)"/>
+
+    <rect x="542" y="424" width="190" height="60" rx="8" fill="#31253c" stroke="#ff94a8" stroke-opacity="0.8"/>
+    <text x="637" y="446" text-anchor="middle" font-size="12" font-weight="700" fill="#f7eff6">3. Checker Review</text>
+    <text x="637" y="463" text-anchor="middle" font-size="10.5" fill="#c5b4c7">Independent Reviewer LLM</text>
+    <text x="637" y="476" text-anchor="middle" font-size="10" fill="#ff94a8">verifies frozen evidence</text>
+
+    <!-- Bounded revision loop -->
+    <path d="M 656 484 L 656 520 L 544 520" fill="none" stroke="#ff94a8" stroke-width="1.6" marker-end="url(#arrowRose)"/>
+    <rect x="302" y="504" width="236" height="32" rx="8" fill="#251b2e" stroke="#ff94a8" stroke-opacity="0.65"/>
+    <text x="420" y="524" text-anchor="middle" font-size="11" font-weight="600" fill="#ff94a8">≤ 1 Bounded Revision → Re-check</text>
+    <path d="M 538 511 L 592 511 L 592 490" fill="none" stroke="#ff94a8" stroke-width="1.4" stroke-dasharray="3 3" marker-end="url(#arrowRose)"/>
+
+    <!-- Arrow 2.2 -> 2.3 -->
+    <line x1="748" y1="466" x2="772" y2="466" stroke="#f7c04a" stroke-width="2" marker-end="url(#arrowGold)"/>
+
+    <!-- Stage 2.3: RecordPublication (x=780..988, w=208) -->
+    <rect x="780" y="384" width="208" height="168" rx="12" fill="#31253c" stroke="#f7c04a" stroke-opacity="0.7" stroke-width="1.2"/>
+    <text x="794" y="408" font-size="13.5" font-weight="700" fill="#f7eff6">RecordPublication</text>
+    <text x="794" y="425" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#f7c04a">audio synthesis</text>
+    <text x="794" y="449" font-size="11.5" fill="#c5b4c7">• spoken-numbers-v3</text>
+    <text x="794" y="467" font-size="11.5" fill="#c5b4c7">• Multi-host TTS</text>
+    <text x="794" y="485" font-size="11.5" fill="#c5b4c7">• 32 kbps VBR Opus MP4</text>
+    <text x="794" y="502" font-size="11.5" fill="#c5b4c7">• PCM voice-map frames</text>
+    <rect x="792" y="518" width="184" height="22" rx="6" fill="#251b2e"/>
+    <text x="884" y="533" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8fe0b0">Static CGO libopus encoder</text>
+
+    <!-- Arrow 2.3 -> 2.4 -->
+    <line x1="988" y1="466" x2="1012" y2="466" stroke="#8fe0b0" stroke-width="2" marker-end="url(#arrowMint)"/>
+
+    <!-- Stage 2.4: Immutable Cache (x=1020..1196, w=176) -->
+    <rect x="1020" y="384" width="176" height="168" rx="12" fill="#31253c" stroke="#8fe0b0" stroke-opacity="0.8" stroke-width="1.3"/>
+    <text x="1034" y="408" font-size="13.5" font-weight="700" fill="#f7eff6">Immutable Cache</text>
+    <text x="1034" y="434" font-size="11.5" fill="#c5b4c7">• Atomic inode</text>
+    <text x="1034" y="451" font-size="11.5" fill="#c5b4c7">  swap on disk</text>
+    <text x="1034" y="473" font-size="11.5" fill="#c5b4c7">• Shared across</text>
+    <text x="1034" y="490" font-size="11.5" fill="#c5b4c7">  public listeners</text>
+    <rect x="1032" y="514" width="152" height="26" rx="6" fill="#251b2e"/>
+    <text x="1108" y="531" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8fe0b0">Zero re-billing</text>
+
+    <!-- Bottom footer strip inside Band 2 (single text element with tspan: impossible to collide) -->
+    <rect x="44" y="566" width="1152" height="50" rx="10" fill="#1b1422" stroke="#4a3a55"/>
+    <text x="62" y="587" font-size="12" fill="#c5b4c7"><tspan font-weight="700" fill="#f7eff6">Privacy &amp; Cost Guardrails:  </tspan>Scripts, prompts, evidence, API keys, and audio bytes never enter Temporal workflow history.</text>
+    <text x="62" y="605" font-size="11.5" fill="#a894ae">Every paid LLM/TTS attempt reserves micro-USD against weekly station + Shared caps · Replay determinism verified across 6 historical workflow captures.</text>
+  </g>
+</svg>

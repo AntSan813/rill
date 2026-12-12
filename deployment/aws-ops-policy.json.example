@@ -1,0 +1,26 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "InspectDedicatedBackupBucket",
+      "Effect": "Allow",
+      "Action": ["s3:ListBucket", "s3:GetBucketLocation", "s3:GetBucketPublicAccessBlock", "s3:GetBucketVersioning"],
+      "Resource": "arn:aws:s3:::REPLACE_WITH_FINALFM_BACKUP_BUCKET"
+    },
+    {
+      "Sid": "CopyAndVerifyRecoveryArchives",
+      "Effect": "Allow",
+      "Action": ["s3:PutObject", "s3:GetObject", "s3:AbortMultipartUpload"],
+      "Resource": "arn:aws:s3:::REPLACE_WITH_FINALFM_BACKUP_BUCKET/recovery/*"
+    },
+    {
+      "Sid": "WriteDedicatedApplicationAndHealthLogs",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogStream", "logs:DescribeLogStreams", "logs:PutLogEvents"],
+      "Resource": [
+        "arn:aws:logs:us-east-1:REPLACE_WITH_PERSONAL_ACCOUNT_ID:log-group:/finalfm/beta/app:*",
+        "arn:aws:logs:us-east-1:REPLACE_WITH_PERSONAL_ACCOUNT_ID:log-group:/finalfm/beta/health:*"
+      ]
+    }
+  ]
+}

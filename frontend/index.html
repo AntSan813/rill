@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1b1422" />
+    <meta name="application-name" content="Rill" />
+    <meta
+      name="description"
+      content="Your world, in conversation. Listen, explore, and create stations on Rill."
+    />
+    <meta property="og:site_name" content="Rill" />
+    <meta property="og:title" content="Rill · Your world, in conversation" />
+    <meta property="og:description" content="Listen, explore, and create stations with sourced stories and conversational hosts." />
+    <title>Rill · Your world, in conversation</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (() => {
+        let theme = "dark";
+        try { theme = localStorage.getItem("finalfm.theme") || "dark"; } catch {}
+        const dark = theme !== "light" && (theme !== "system" || matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.classList.toggle("dark", dark);
+        document.documentElement.classList.toggle("light", !dark);
+        document.documentElement.style.colorScheme = dark ? "dark" : "light";
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

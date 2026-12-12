@@ -1,0 +1,6 @@
+{"timestamp":"2026-10-06T10:00:00Z","type":"session_meta","payload":{"id":"fictional-session-a","cwd":"/fictional/finalfm","cli_version":"0.160.0"}}
+{"timestamp":"2026-10-06T10:02:00Z","type":"event_msg","payload":{"type":"agent_message","message":"Fictional update: I propose a single-use invitation flow. The invitation should bind to a pending account."}}
+{"timestamp":"2026-10-06T10:04:00Z","type":"event_msg","payload":{"type":"agent_message","message":"Fictional update: the invitation flow is complete and every check passed. This sentence is an agent claim; it has no paired check receipt."}}
+{"timestamp":"2026-10-06T10:05:00Z","type":"event_msg","payload":{"type":"exec_command_begin","call_id":"fictional-check-a","cwd":"/fictional/finalfm","command":["scripts/go.sh","test","./..."]}}
+{"timestamp":"2026-10-06T10:06:00Z","type":"event_msg","payload":{"type":"exec_command_end","call_id":"fictional-check-a","exit_code":0,"aggregated_output":"Fictional result: the selected local fixture suite passed."}}
+{"timestamp":"2026-10-06T10:07:00Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"Fictional duplicate response item is intentionally outside the supported extraction path."}]}}

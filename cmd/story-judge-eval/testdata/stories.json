@@ -1,0 +1,6 @@
+[
+  {"id":"skip","title":"Event ticket sale","publisher":"Example Press","published_at":"2026-10-13T12:00:00Z","summary":"Register now for a pass.","url":"https://example.invalid/tickets"},
+  {"id":"mention","title":"Small product change","publisher":"Example Vendor","published_at":"2026-10-13T11:00:00Z","summary":"A small convenience feature was released.","url":"https://example.invalid/change"},
+  {"id":"segment","title":"Policy dispute","publisher":"Example Press","published_at":"2026-10-13T10:00:00Z","summary":"A court heard a dispute about a proposed safety policy.","url":"https://example.invalid/policy"},
+  {"id":"deep","title":"Research findings","publisher":"Example Press","published_at":"2026-10-13T09:00:00Z","summary":"Researchers published findings and bounded limitations.","url":"https://example.invalid/findings"}
+]

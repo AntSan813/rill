@@ -1,0 +1,71 @@
+/* Player styles. Every drawn stage is a box with its canvas behind any HTML art;
+   Cover ring and Disc ring are square, the panel styles fill their column. */
+.player-stage { position: relative; width: 100%; aspect-ratio: 1; }
+.player-stage > canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.player-stage:is([data-style="cover"], [data-style="disc"]) { display: grid; place-items: center; }
+.player-stage[data-style="cover"] .stage-cover { position: relative; width: 75%; transition: opacity var(--motion-gentle) var(--motion-ease-out); }
+.player-stage:is([data-state="caught-up"], [data-state="idle"]) .stage-cover,
+.player-stage:is([data-state="caught-up"], [data-state="idle"]) .stage-disc { opacity: .55; }
+/* Disc ring: the Rill disc turns like a record, about six turns a minute, and stops where it is. */
+.stage-disc { position: relative; width: 73.5%; line-height: 0; border-radius: 50%; box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--foreground) 30%, transparent); transition: opacity var(--motion-gentle) var(--motion-ease-out); animation: mark-turn 10s linear infinite paused; }
+.stage-disc .rill-mark { width: 100%; height: auto; }
+.player-stage[data-style="disc"][data-state="playing"] .stage-disc { animation-play-state: running; }
+.player-stage[data-style="lines"] { border-radius: 28px; background: color-mix(in srgb, var(--card) 70%, transparent); overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .stage-disc { animation: none; } }
+
+/* Studio script turn track. */
+.turn-track { position: relative; width: 100%; margin: 0; }
+.turn-track > canvas { display: block; width: 100%; height: 100%; }
+.turn-track.is-script { height: 96px; }
+.turn-track.is-script[data-compact] { height: 84px; }
+
+/* Previews in Studio and Preferences use the sample story. */
+.style-preview { display: grid; place-items: center; min-width: 0; }
+.style-preview > .player-stage { width: min(100%, 440px); }
+.style-preview[data-compact] > .player-stage { width: min(100%, 300px); }
+
+@media (max-width: 700px) {
+  .stage-art:has(.player-stage) { width: 100%; }
+  .stage-art .player-stage:is([data-style="cover"], [data-style="disc"]) { width: min(100%, 290px); margin: 0 auto; }
+  .stage-art .player-stage:not([data-style="cover"], [data-style="disc"]) { aspect-ratio: auto; height: 250px; }
+}
+
+/* Studio › Player style: the four styles beside a live preview with the sample story. */
+.player-style-picker { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: 28px; align-items: start; }
+.player-style-options { display: grid; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.player-style-options legend { padding: 0; margin-bottom: 4px; font: 700 20px/1.3 var(--font-heading); letter-spacing: -.3px; }
+.player-style-options > p { margin: 0 0 6px; color: var(--muted-foreground); font-size: 14px; line-height: 1.5; }
+.player-style-option { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 18px; cursor: pointer; transition: border-color var(--motion-quick) var(--motion-ease-out); }
+.player-style-option:has(:checked) { border-color: var(--primary); }
+.player-style-option:has(:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+.player-style-option input { margin-top: 2px; }
+.player-style-option strong { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 650; }
+.player-style-option small { display: block; margin-top: 4px; color: var(--muted-foreground); font-size: 13px; line-height: 1.45; }
+.default-tag { padding: 1px 7px; border: 1px solid currentColor; border-radius: 999px; color: var(--primary); font-size: 11px; font-style: normal; font-weight: 600; }
+.player-style-live { position: sticky; top: 0; display: grid; gap: 12px; min-width: 0; }
+.player-style-live-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; color: var(--muted-foreground); font-size: 13px; }
+.player-style-live-head > span { display: inline-flex; align-items: center; gap: 8px; }
+.player-style-show { display: inline-flex; padding: 3px; border: 1px solid var(--border); border-radius: 999px; }
+.player-style-show button { min-height: 32px; padding: 4px 14px; border-radius: 999px; color: var(--muted-foreground); font-size: 13px; font-weight: 550; }
+.player-style-show button[aria-pressed="true"] { background: color-mix(in srgb, var(--foreground) 10%, transparent); color: var(--foreground); }
+.player-style-frame { display: grid; align-content: center; gap: 18px; min-height: 440px; padding: 28px; border-radius: 28px; background: var(--card); box-shadow: var(--card-edge); }
+.player-style-sample { color: var(--muted-foreground); font-size: 13px; text-align: center; }
+.player-style-sample span { display: block; margin-bottom: 2px; color: var(--foreground); font-weight: 600; }
+@media (max-width: 900px) {
+  .player-style-picker { grid-template-columns: minmax(0, 1fr); }
+  .player-style-live { position: static; order: -1; }
+  .player-style-frame { min-height: 0; padding: 18px; }
+}
+
+/* Studio turn track: the draft overview, the publication review and the published transcript. */
+.script-track-overview, .script-track-review { display: grid; gap: 8px; margin: 0 0 18px; padding: 16px 18px 12px; border-radius: 20px; background: var(--card); box-shadow: var(--card-edge); }
+.creator-publish-dialog .script-track-review { padding: 0; background: none; box-shadow: none; }
+.script-track-meta { color: var(--muted-foreground); font-size: 13px; line-height: 1.5; }
+.script-track-review .script-track-meta + .turn-track { margin-bottom: 6px; }
+.track-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--muted-foreground); font-size: 12px; }
+.track-legend:empty { display: none; }
+.track-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.track-legend i { display: inline-block; width: 14px; height: 10px; border-radius: 3px; }
+.track-legend .legend-edited { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--host-first) 55%, transparent) 0 2px, transparent 2px 5px); box-shadow: inset 0 0 0 1px var(--host-first); }
+.track-legend .legend-moved { width: 8px; height: 8px; border-radius: 1px; transform: rotate(45deg); background: var(--destructive); }
+.track-legend .legend-current { box-shadow: inset 0 0 0 2px var(--foreground); }

@@ -1,0 +1,195 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Sleeve type: Bricolage Grotesque for headings, Figtree for text (fonts/OFL.txt). */
+@font-face {
+  font-family: "Bricolage Grotesque Variable";
+  src: url("./fonts/bricolage-grotesque.woff2") format("woff2-variations");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Figtree Variable";
+  src: url("./fonts/figtree.woff2") format("woff2-variations");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Registered so the cover's tint can ease between stories (never with reduced motion). */
+@property --artwork-tint { syntax: "<color>"; inherits: false; initial-value: #5a2370; }
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --default-transition-duration: var(--motion-quick);
+  --default-transition-timing-function: var(--motion-ease-out);
+  --font-heading: "Bricolage Grotesque Variable", "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  /* Sleeve shape: 12 px controls, 20 px cards, 28 px sheets; buttons and badges are pills. */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius-card);
+  --radius-2xl: var(--radius-sheet);
+  --radius-4xl: 999px;
+}
+
+/* Sleeve palette. The shadcn names are the role API that components and
+   Tailwind utilities read; the Sleeve role each one carries is noted beside it.
+   Contrast is against the background unless noted. */
+:root, .dark {
+  color-scheme: dark;
+  --background: #1b1422;          /* Background: aubergine */
+  --foreground: #f7eff6;          /* Text, 15.9:1 */
+  --card: #251b2e;                /* Surface */
+  --popover: var(--card);
+  --surface-raised: #31253c;      /* Raised */
+  --secondary: var(--surface-raised);
+  --muted: var(--surface-raised);
+  --accent: var(--surface-raised);
+  --muted-foreground: #c5b4c7;    /* Secondary text, 9.2:1 */
+  --border: #4a3a55;              /* Hairline */
+  --input: #7e6a88;               /* Field border, 3.4:1 on surface */
+  --primary: #f7c04a;             /* Action: marigold, 10.8:1 */
+  --primary-foreground: #24170a;  /* On action, 10.5:1 on action */
+  --ring: var(--primary);
+  --destructive: #ff9a8e;         /* Problem, 8.8:1 */
+  --healthy: #8fe0b0;             /* Healthy, 11.5:1 */
+  --host-first: #ff94a8;          /* First host: rose, 8.6:1 */
+  --host-second: #b9a6ff;         /* Second host: lilac, 8.5:1 */
+  /* Story speaker shades. WCAG sRGB contrast checked in player-styles.spec.ts
+     against page/card/raised surfaces, every cover wash and the 16% speaker
+     surface. Dark minima: first 7.48:1, second 4.78:1 (AA text >= 4.5:1). */
+  --story-rose-first: #f6d7dc;
+  --story-rose-second: #ea9eab;
+  --story-ember-first: #f4d9cc;
+  --story-ember-second: #e5a484;
+  --story-ochre-first: #eedead;
+  --story-ochre-second: #d5af3b;
+  --story-moss-first: #c4ea9e;
+  --story-moss-second: #79c72a;
+  --story-teal-first: #a7ecd5;
+  --story-teal-second: #2bca95;
+  --story-blue-first: #c9e2f3;
+  --story-blue-second: #7fbae4;
+  --story-indigo-first: #e0dbf7;
+  --story-indigo-second: #b6abed;
+  --story-orchid-first: #f1d6f6;
+  --story-orchid-second: #dd9cea;
+  --overlay: #0d0912b3;
+  --shadow-color: #00000066;
+  /* Surfaces are tinted rather than bordered; this edge only separates a card from its page. */
+  --card-edge: 0 0 0 1px color-mix(in srgb, var(--border) 55%, transparent);
+  --mark-disc: var(--primary);
+  --mark-groove: var(--primary-foreground);
+  --check-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='%2324170a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  /* Station tints until per-station artwork exists. */
+  --tint-marigold: #f7c04a;
+  --tint-rose: var(--host-first);
+  --tint-lilac: var(--host-second);
+  --tint-orchid: #e7a6f2;
+  /* Listen sets the tint from the cover on show and washes the page with it at
+     this strength; the strength is the AA limit for every text role (listen tint test). */
+  --artwork-tint: #5a2370;
+  --artwork-tint-strength: 40%;
+  --newsprint: #9c8aa3;           /* Dithered newsprint ink on the public site */
+  --motion-quick: 140ms;
+  --motion-standard: 240ms;
+  --motion-gentle: 420ms;
+  --motion-ease-out: cubic-bezier(.2, .65, .3, 1);
+  --motion-ease-move: cubic-bezier(.4, 0, .2, 1);
+  --loading-loop: 1300ms;
+  --radius: 12px;
+  --radius-card: 20px;
+  --radius-sheet: 28px;
+  font-synthesis: none;
+}
+.light {
+  color-scheme: light;
+  --background: #fbf7fb;          /* Background: mist */
+  --foreground: #241a2b;          /* Text, 15.7:1 */
+  --card: #ffffff;                /* Surface */
+  --surface-raised: #f2eaf3;      /* Raised */
+  --muted-foreground: #67566e;    /* Secondary text, 6.3:1 */
+  --border: #e0d2e2;              /* Hairline */
+  --input: #9a86a0;               /* Field border, 3.3:1 on surface */
+  --primary: #5a2370;             /* Action: plum, 10.4:1 */
+  --primary-foreground: #ffffff;  /* On action, 11.0:1 on action */
+  --destructive: #b3261e;         /* Problem, 6.2:1 */
+  --healthy: #1d6b43;             /* Healthy, 6.1:1 */
+  --host-first: #ad2a4b;          /* First host, 6.2:1 */
+  --host-second: #5a3fc2;         /* Second host, 6.8:1 */
+  /* Same checks as dark: light minima first 6.99:1, second 4.77:1. */
+  --story-rose-first: #871d2f;
+  --story-rose-second: #b6273e;
+  --story-ember-first: #733718;
+  --story-ember-second: #9a4921;
+  --story-ochre-first: #584613;
+  --story-ochre-second: #755e19;
+  --story-moss-first: #315011;
+  --story-moss-second: #416b17;
+  --story-teal-first: #11523c;
+  --story-teal-second: #176d51;
+  --story-blue-first: #184b70;
+  --story-blue-second: #206596;
+  --story-indigo-first: #4128bc;
+  --story-indigo-second: #5e46d8;
+  --story-orchid-first: #741c86;
+  --story-orchid-second: #9c26b4;
+  --overlay: #241a2b59;
+  --shadow-color: #241a2b1f;
+  --card-edge: 0 0 0 1px color-mix(in srgb, var(--border) 80%, transparent), 0 1px 3px color-mix(in srgb, var(--foreground) 5%, transparent);
+  --check-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --tint-marigold: #835300;
+  --tint-orchid: #7e2a8e;
+  --artwork-tint-strength: 14%;
+  --newsprint: #8a7590;           /* Dithered newsprint ink on the public site */
+}
+/* Tints derive from the roles above, so each theme states its roles once. */
+:root, .dark, .light {
+  --surface-selected: color-mix(in srgb, var(--primary) 14%, var(--card));
+  --error-surface: color-mix(in srgb, var(--destructive) 14%, var(--card));
+  --healthy-surface: color-mix(in srgb, var(--healthy) 14%, var(--card));
+  --host-first-surface: color-mix(in srgb, var(--host-first) 16%, var(--card));
+  --host-second-surface: color-mix(in srgb, var(--host-second) 16%, var(--card));
+  --chart-1: var(--primary);
+  --chart-2: var(--host-second);
+  --chart-3: var(--host-first);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    @apply font-sans;
+  }
+}

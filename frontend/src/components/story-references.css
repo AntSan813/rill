@@ -1,0 +1,28 @@
+.story-references { border-top: 1px solid var(--border); padding: 23px 0; min-width: 0; }
+.story-references > h3 { font: 700 18px/1.4 var(--font-heading); }
+.frozen-story { border-top: 1px solid var(--border); min-width: 0; scroll-margin: 16px; }
+.frozen-story > summary { display: flex; align-items: center; gap: 12px; padding: 17px 0; cursor: pointer; list-style: none; }
+.frozen-story > summary::-webkit-details-marker { display: none; }
+.frozen-story > summary:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; border-radius: 5px; }
+.frozen-story > summary > svg { flex: 0 0 18px; color: var(--primary); }
+.frozen-story > summary > svg:last-child { color: var(--muted-foreground); width: 16px; }
+.frozen-story[open] > summary > svg:last-child { transform: rotate(180deg); }
+.frozen-story > summary > span { flex: 1; min-width: 0; }
+.frozen-story > summary strong { display: block; font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
+.frozen-story > summary small { display: block; color: var(--muted-foreground); font-size: 11px; margin-top: 3px; }
+.frozen-story-body { padding: 0 0 20px 30px; }
+.story-markdown { font-size: 13px; line-height: 1.85; overflow-wrap: anywhere; min-width: 0; }
+.story-markdown > * + * { margin-top: 14px; }
+.story-markdown h4, .story-markdown h5, .story-markdown h6 { font: 700 16px/1.5 var(--font-heading); margin-top: 20px; }
+.story-markdown ul, .story-markdown ol { padding-left: 22px; list-style: revert; }
+.story-markdown blockquote { border-left: 2px solid var(--border); padding-left: 16px; color: var(--muted-foreground); }
+.story-markdown pre { max-width: 100%; overflow-x: auto; background: var(--muted); padding: 13px; border-radius: 5px; }
+.story-markdown code { font-size: .92em; background: var(--muted); padding: 1px 4px; border-radius: 3px; }
+.story-markdown pre code { padding: 0; }
+.story-markdown a, .frozen-story-links a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.story-image-description { color: var(--muted-foreground); font-style: italic; }
+.frozen-story-links { list-style: none; margin-top: 18px; padding: 0; }
+.frozen-story-links li { padding: 5px 0; font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; }
+.frozen-story-links a { display: inline-flex; align-items: flex-start; gap: 6px; }
+.frozen-story-links svg { flex-shrink: 0; margin-top: 3px; }
+@media (max-width: 760px) { .frozen-story-body { padding-left: 0; } }

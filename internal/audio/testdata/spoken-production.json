@@ -1,0 +1,270 @@
+[
+  {
+    "input": "And if anyone's still dragging their feet on tickets, today is the final twenty-four-hour window to grab up to $100 in savings, plus half off a second pass of the same type.",
+    "expected": "And if anyone's still dragging their feet on tickets, today is the final twenty-four-hour window to grab up to one hundred dollars in savings, plus half off a second pass of the same type."
+  },
+  {
+    "input": "Plans range quite a bit, running from $8 all the way up to $200 per month depending on what tier you choose.",
+    "expected": "Plans range quite a bit, running from eight dollars all the way up to two hundred dollars per month depending on what tier you choose."
+  },
+  {
+    "input": "inflation rose to 3.7% in the year to September, up from 3.4% in August and coming in above expectations right ahead of next month's midterm elections.",
+    "expected": "inflation rose to three point seven percent in the year to September, up from three point four percent in August and coming in above expectations right ahead of next month's midterm elections."
+  },
+  {
+    "input": "The Bureau of Labor Statistics reported that vehicle fuel prices jumped 9.1% in September alone, accounting for more than half of the overall monthly increase.",
+    "expected": "The Bureau of Labor Statistics reported that vehicle fuel prices jumped nine point one percent in September alone, accounting for more than half of the overall monthly increase."
+  },
+  {
+    "input": "They found that US-based businesses ended up absorbing nearly 90% of the costs from the administration's import taxes, which trickled down to consumer goods.",
+    "expected": "They found that US-based businesses ended up absorbing nearly ninety percent of the costs from the administration's import taxes, which trickled down to consumer goods."
+  },
+  {
+    "input": "On the bright side for some, the Social Security Administration announced that benefits will rise by 3.6% starting in January, giving about 72 million people an average increase of $75 a month to help offset those pressures.",
+    "expected": "On the bright side for some, the Social Security Administration announced that benefits will rise by three point six percent starting in January, giving about 72 million people an average increase of seventy-five dollars a month to help offset those pressures."
+  },
+  {
+    "input": "Brennan cited CBS polling that 42% of Americans view socialism somewhat or very negatively.",
+    "expected": "Brennan cited CBS polling that forty-two percent of Americans view socialism somewhat or very negatively."
+  },
+  {
+    "input": "The platform includes Medicare for all, a national rent stabilization standard, a higher federal minimum wage, abolishing ICE, and a 5% annual wealth tax on billionaires.",
+    "expected": "The platform includes Medicare for all, a national rent stabilization standard, a higher federal minimum wage, abolishing ICE, and a five percent annual wealth tax on billionaires."
+  },
+  {
+    "input": "She alleged Moody has enriched herself by about $2 million trading stocks while sitting on health committees.",
+    "expected": "She alleged Moody has enriched herself by about two million dollars trading stocks while sitting on health committees."
+  },
+  {
+    "input": "Nixon wants the Justice Department to investigate, arguing nearly $10 million was taken from Medicaid money meant for sick kids.",
+    "expected": "Nixon wants the Justice Department to investigate, arguing nearly ten million dollars was taken from Medicaid money meant for sick kids."
+  },
+  {
+    "input": "She claimed over 300,000 contributions averaging about $31, and said her campaign outraised Moody by over $2 million last quarter.",
+    "expected": "She claimed over 300,000 contributions averaging about thirty-one dollars, and said her campaign outraised Moody by over two million dollars last quarter."
+  },
+  {
+    "input": "The share of consumers expecting wages to grow faster than inflation fell from 18% a year and a half ago to 11% in September.",
+    "expected": "The share of consumers expecting wages to grow faster than inflation fell from eighteen percent a year and a half ago to eleven percent in September."
+  },
+  {
+    "input": "He says rates went from about 6.5 to 7.5 percent, so buyers can afford $50,000 less.",
+    "expected": "He says rates went from about six point five to seven point five percent, so buyers can afford fifty thousand dollars less."
+  },
+  {
+    "input": "Robinson said he knows the $5,000 check isn't coming.",
+    "expected": "Robinson said he knows the five thousand dollars check isn't coming."
+  },
+  {
+    "input": "The offers carry an estimated $60 million in annual compensation, and the filing says the vast majority of employees who got offers accepted.",
+    "expected": "The offers carry an estimated sixty million dollars in annual compensation, and the filing says the vast majority of employees who got offers accepted."
+  },
+  {
+    "input": "The startup had earlier said Disney agreed to acquire some of its assets for $20 million.",
+    "expected": "The startup had earlier said Disney agreed to acquire some of its assets for twenty million dollars."
+  },
+  {
+    "input": "Vercel published data on Thursday showing that Jev, a model from TypeSafe AI, was used by 35% of Vercel's paid teams within two weeks of launch.",
+    "expected": "Vercel published data on Thursday showing that Jev, a model from TypeSafe AI, was used by thirty-five percent of Vercel's paid teams within two weeks of launch."
+  },
+  {
+    "input": "An earlier TechCrunch piece, from October 9, reported that TypeSafe was valued at $7.5 billion just weeks after launch.",
+    "expected": "An earlier TechCrunch piece, from October 9, reported that TypeSafe was valued at seven point five billion dollars just weeks after launch."
+  },
+  {
+    "input": "The report also found that open source models now account for more than 70% of the tokens processed through Vercel's gateway, and nearly 25% of total spend.",
+    "expected": "The report also found that open source models now account for more than seventy percent of the tokens processed through Vercel's gateway, and nearly twenty-five percent of total spend."
+  },
+  {
+    "input": "Tenstorrent, the chip company pitched as a Nvidia challenger, has raised $1.5 billion at a $6.2 billion valuation, TechCrunch reported on October 19.",
+    "expected": "Tenstorrent, the chip company pitched as a Nvidia challenger, has raised one point five billion dollars at a six point two billion dollars valuation, TechCrunch reported on October 19."
+  },
+  {
+    "input": "The company says 1.4% of users of its platform, OpenCode Console, were affected.",
+    "expected": "The company says one point four percent of users of its platform, OpenCode Console, were affected."
+  },
+  {
+    "input": "Some reported charges in the hundreds of dollars, a few above $1,000.",
+    "expected": "Some reported charges in the hundreds of dollars, a few above one thousand dollars."
+  },
+  {
+    "input": "Scalar answers carry a confidence score and a probability that the value isn't in the input, while estimates come with a median and an 80% interval.",
+    "expected": "Scalar answers carry a confidence score and a probability that the value isn't in the input, while estimates come with a median and an eighty percent interval."
+  },
+  {
+    "input": "Recursive credits it with a sparser model shape, low-bit training that shrank Flint by 71% with almost no loss in quality, and custom kernels that speed up computations.",
+    "expected": "Recursive credits it with a sparser model shape, low-bit training that shrank Flint by seventy-one percent with almost no loss in quality, and custom kernels that speed up computations."
+  },
+  {
+    "input": "Looking up Apollo 11's launch and crew took just under two minutes and cost $0.44.",
+    "expected": "Looking up Apollo 11's launch and crew took just under two minutes and cost forty-four cents."
+  },
+  {
+    "input": "Blacksmith, a startup that helps companies build and test software, including code written by AI, announced Wednesday a $66 million Series C led by Sequoia.",
+    "expected": "Blacksmith, a startup that helps companies build and test software, including code written by AI, announced Wednesday a sixty-six million dollars Series C led by Sequoia."
+  },
+  {
+    "input": "The round values the company at $1 billion.",
+    "expected": "The round values the company at one billion dollars."
+  },
+  {
+    "input": "This Series C comes just two months after a $45 million Series B that valued Blacksmith at $550 million.",
+    "expected": "This Series C comes just two months after a forty-five million dollars Series B that valued Blacksmith at five hundred fifty million dollars."
+  },
+  {
+    "input": "A year ago it was valued at $60 million after a $10 million Series A.",
+    "expected": "A year ago it was valued at sixty million dollars after a ten million dollars Series A."
+  },
+  {
+    "input": "It has raised $125 million in total.",
+    "expected": "It has raised one hundred twenty-five million dollars in total."
+  },
+  {
+    "input": "Tenstorrent raised $1.5 billion at a $6.2 billion valuation, reported October 19, and the Arena leaderboard company raised $200 million at a $3.1 billion valuation, reported October 8.",
+    "expected": "Tenstorrent raised one point five billion dollars at a six point two billion dollars valuation, reported October 19, and the Arena leaderboard company raised two hundred million dollars at a three point one billion dollars valuation, reported October 8."
+  },
+  {
+    "input": "Mark Zuckerberg said about 25% of people who set up Muse now use it daily.",
+    "expected": "Mark Zuckerberg said about twenty-five percent of people who set up Muse now use it daily."
+  },
+  {
+    "input": "He said over a quarter of engaged users who shop through the agent had an average purchase size above $200.",
+    "expected": "He said over a quarter of engaged users who shop through the agent had an average purchase size above two hundred dollars."
+  },
+  {
+    "input": "The quarter was strong, with 788 million monthly active users and nearly €5 billion in revenue, around $5.6 billion.",
+    "expected": "The quarter was strong, with 788 million monthly active users and nearly five billion euros in revenue, around five point six billion dollars."
+  },
+  {
+    "input": "The Register adds that the latest change cost an average of $12.87 million.",
+    "expected": "The Register adds that the latest change cost an average of twelve point eight seven million dollars."
+  },
+  {
+    "input": "About 80% of those early adopters were non-engineers, according to Sumanth Sukumar, Uber's VP of engineering.",
+    "expected": "About eighty percent of those early adopters were non-engineers, according to Sumanth Sukumar, Uber's VP of engineering."
+  },
+  {
+    "input": "Revenue was $64 billion, up 26% from a year earlier, beating Wall Street expectations.",
+    "expected": "Revenue was sixty-four billion dollars, up twenty-six percent from a year earlier, beating Wall Street expectations."
+  },
+  {
+    "input": "But costs and expenses rose 68% year over year.",
+    "expected": "But costs and expenses rose sixty-eight percent year over year."
+  },
+  {
+    "input": "Reality Labs still loses money, though Meta expects its losses to shrink from 2025 levels to between $18 billion and $19 billion.",
+    "expected": "Reality Labs still loses money, though Meta expects its losses to shrink from 2025 levels to between eighteen billion dollars and nineteen billion dollars."
+  },
+  {
+    "input": "What's reported is that the terms weren't disclosed, though Orchestra had reportedly raised around $20 million as of 2025 from backers including Andreessen Horowitz, Atria and 8VC.",
+    "expected": "What's reported is that the terms weren't disclosed, though Orchestra had reportedly raised around twenty million dollars as of 2025 from backers including Andreessen Horowitz, Atria and 8VC."
+  },
+  {
+    "input": "Amazon says about 85% of AI apps are written with PyTorch, the free, open-source toolkit for building, training and running models.",
+    "expected": "Amazon says about eighty-five percent of AI apps are written with PyTorch, the free, open-source toolkit for building, training and running models."
+  },
+  {
+    "input": "Brace cited Deepgram, a voice AI provider, which he says moved to Trainium with native PyTorch and now processes 70% more audio per dollar at production-grade accuracy.",
+    "expected": "Brace cited Deepgram, a voice AI provider, which he says moved to Trainium with native PyTorch and now processes seventy percent more audio per dollar at production-grade accuracy."
+  },
+  {
+    "input": "The suit is a $10 billion claim Trump filed in Florida in December.",
+    "expected": "The suit is a ten billion dollars claim Trump filed in Florida in December."
+  },
+  {
+    "input": "It said it would commit 5% of its shares to the fund, with the option to add 2% for every 50% increase in the company's value.",
+    "expected": "It said it would commit five percent of its shares to the fund, with the option to add two percent for every fifty percent increase in the company's value."
+  },
+  {
+    "input": "It costs $99 a month in the US.",
+    "expected": "It costs ninety-nine dollars a month in the US."
+  },
+  {
+    "input": "Revenue for the first half of 2026 was $16.3 billion, up from $1.2 billion in the same period last year.",
+    "expected": "Revenue for the first half of 2026 was sixteen point three billion dollars, up from one point two billion dollars in the same period last year."
+  },
+  {
+    "input": "The operating loss was $693 million, down from $2.1 billion in the first half of 2025.",
+    "expected": "The operating loss was six hundred ninety-three million dollars, down from two point one billion dollars in the first half of 2025."
+  },
+  {
+    "input": "The reported net loss is $80.7 billion, though.",
+    "expected": "The reported net loss is eighty point seven billion dollars, though."
+  },
+  {
+    "input": "How does that sit next to a $693 million operating loss?",
+    "expected": "How does that sit next to a six hundred ninety-three million dollars operating loss?"
+  },
+  {
+    "input": "As of the end of September, Anthropic had more than 11,900 customers spending $100,000 or more annually, 1,900 spending $1 million or more, and about 250 spending $10 million or more.",
+    "expected": "As of the end of September, Anthropic had more than 11,900 customers spending one hundred thousand dollars or more annually, 1,900 spending one million dollars or more, and about 250 spending ten million dollars or more."
+  },
+  {
+    "input": "Seven co-founders, including Dario and Daniela Amodei, would make up a Founder LLC that collectively controls 50.1% of shareholder voting power.",
+    "expected": "Seven co-founders, including Dario and Daniela Amodei, would make up a Founder LLC that collectively controls fifty point one percent of shareholder voting power."
+  },
+  {
+    "input": "There's a related item from October 18: Anthropic said it would commit 5% of its shares to a public benefit fund, with the option to add 2% for every 50% increase in the company's value.",
+    "expected": "There's a related item from October 18: Anthropic said it would commit five percent of its shares to a public benefit fund, with the option to add two percent for every fifty percent increase in the company's value."
+  },
+  {
+    "input": "More than half of customers spending at least $100,000 a year now use both the Claude platform and a first-party app like Claude Code or Cowork.",
+    "expected": "More than half of customers spending at least one hundred thousand dollars a year now use both the Claude platform and a first-party app like Claude Code or Cowork."
+  },
+  {
+    "input": "At the end of last year, that was about 30%.",
+    "expected": "At the end of last year, that was about thirty percent."
+  },
+  {
+    "input": "As of September 30, more than 11,900 customers spending at least $100,000.",
+    "expected": "As of September 30, more than 11,900 customers spending at least one hundred thousand dollars."
+  },
+  {
+    "input": "More than 1,900 spending upwards of $1 million.",
+    "expected": "More than 1,900 spending upwards of one million dollars."
+  },
+  {
+    "input": "And about 250 spending $10 million or more annually.",
+    "expected": "And about 250 spending ten million dollars or more annually."
+  },
+  {
+    "input": "Anthropic ties that to usage expansion inside organizations, which it says drove net revenue retention of about 900% at the end of the third quarter.",
+    "expected": "Anthropic ties that to usage expansion inside organizations, which it says drove net revenue retention of about nine hundred percent at the end of the third quarter."
+  },
+  {
+    "input": "In the third quarter, the highest-spending 5% of Claude Enterprise customers who used Claude Code spent about 20 times as much per month as the average enterprise user who didn't use the coding tool.",
+    "expected": "In the third quarter, the highest-spending five percent of Claude Enterprise customers who used Claude Code spent about 20 times as much per month as the average enterprise user who didn't use the coding tool."
+  },
+  {
+    "input": "All of that sits against revenue of $16.3 billion for the first half of 2026, up from $1.2 billion in the same period last year.",
+    "expected": "All of that sits against revenue of sixteen point three billion dollars for the first half of 2026, up from one point two billion dollars in the same period last year."
+  },
+  {
+    "input": "It's $2 per million input tokens and $10 per million output tokens.",
+    "expected": "It's two dollars per million input tokens and ten dollars per million output tokens."
+  },
+  {
+    "input": "It asks for an injunction requiring the company to use the best available pollution control technology on the turbines, and for penalties of up to $124,426 per day per violation.",
+    "expected": "It asks for an injunction requiring the company to use the best available pollution control technology on the turbines, and for penalties of up to one hundred twenty-four thousand four hundred twenty-six dollars per day per violation."
+  },
+  {
+    "input": "It's called OpenEvidence, a Miami startup founded in 2022 by Daniel Nadler, and it's now valued at $15 billion.",
+    "expected": "It's called OpenEvidence, a Miami startup founded in 2022 by Daniel Nadler, and it's now valued at fifteen billion dollars."
+  },
+  {
+    "input": "A $15 billion valuation is a lot for something doctors apparently found on their own.",
+    "expected": "A fifteen billion dollars valuation is a lot for something doctors apparently found on their own."
+  },
+  {
+    "input": "The company has attracted nearly $1 billion in the past 18 months from backers including Andreessen Horowitz, Blackstone, Thrive Capital and Sequoia.",
+    "expected": "The company has attracted nearly one billion dollars in the past 18 months from backers including Andreessen Horowitz, Blackstone, Thrive Capital and Sequoia."
+  },
+  {
+    "input": "The latest round was $250 million in September, at that $15 billion valuation.",
+    "expected": "The latest round was two hundred fifty million dollars in September, at that fifteen billion dollars valuation."
+  },
+  {
+    "input": "A person close to the company said it booked $100 million in ad buys for this year by the end of 2025, a figure that includes current and future commitments, and is on track for $400 to $500 million in ads by the end of 2026.",
+    "expected": "A person close to the company said it booked one hundred million dollars in ad buys for this year by the end of 2025, a figure that includes current and future commitments, and is on track for four hundred to five hundred million dollars in ads by the end of 2026."
+  }
+]

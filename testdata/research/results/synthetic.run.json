@@ -1,0 +1,369 @@
+{
+  "schema_version": "finalfm.research.timeline/v1",
+  "fixture_id": "synthetic-curation-controls-v1",
+  "kind": "synthetic",
+  "fixture_frozen_at": "2026-10-04T16:07:33Z",
+  "dataset_sha256": "4e019ca7b0db29547bdf8a5a83565a17ade1a712f6703f2636aa94a5f6e1a0c0",
+  "policy_sha256": "685b770547c56e69c80634f0629efc85bb178a89f993fdc691582c06c3e4760e",
+  "policy": {
+    "version": "direct-curation/v1",
+    "input_order": "file-order; nondecreasing available_at",
+    "story_order": "first observed within stream",
+    "topics": []
+  },
+  "protocol": "WP01-WP04 v0.1.4; diagnostic pilot only",
+  "annotation_status": "unlabeled",
+  "annotation_entries": 0,
+  "interpretation_limit": "Direct current-curation diagnostic with research prior-state wrapper; not exact store/production replay, a quality score, human gold, or representative benchmark.",
+  "code": {
+    "git_head": "d49b17ceba38202bbf20a750203d95efb3ba8be2",
+    "commit_limit": "HEAD identifies the checkout; actual source hashes also cover uncommitted files.",
+    "go_version": "go1.27.1",
+    "platform": "linux/amd64",
+    "source_sha256": "14b35ee32366db392772433ca132db6fe6e8303efbd46614879cbdf9013c1904",
+    "files": [
+      {
+        "path": "cmd/baseline/main.go",
+        "sha256": "f018c833f255a61d40e70e2da9c3b4ebf6a650b15844df5a74f1e7e7d419dd54"
+      },
+      {
+        "path": "go.mod",
+        "sha256": "f3fb07128aafae712bf1dac9c2bd6051bf0429978f6ca12e21f4ea52824abf87"
+      },
+      {
+        "path": "internal/curation/curation.go",
+        "sha256": "4871c3a6bcb4a59b5a1f1adeee5b68d5ab47aa578e95e1d201c7221330e590ad"
+      },
+      {
+        "path": "internal/curation/developments.go",
+        "sha256": "97a35cb41f01d465acd56fa1df1b4d7f72087b835c4c1a11fa101e24a6b9a323"
+      },
+      {
+        "path": "internal/domain/catalog.go",
+        "sha256": "b7ab61dd91be3b95baff6dd74ca9a1bdd50d653928f8e49035caedec4ea75a33"
+      },
+      {
+        "path": "internal/domain/types.go",
+        "sha256": "19e399f432cda143d1d34090693a21e2170eecbedd1ef9c5362a577874baf80f"
+      },
+      {
+        "path": "internal/research/baseline/fixture.go",
+        "sha256": "8f319e144aaa91b30cd8c3e1a90f8f399665b943959b5e507317c259ae11f252"
+      },
+      {
+        "path": "internal/research/baseline/provenance.go",
+        "sha256": "6f0dd5c9d0fc884445033ac27bfd44a7b575b512071fcc12601990cc9ab34af2"
+      },
+      {
+        "path": "internal/research/baseline/replay.go",
+        "sha256": "435c0cdf994db8b4525f4d9e9d911145f878986385ccbf43f9109ec14d3e50a1"
+      },
+      {
+        "path": "internal/research/baseline/replay_test.go",
+        "sha256": "7c6a788768e81e6e6699914b086bb232423da151bb3182ead87d9182c7d97bc6"
+      },
+      {
+        "path": "internal/store/reports.go",
+        "sha256": "4453da9fbd3c7a51c26853b9bf111ed8c680541d5cab5810c16c74618b270883"
+      }
+    ],
+    "provider_calls": 0,
+    "randomness": "none; no providers, prompts or random seeds"
+  },
+  "decisions": [
+    {
+      "observation_id": "retrieval-only/before",
+      "stream": "retrieval-only",
+      "available_at": "2026-10-01T12:00:00Z",
+      "retained_retrieved_at": "2026-10-01T12:00:00Z",
+      "report_id": "synthetic-report-a",
+      "report_version": 1,
+      "input_transform": "synthetic-authored-input",
+      "matched_story_index": -1,
+      "research_story_id": "research:retrieval-only/before",
+      "decision": "new_story",
+      "research_wrapper_reason": "No prior story matched",
+      "synthetic_intent": "Fictional prior evidence for retrieval-only.",
+      "topic_matches": [],
+      "conditional_comparisons": []
+    },
+    {
+      "observation_id": "retrieval-only/incoming",
+      "stream": "retrieval-only",
+      "available_at": "2026-10-01T12:01:00Z",
+      "retained_retrieved_at": "2026-10-01T12:01:00Z",
+      "report_id": "synthetic-report-a",
+      "report_version": 2,
+      "input_transform": "synthetic-authored-input",
+      "matched_story_index": 0,
+      "research_story_id": "research:retrieval-only/before",
+      "decision": "no_development",
+      "current_function_reason": "Source metadata changed; the reported text is unchanged",
+      "synthetic_intent": "Authored control: the same retained words arrive again; no new information is intended.",
+      "topic_matches": [],
+      "conditional_comparisons": [
+        {
+          "story_id": "research:retrieval-only/before",
+          "prior_observation_ids": [
+            "retrieval-only/before"
+          ],
+          "title_similarity": 1,
+          "development_if_associated": false,
+          "current_function_reason": "Source metadata changed; the reported text is unchanged"
+        }
+      ]
+    },
+    {
+      "observation_id": "punctuation-only/before",
+      "stream": "punctuation-only",
+      "available_at": "2026-10-01T13:00:00Z",
+      "retained_retrieved_at": "2026-10-01T13:00:00Z",
+      "report_id": "synthetic-report-a",
+      "report_version": 1,
+      "input_transform": "synthetic-authored-input",
+      "matched_story_index": -1,
+      "research_story_id": "research:punctuation-only/before",
+      "decision": "new_story",
+      "research_wrapper_reason": "No prior story matched",
+      "synthetic_intent": "Fictional prior evidence for punctuation-only.",
+      "topic_matches": [],
+      "conditional_comparisons": []
+    },
+    {
+      "observation_id": "punctuation-only/incoming",
+      "stream": "punctuation-only",
+      "available_at": "2026-10-01T13:01:00Z",
+      "retained_retrieved_at": "2026-10-01T13:01:00Z",
+      "report_id": "synthetic-report-a",
+      "report_version": 2,
+      "input_transform": "synthetic-authored-input",
+      "matched_story_index": 0,
+      "research_story_id": "research:punctuation-only/before",
+      "decision": "development",
+      "current_function_reason": "An existing source corrected or expanded its reported text",
+      "synthetic_intent": "Authored counterexample: punctuation changes without an intended meaningful development.",
+      "topic_matches": [],
+      "conditional_comparisons": [
+        {
+          "story_id": "research:punctuation-only/before",
+          "prior_observation_ids": [
+            "punctuation-only/before"
+          ],
+          "title_similarity": 1,
+          "development_if_associated": true,
+          "current_function_reason": "An existing source corrected or expanded its reported text"
+        }
+      ]
+    },
+    {
+      "observation_id": "exact-corroboration/before",
+      "stream": "exact-corroboration",
+      "available_at": "2026-10-01T14:00:00Z",
+      "retained_retrieved_at": "2026-10-01T14:00:00Z",
+      "report_id": "synthetic-report-a",
+      "report_version": 1,
+      "input_transform": "synthetic-authored-input",
+      "matched_story_index": -1,
+      "research_story_id": "research:exact-corroboration/before",
+      "decision": "new_story",
+      "research_wrapper_reason": "No prior story matched",
+      "synthetic_intent": "Fictional prior evidence for exact-corroboration.",
+      "topic_matches": [],
+      "conditional_comparisons": []
+    },
+    {
+      "observation_id": "exact-corroboration/incoming",
+      "stream": "exact-corroboration",
+      "available_at": "2026-10-01T14:01:00Z",
+      "retained_retrieved_at": "2026-10-01T14:01:00Z",
+      "report_id": "synthetic-report-b",
+      "report_version": 1,
+      "input_transform": "synthetic-authored-input",
+      "matched_story_index": 0,
+      "research_story_id": "research:exact-corroboration/before",
+      "decision": "no_development",
+      "current_function_reason": "Another source corroborates the same reported text",
+      "synthetic_intent": "Authored control: another fictional source repeats the same words.",
+      "topic_matches": [],
+      "conditional_comparisons": [
+        {
+          "story_id": "research:exact-corroboration/before",
+          "prior_observation_ids": [
+            "exact-corroboration/before"
+          ],
+          "title_similarity": 1,
+          "development_if_associated": false,
+          "current_function_reason": "Another source corroborates the same reported text"
+        }
+      ]
+    },
+    {
+      "observation_id": "number-correction-same-report/before",
+      "stream": "number-correction-same-report",
+      "available_at": "2026-10-01T15:00:00Z",
+      "retained_retrieved_at": "2026-10-01T15:00:00Z",
+      "report_id": "synthetic-report-a",
+      "report_version": 1,
+      "input_transform": "synthetic-authored-input",
+      "matched_story_index": -1,
+      "research_story_id": "research:number-correction-same-report/before",
+      "decision": "new_story",
+      "research_wrapper_reason": "No prior story matched",
+      "synthetic_intent": "Fictional prior evidence for number-correction-same-report.",
+      "topic_matches": [],
+      "conditional_comparisons": []
+    },
+    {
+      "observation_id": "number-correction-same-report/incoming",
+      "stream": "number-correction-same-report",
+      "available_at": "2026-10-01T15:01:00Z",
+      "retained_retrieved_at": "2026-10-01T15:01:00Z",
+      "report_id": "synthetic-report-a",
+      "report_version": 2,
+      "input_transform": "synthetic-authored-input",
+      "matched_story_index": 0,
+      "research_story_id": "research:number-correction-same-report/before",
+      "decision": "development",
+      "current_function_reason": "An existing source corrected or expanded its reported text",
+      "synthetic_intent": "Authored correction of the context-window number in the same report; materiality is not human-adjudicated.",
+      "topic_matches": [],
+      "conditional_comparisons": [
+        {
+          "story_id": "research:number-correction-same-report/before",
+          "prior_observation_ids": [
+            "number-correction-same-report/before"
+          ],
+          "title_similarity": 1,
+          "development_if_associated": true,
+          "current_function_reason": "An existing source corrected or expanded its reported text"
+        }
+      ]
+    },
+    {
+      "observation_id": "number-correction-new-report/before",
+      "stream": "number-correction-new-report",
+      "available_at": "2026-10-01T16:00:00Z",
+      "retained_retrieved_at": "2026-10-01T16:00:00Z",
+      "report_id": "synthetic-report-a",
+      "report_version": 1,
+      "input_transform": "synthetic-authored-input",
+      "matched_story_index": -1,
+      "research_story_id": "research:number-correction-new-report/before",
+      "decision": "new_story",
+      "research_wrapper_reason": "No prior story matched",
+      "synthetic_intent": "Fictional prior evidence for number-correction-new-report.",
+      "topic_matches": [],
+      "conditional_comparisons": []
+    },
+    {
+      "observation_id": "number-correction-new-report/incoming",
+      "stream": "number-correction-new-report",
+      "available_at": "2026-10-01T16:01:00Z",
+      "retained_retrieved_at": "2026-10-01T16:01:00Z",
+      "report_id": "synthetic-report-b",
+      "report_version": 1,
+      "input_transform": "synthetic-authored-input",
+      "matched_story_index": 0,
+      "research_story_id": "research:number-correction-new-report/before",
+      "decision": "no_development",
+      "current_function_reason": "Added evidence has too little novel text to qualify as a development",
+      "synthetic_intent": "Authored correction of the same number in a new report; compare the report-identity paths.",
+      "topic_matches": [],
+      "conditional_comparisons": [
+        {
+          "story_id": "research:number-correction-new-report/before",
+          "prior_observation_ids": [
+            "number-correction-new-report/before"
+          ],
+          "title_similarity": 1,
+          "development_if_associated": false,
+          "current_function_reason": "Added evidence has too little novel text to qualify as a development"
+        }
+      ]
+    },
+    {
+      "observation_id": "paraphrased-title/before",
+      "stream": "paraphrased-title",
+      "available_at": "2026-10-01T17:00:00Z",
+      "retained_retrieved_at": "2026-10-01T17:00:00Z",
+      "report_id": "synthetic-report-a",
+      "report_version": 1,
+      "input_transform": "synthetic-authored-input",
+      "matched_story_index": -1,
+      "research_story_id": "research:paraphrased-title/before",
+      "decision": "new_story",
+      "research_wrapper_reason": "No prior story matched",
+      "synthetic_intent": "Fictional prior evidence for paraphrased-title.",
+      "topic_matches": [],
+      "conditional_comparisons": []
+    },
+    {
+      "observation_id": "paraphrased-title/incoming",
+      "stream": "paraphrased-title",
+      "available_at": "2026-10-01T17:01:00Z",
+      "retained_retrieved_at": "2026-10-01T17:01:00Z",
+      "report_id": "synthetic-report-b",
+      "report_version": 1,
+      "input_transform": "synthetic-authored-input",
+      "matched_story_index": -1,
+      "research_story_id": "research:paraphrased-title/incoming",
+      "decision": "new_story",
+      "research_wrapper_reason": "No prior story matched",
+      "synthetic_intent": "Authored as the same release with a paraphrased title and identical excerpt; not human event gold.",
+      "topic_matches": [],
+      "conditional_comparisons": [
+        {
+          "story_id": "research:paraphrased-title/before",
+          "prior_observation_ids": [
+            "paraphrased-title/before"
+          ],
+          "title_similarity": 0.3333333333333333,
+          "development_if_associated": false,
+          "current_function_reason": "Another source corroborates the same reported text"
+        }
+      ]
+    },
+    {
+      "observation_id": "single-digit-version/before",
+      "stream": "single-digit-version",
+      "available_at": "2026-10-01T18:00:00Z",
+      "retained_retrieved_at": "2026-10-01T18:00:00Z",
+      "report_id": "synthetic-report-a",
+      "report_version": 1,
+      "input_transform": "synthetic-authored-input",
+      "matched_story_index": -1,
+      "research_story_id": "research:single-digit-version/before",
+      "decision": "new_story",
+      "research_wrapper_reason": "No prior story matched",
+      "synthetic_intent": "Fictional prior evidence for single-digit-version.",
+      "topic_matches": [],
+      "conditional_comparisons": []
+    },
+    {
+      "observation_id": "single-digit-version/incoming",
+      "stream": "single-digit-version",
+      "available_at": "2026-10-01T18:01:00Z",
+      "retained_retrieved_at": "2026-10-01T18:01:00Z",
+      "report_id": "synthetic-report-b",
+      "report_version": 1,
+      "input_transform": "synthetic-authored-input",
+      "matched_story_index": 0,
+      "research_story_id": "research:single-digit-version/before",
+      "decision": "no_development",
+      "current_function_reason": "Added evidence has too little novel text to qualify as a development",
+      "synthetic_intent": "Authored as a separate model version from GPT-5; a one-character numeric token disappears in current tokenization.",
+      "topic_matches": [],
+      "conditional_comparisons": [
+        {
+          "story_id": "research:single-digit-version/before",
+          "prior_observation_ids": [
+            "single-digit-version/before"
+          ],
+          "title_similarity": 1,
+          "development_if_associated": false,
+          "current_function_reason": "Added evidence has too little novel text to qualify as a development"
+        }
+      ]
+    }
+  ]
+}

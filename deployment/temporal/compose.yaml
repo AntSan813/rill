@@ -1,0 +1,169 @@
+name: rill-temporal
+
+x-logging: &bounded-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  postgres:
+    image: postgres:16.15-bookworm@sha256:0ea6700a3b4f0ae6ce746519073558aed4d88a79d8d07622a9a644946c7319c4
+    platform: linux/amd64
+    user: "999:1000"
+    restart: unless-stopped
+    mem_limit: 256m
+    memswap_limit: 256m
+    oom_score_adj: 300
+    cpus: 0.5
+    shm_size: 64m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      POSTGRES_USER: temporal
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256 --auth-local=trust
+      PGDATA: /var/lib/postgresql/data/pgdata
+    command:
+      - postgres
+      - -c
+      - shared_buffers=64MB
+      - -c
+      - max_connections=40
+      - -c
+      - work_mem=2MB
+      - -c
+      - maintenance_work_mem=32MB
+      - -c
+      - max_wal_size=512MB
+      - -c
+      - log_statement=none
+    volumes:
+      - ${FINALFM_TEMPORAL_DATA_DIR:-/var/lib/finalfm-temporal}/postgres:/var/lib/postgresql/data
+    secrets: [postgres_password]
+    networks: [temporal-private]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U temporal -d postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+      start_period: 20s
+    stop_grace_period: 90s
+    logging: *bounded-logging
+
+  temporal:
+    image: temporalio/server:1.32.1@sha256:acecbab5b0b8ae9cf4012b508866ca97feda3709577bf157b537239f40029049
+    platform: linux/amd64
+    restart: unless-stopped
+    mem_limit: 640m
+    memswap_limit: 640m
+    oom_score_adj: 300
+    cpus: 1.0
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    entrypoint: [/bin/sh, /rill/start-server.sh]
+    environment:
+      DB: postgres12
+      DB_PORT: "5432"
+      DBNAME: rill_temporal
+      VISIBILITY_DBNAME: rill_temporal_visibility
+      POSTGRES_USER: temporal
+      POSTGRES_SEEDS: postgres
+      BIND_ON_IP: 0.0.0.0
+      NUM_HISTORY_SHARDS: "128"
+      SQL_MAX_CONNS: "2"
+      SQL_MAX_IDLE_CONNS: "2"
+      SQL_VIS_MAX_CONNS: "2"
+      SQL_VIS_MAX_IDLE_CONNS: "2"
+      DYNAMIC_CONFIG_FILE_PATH: /rill/dynamicconfig.yaml
+      LOG_LEVEL: warn
+      GOMEMLIMIT: 448MiB
+      GOMAXPROCS: "1"
+    volumes:
+      - ./start-server.sh:/rill/start-server.sh:ro
+      - ./dynamicconfig.yaml:/rill/dynamicconfig.yaml:ro
+    secrets: [postgres_password]
+    ports:
+      - "127.0.0.1:${FINALFM_TEMPORAL_HOST_PORT:-7233}:7233"
+    networks: [temporal-private, temporal-loopback]
+    healthcheck:
+      test: [CMD, nc, -z, 127.0.0.1, "7233"]
+      interval: 5s
+      timeout: 3s
+      retries: 36
+      start_period: 30s
+    stop_grace_period: 45s
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    logging: *bounded-logging
+
+  ui:
+    image: temporalio/ui:2.56.0@sha256:66d55d383bfb334ee0781f21a3b36c865b3f0f2262491a070bb2143394e9fe88
+    platform: linux/amd64
+    restart: unless-stopped
+    mem_limit: 128m
+    memswap_limit: 128m
+    oom_score_adj: 300
+    cpus: 0.5
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    depends_on:
+      temporal:
+        condition: service_healthy
+    environment:
+      TEMPORAL_ADDRESS: temporal:7233
+      TEMPORAL_AUTH_ENABLED: "false"
+    ports:
+      - "127.0.0.1:8233:8080"
+    # Docker copies the image's template into this writable anonymous volume.
+    # Only generated configuration and /tmp can be written; renew on UI upgrades.
+    volumes: ["/home/ui-server/config"]
+    networks: [temporal-loopback]
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, "http://127.0.0.1:8080/"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 15s
+    logging: *bounded-logging
+
+  admin:
+    image: temporalio/admin-tools:1.32.1@sha256:9ef0dc5b063bf4ffd5c1512de72e0e73e225bd2c7006a18ce69bd592a8862a83
+    platform: linux/amd64
+    profiles: [tools]
+    mem_limit: 256m
+    memswap_limit: 256m
+    cpus: 0.5
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    entrypoint: [/bin/sh, /rill/admin.sh]
+    environment:
+      POSTGRES_SEEDS: postgres
+      POSTGRES_USER: temporal
+      TEMPORAL_ADDRESS: temporal:7233
+    volumes:
+      - ./admin.sh:/rill/admin.sh:ro
+      - ./schema.sh:/rill/schema.sh:ro
+    secrets: [postgres_password]
+    networks: [temporal-private]
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    logging: *bounded-logging
+
+secrets:
+  postgres_password:
+    file: ${FINALFM_TEMPORAL_POSTGRES_PASSWORD_FILE:?Set the protected PostgreSQL password file}
+
+networks:
+  temporal-private:
+    internal: true
+  # Docker does not publish host ports from an exclusively internal network.
+  # Temporal and its UI join this bridge, with loopback-only bindings above.
+  temporal-loopback:
+    driver: bridge

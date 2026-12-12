@@ -1,0 +1,271 @@
+{
+  "schema_version": "finalfm.research.timeline/v1",
+  "id": "synthetic-curation-controls-v1",
+  "kind": "synthetic",
+  "frozen_at": "2026-10-04T16:07:33Z",
+  "protocol": "WP01-WP04 v0.1.4; diagnostic pilot only",
+  "sampling_note": "Seven deliberately authored independent scenarios. File order is the synthetic observation order; each stream starts empty. Times and entities are fictional. No representative sampling, holdout comparison, human labels or runtime policy is implied.",
+  "rights_note": "Original fictional diagnostic text authored for this repository; no acquired publisher text or private material.",
+  "annotation_status": "unlabeled",
+  "policy": {
+    "version": "direct-curation/v1",
+    "input_order": "file-order; nondecreasing available_at",
+    "story_order": "first observed within stream",
+    "topics": []
+  },
+  "observations": [
+    {
+      "id": "retrieval-only/before",
+      "stream": "retrieval-only",
+      "available_at": "2026-10-01T12:00:00Z",
+      "report_version": 1,
+      "report": {
+        "id": "synthetic-report-a",
+        "url": "https://publisher.invalid/cedar",
+        "publisher": "Fictional publisher",
+        "title": "Aster releases Cedar model for developers",
+        "excerpt": "Aster releases Cedar for developers. The release supports local deployment and a context window of 128000 tokens.",
+        "published_at": "2026-10-01T12:00:00Z",
+        "retrieved_at": "2026-10-01T12:00:00Z",
+        "labels": []
+      },
+      "input_text_sha256": "8435cf38106213edaa1c920dfc273a90205bce537614fb1d896f2341166f41df",
+      "synthetic_intent": "Fictional prior evidence for retrieval-only."
+    },
+    {
+      "id": "retrieval-only/incoming",
+      "stream": "retrieval-only",
+      "available_at": "2026-10-01T12:01:00Z",
+      "report_version": 2,
+      "report": {
+        "id": "synthetic-report-a",
+        "url": "https://publisher.invalid/cedar",
+        "publisher": "Fictional publisher",
+        "title": "Aster releases Cedar model for developers",
+        "excerpt": "Aster releases Cedar for developers. The release supports local deployment and a context window of 128000 tokens.",
+        "published_at": "2026-10-01T12:00:00Z",
+        "retrieved_at": "2026-10-01T12:01:00Z",
+        "labels": []
+      },
+      "input_text_sha256": "8435cf38106213edaa1c920dfc273a90205bce537614fb1d896f2341166f41df",
+      "synthetic_intent": "Authored control: the same retained words arrive again; no new information is intended."
+    },
+    {
+      "id": "punctuation-only/before",
+      "stream": "punctuation-only",
+      "available_at": "2026-10-01T13:00:00Z",
+      "report_version": 1,
+      "report": {
+        "id": "synthetic-report-a",
+        "url": "https://publisher.invalid/cedar",
+        "publisher": "Fictional publisher",
+        "title": "Aster releases Cedar model for developers",
+        "excerpt": "Aster releases Cedar for developers. The release supports local deployment and a context window of 128000 tokens.",
+        "published_at": "2026-10-01T12:00:00Z",
+        "retrieved_at": "2026-10-01T13:00:00Z",
+        "labels": []
+      },
+      "input_text_sha256": "8435cf38106213edaa1c920dfc273a90205bce537614fb1d896f2341166f41df",
+      "synthetic_intent": "Fictional prior evidence for punctuation-only."
+    },
+    {
+      "id": "punctuation-only/incoming",
+      "stream": "punctuation-only",
+      "available_at": "2026-10-01T13:01:00Z",
+      "report_version": 2,
+      "report": {
+        "id": "synthetic-report-a",
+        "url": "https://publisher.invalid/cedar",
+        "publisher": "Fictional publisher",
+        "title": "Aster releases Cedar model for developers",
+        "excerpt": "Aster releases Cedar for developers. The release supports local deployment and a context window of 128000 tokens.!",
+        "published_at": "2026-10-01T12:00:00Z",
+        "retrieved_at": "2026-10-01T13:01:00Z",
+        "labels": []
+      },
+      "input_text_sha256": "702b56733d627f1d01479a4e555b55f601a75746559fe4109173c83f98d204b9",
+      "synthetic_intent": "Authored counterexample: punctuation changes without an intended meaningful development."
+    },
+    {
+      "id": "exact-corroboration/before",
+      "stream": "exact-corroboration",
+      "available_at": "2026-10-01T14:00:00Z",
+      "report_version": 1,
+      "report": {
+        "id": "synthetic-report-a",
+        "url": "https://publisher.invalid/cedar",
+        "publisher": "Fictional publisher",
+        "title": "Aster releases Cedar model for developers",
+        "excerpt": "Aster releases Cedar for developers. The release supports local deployment and a context window of 128000 tokens.",
+        "published_at": "2026-10-01T12:00:00Z",
+        "retrieved_at": "2026-10-01T14:00:00Z",
+        "labels": []
+      },
+      "input_text_sha256": "8435cf38106213edaa1c920dfc273a90205bce537614fb1d896f2341166f41df",
+      "synthetic_intent": "Fictional prior evidence for exact-corroboration."
+    },
+    {
+      "id": "exact-corroboration/incoming",
+      "stream": "exact-corroboration",
+      "available_at": "2026-10-01T14:01:00Z",
+      "report_version": 1,
+      "report": {
+        "id": "synthetic-report-b",
+        "url": "https://other.invalid/cedar",
+        "publisher": "Fictional publisher",
+        "title": "Aster releases Cedar model for developers",
+        "excerpt": "Aster releases Cedar for developers. The release supports local deployment and a context window of 128000 tokens.",
+        "published_at": "2026-10-01T12:00:00Z",
+        "retrieved_at": "2026-10-01T14:01:00Z",
+        "labels": []
+      },
+      "input_text_sha256": "8435cf38106213edaa1c920dfc273a90205bce537614fb1d896f2341166f41df",
+      "synthetic_intent": "Authored control: another fictional source repeats the same words."
+    },
+    {
+      "id": "number-correction-same-report/before",
+      "stream": "number-correction-same-report",
+      "available_at": "2026-10-01T15:00:00Z",
+      "report_version": 1,
+      "report": {
+        "id": "synthetic-report-a",
+        "url": "https://publisher.invalid/cedar",
+        "publisher": "Fictional publisher",
+        "title": "Aster releases Cedar model for developers",
+        "excerpt": "Aster releases Cedar for developers. The release supports local deployment and a context window of 128000 tokens.",
+        "published_at": "2026-10-01T12:00:00Z",
+        "retrieved_at": "2026-10-01T15:00:00Z",
+        "labels": []
+      },
+      "input_text_sha256": "8435cf38106213edaa1c920dfc273a90205bce537614fb1d896f2341166f41df",
+      "synthetic_intent": "Fictional prior evidence for number-correction-same-report."
+    },
+    {
+      "id": "number-correction-same-report/incoming",
+      "stream": "number-correction-same-report",
+      "available_at": "2026-10-01T15:01:00Z",
+      "report_version": 2,
+      "report": {
+        "id": "synthetic-report-a",
+        "url": "https://publisher.invalid/cedar",
+        "publisher": "Fictional publisher",
+        "title": "Aster releases Cedar model for developers",
+        "excerpt": "Aster releases Cedar for developers. The release supports local deployment and a context window of 256000 tokens.",
+        "published_at": "2026-10-01T12:00:00Z",
+        "retrieved_at": "2026-10-01T15:01:00Z",
+        "labels": []
+      },
+      "input_text_sha256": "92ff256b648cc6d607ac6bbc0097d69e378a0c745135d55736bb0eebb258aef5",
+      "synthetic_intent": "Authored correction of the context-window number in the same report; materiality is not human-adjudicated."
+    },
+    {
+      "id": "number-correction-new-report/before",
+      "stream": "number-correction-new-report",
+      "available_at": "2026-10-01T16:00:00Z",
+      "report_version": 1,
+      "report": {
+        "id": "synthetic-report-a",
+        "url": "https://publisher.invalid/cedar",
+        "publisher": "Fictional publisher",
+        "title": "Aster releases Cedar model for developers",
+        "excerpt": "Aster releases Cedar for developers. The release supports local deployment and a context window of 128000 tokens.",
+        "published_at": "2026-10-01T12:00:00Z",
+        "retrieved_at": "2026-10-01T16:00:00Z",
+        "labels": []
+      },
+      "input_text_sha256": "8435cf38106213edaa1c920dfc273a90205bce537614fb1d896f2341166f41df",
+      "synthetic_intent": "Fictional prior evidence for number-correction-new-report."
+    },
+    {
+      "id": "number-correction-new-report/incoming",
+      "stream": "number-correction-new-report",
+      "available_at": "2026-10-01T16:01:00Z",
+      "report_version": 1,
+      "report": {
+        "id": "synthetic-report-b",
+        "url": "https://other.invalid/cedar",
+        "publisher": "Fictional publisher",
+        "title": "Aster releases Cedar model for developers",
+        "excerpt": "Aster releases Cedar for developers. The release supports local deployment and a context window of 256000 tokens.",
+        "published_at": "2026-10-01T12:00:00Z",
+        "retrieved_at": "2026-10-01T16:01:00Z",
+        "labels": []
+      },
+      "input_text_sha256": "92ff256b648cc6d607ac6bbc0097d69e378a0c745135d55736bb0eebb258aef5",
+      "synthetic_intent": "Authored correction of the same number in a new report; compare the report-identity paths."
+    },
+    {
+      "id": "paraphrased-title/before",
+      "stream": "paraphrased-title",
+      "available_at": "2026-10-01T17:00:00Z",
+      "report_version": 1,
+      "report": {
+        "id": "synthetic-report-a",
+        "url": "https://publisher.invalid/cedar",
+        "publisher": "Fictional publisher",
+        "title": "Aster releases Cedar model for developers",
+        "excerpt": "Aster releases Cedar for developers. The release supports local deployment and a context window of 128000 tokens.",
+        "published_at": "2026-10-01T12:00:00Z",
+        "retrieved_at": "2026-10-01T17:00:00Z",
+        "labels": []
+      },
+      "input_text_sha256": "8435cf38106213edaa1c920dfc273a90205bce537614fb1d896f2341166f41df",
+      "synthetic_intent": "Fictional prior evidence for paraphrased-title."
+    },
+    {
+      "id": "paraphrased-title/incoming",
+      "stream": "paraphrased-title",
+      "available_at": "2026-10-01T17:01:00Z",
+      "report_version": 1,
+      "report": {
+        "id": "synthetic-report-b",
+        "url": "https://other.invalid/cedar",
+        "publisher": "Fictional publisher",
+        "title": "Cedar arrives as Aster opens its model to software builders",
+        "excerpt": "Aster releases Cedar for developers. The release supports local deployment and a context window of 128000 tokens.",
+        "published_at": "2026-10-01T12:00:00Z",
+        "retrieved_at": "2026-10-01T17:01:00Z",
+        "labels": []
+      },
+      "input_text_sha256": "29acb1e37d8fca933e35b061f0a36f892f5e7c1764b0be56896aeefeec6ce97e",
+      "synthetic_intent": "Authored as the same release with a paraphrased title and identical excerpt; not human event gold."
+    },
+    {
+      "id": "single-digit-version/before",
+      "stream": "single-digit-version",
+      "available_at": "2026-10-01T18:00:00Z",
+      "report_version": 1,
+      "report": {
+        "id": "synthetic-report-a",
+        "url": "https://publisher.invalid/model-5",
+        "publisher": "Fictional publisher",
+        "title": "Aster releases GPT-5 model for developers",
+        "excerpt": "Aster releases GPT-5 for developers.",
+        "published_at": "2026-10-01T12:00:00Z",
+        "retrieved_at": "2026-10-01T18:00:00Z",
+        "labels": []
+      },
+      "input_text_sha256": "12a07adfc3c0aad8428d6bfbd6344a891f83d7b634c547305f5f84c2e72c1fbc",
+      "synthetic_intent": "Fictional prior evidence for single-digit-version."
+    },
+    {
+      "id": "single-digit-version/incoming",
+      "stream": "single-digit-version",
+      "available_at": "2026-10-01T18:01:00Z",
+      "report_version": 1,
+      "report": {
+        "id": "synthetic-report-b",
+        "url": "https://other.invalid/model-6",
+        "publisher": "Fictional publisher",
+        "title": "Aster releases GPT-6 model for developers",
+        "excerpt": "Aster releases GPT-6 for developers.",
+        "published_at": "2026-10-01T12:00:00Z",
+        "retrieved_at": "2026-10-01T18:01:00Z",
+        "labels": []
+      },
+      "input_text_sha256": "abe8ad5f2ec76489e2ee883eb509647743d64e0a514363b1cc0f78ef4cf03172",
+      "synthetic_intent": "Authored as a separate model version from GPT-5; a one-character numeric token disappears in current tokenization."
+    }
+  ],
+  "annotations": []
+}

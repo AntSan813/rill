@@ -1,0 +1,518 @@
+{
+  "source": {
+    "snapshot": "2026-10-14 local RSS reports, copied using SQLite mode=ro",
+    "article_count": 237,
+    "fixture_article_count": 46,
+    "quality_claim": "Candidate recall and scripted plumbing only; uncertain pair labels require human review."
+  },
+  "pairs": [
+    {
+      "event": "gemini_4_argon",
+      "article_ids": [
+        "6381db252deeabb6b54b0421",
+        "0de5978e2c8eb33072755255"
+      ],
+      "evidence_note": "Clear launch coverage; same Google model announcement."
+    },
+    {
+      "event": "synthid_website",
+      "article_ids": [
+        "d6233baa7d5321cb0fc775bb",
+        "24157dcdb45d26aebab22c4e"
+      ],
+      "evidence_note": "Clear same product/site launch."
+    },
+    {
+      "event": "google_cloud_gemini_agent",
+      "article_ids": [
+        "5a6c4821fe4b8d3aa5cb51c2",
+        "34de0981eaae0131b15c4a8a"
+      ],
+      "evidence_note": "Clear same enterprise Gemini agent rollout."
+    },
+    {
+      "event": "google_playground",
+      "article_ids": [
+        "b6aec8c05cfc3e2f0fe39756",
+        "50755f91349d56c40392bb3d"
+      ],
+      "evidence_note": "Clear same experimental game creation platform."
+    },
+    {
+      "event": "openai_eu_text_provenance",
+      "article_ids": [
+        "d2b5b29b4c815525619915dc",
+        "97444bbb8a512f1589ca4cb3"
+      ],
+      "evidence_note": "Clear same EU text-watermarking policy."
+    },
+    {
+      "event": "openai_visual_ads",
+      "article_ids": [
+        "2d8e70fb45cef7470a5baf36",
+        "a0ec29c39f5f2711a72b1f50"
+      ],
+      "evidence_note": "Likely same advertising launch; company post describes advertising broadly, TC names visual ads."
+    },
+    {
+      "event": "gpt6_intelligent_ui",
+      "article_ids": [
+        "a097ef0d441a7216b7cd0e23",
+        "8da85c2ebe9dfa485bd2ef91"
+      ],
+      "evidence_note": "Same ChatGPT visual/interactive interface launch."
+    },
+    {
+      "event": "openai_math_results",
+      "article_ids": [
+        "00427e47df5ef3064509e152",
+        "527c5f7729d012989778182f"
+      ],
+      "evidence_note": "Same proof/results release, but TC is a critical follow-up two days later."
+    },
+    {
+      "event": "project_suncatcher",
+      "article_ids": [
+        "8fc038c2bf575413009482ff",
+        "20c4b9d47cd46efaa7d91341"
+      ],
+      "evidence_note": "Likely same Google orbital-chip / space-data-center initiative; TC excerpt does not name Suncatcher, so match is uncertain."
+    }
+  ],
+  "groups": {
+    "google_health_launch_2026-10-12": {
+      "kind": "same-publisher multi-post launch; one outlet counts once for corroboration",
+      "article_ids": [
+        "6b2b07b69aa63512d190a378",
+        "8480f2f9df3680b91e1a008d",
+        "005adc0cbed04e408ac0f93f",
+        "17ae0263749e16b232c5a47e",
+        "7137d7cc9af98a47f08e4630"
+      ],
+      "note": "Five posts directly tied to the Google Health/Fitbit launch. The same-date “Applying technology to understand and treat disease” item (8c74b81f618ade177a2002c1) is omitted: it is health-related but appears to be a distinct research story."
+    },
+    "world_teachers_day_2026-10-05": {
+      "kind": "same-publisher event series; one outlet counts once for corroboration",
+      "article_ids": [
+        "3b44381c0318cdccb4d00be7",
+        "0a87ba260f515b8c572b062a",
+        "02712f54e967f63bf8823941",
+        "13fd55d558d5b52f82da5631",
+        "cd0e05b27e96e3cea4ef6d9c",
+        "e19c9e6ee550c24438cc92ab",
+        "73af55ea587bec41cd9897f4",
+        "ce114c8ceafbd37630c08298",
+        "1fc121c6836d1abed79a18a5",
+        "366d9f4e5a40d0265e4812e8",
+        "6ac1d30f4cbf6f9faae829cc"
+      ],
+      "note": "The design note counts eleven posts as one event series."
+    },
+    "amazon_data_center_nda_series": {
+      "kind": "same-publisher event/development series with duplicate feed items and later follow-up",
+      "article_ids": [
+        "67dac9f5f51307d87730bad3",
+        "7fbc7f2d590fe3c5dc0bc787",
+        "dd1a4ba899e07fb1f55c1ff8",
+        "2ff11c15230d666114622766"
+      ],
+      "note": "The October 9 pair has byte-identical excerpts despite different headlines. The October 3 story and October 11 follow-up describe the broader same dispute; whether all four should merge into one canonical story is a judgment, not asserted ground truth."
+    },
+    "white_house_super_intelligence_event": {
+      "kind": "same-publisher event series with duplicate excerpts and follow-ups",
+      "article_ids": [
+        "c259bfeb8d1ac60be0b18950",
+        "eae0d6541fc69932048003e7",
+        "ee9cfb9e6e636de26ebcc9fa",
+        "5eabcfd97d22a1c16aafb815"
+      ],
+      "note": "The first two October 2 items have byte-identical excerpts. The October 4 items are follow-ups/opinion on the safety pledge and rebranding; article-level match scope is uncertain."
+    },
+    "same_company_different_announcement_negatives": {
+      "kind": "hard negative: same publisher/brand, unrelated announcements",
+      "article_ids": [
+        "3d7b9aab56c8f4fe22c00cc0",
+        "dec620cb7225d2434a9b02e6",
+        "d6b9f5e651b1891e950e0096",
+        "a097ef0d441a7216b7cd0e23"
+      ],
+      "note": "MentalHealthBench vs Introducing dots is the explicit design-note unrelated pair (headline token overlap 0.33). GPT-6.1 Sol is a separate model release; include it as a same-brand false-match negative against GPT-6 + Intelligent UI. The GPT-6 + Intelligent UI article is also included in the positive-pair group."
+    }
+  },
+  "articles": {
+    "00427e47df5ef3064509e152": {
+      "id": "00427e47df5ef3064509e152",
+      "title": "Sharing AI progress in mathematics",
+      "excerpt": "OpenAI publishes new results on open problems in mathematics from an internal frontier model and shares Lean proof formalizations and research details on GitHub.",
+      "publisher": "OpenAI",
+      "url": "https://openai.com/index/sharing-ai-progress-in-mathematics",
+      "published_at": "2026-10-06T12:00:00Z"
+    },
+    "005adc0cbed04e408ac0f93f": {
+      "id": "005adc0cbed04e408ac0f93f",
+      "title": "We’re partnering with Flo Health to elevate women’s health",
+      "excerpt": "Google Health announces new partnership and deeper commitment to women’s health with Flo Health.",
+      "publisher": "Google",
+      "url": "https://blog.google/products-and-platforms/products/google-health/commitment-womens-health-flo-health-partnership/",
+      "published_at": "2026-10-12T13:00:00Z"
+    },
+    "02712f54e967f63bf8823941": {
+      "id": "02712f54e967f63bf8823941",
+      "title": "Technology helps my students balance big creative ideas with tight deadlines.",
+      "excerpt": "Students use Google Drive for video assets and Sheets for production timelines to meet tight deadlines. See how these tools boost classroom output.",
+      "publisher": "Google",
+      "url": "https://blog.google/products-and-platforms/products/education/media-teacher-gemini/",
+      "published_at": "2026-10-05T16:00:00Z"
+    },
+    "0a87ba260f515b8c572b062a": {
+      "id": "0a87ba260f515b8c572b062a",
+      "title": "I use technology to give students a voice and become critical digital citizens.",
+      "excerpt": "Empower students using Google Sites, Gemini, and Vids to build critical thinking skills. See how these tools help kids find their voice today.",
+      "publisher": "Google",
+      "url": "https://blog.google/products-and-platforms/products/education/teacher-voices-sweden/",
+      "published_at": "2026-10-05T16:00:00Z"
+    },
+    "0de5978e2c8eb33072755255": {
+      "id": "0de5978e2c8eb33072755255",
+      "title": "Google releases Gemini 4 Argon, called its most powerful model yet",
+      "excerpt": "Google has released its latest Gemini model, marketing it as a workhorse for coding and cybersecurity work.",
+      "publisher": "TechCrunch",
+      "url": "https://techcrunch.com/2026/09/30/google-releases-gemini-4-argon-called-its-most-powerful-model-yet/",
+      "published_at": "2026-09-30T23:43:07Z"
+    },
+    "13fd55d558d5b52f82da5631": {
+      "id": "13fd55d558d5b52f82da5631",
+      "title": "Here’s how I use technology to bring science to life in my classroom.",
+      "excerpt": "See how this teacher uses Gemini and Gemini Notebook to build digital literacy and refine lesson plans. Read the full story to improve your teaching.",
+      "publisher": "Google",
+      "url": "https://blog.google/products-and-platforms/products/education/science-teacher-gemini/",
+      "published_at": "2026-10-05T16:00:00Z"
+    },
+    "17ae0263749e16b232c5a47e": {
+      "id": "17ae0263749e16b232c5a47e",
+      "title": "How we’re making Google Health and Fitbit Air smarter than ever",
+      "excerpt": "Our most advanced wellness tools, premium metal bands, and deeper app partnerships bring everything you need directly to your wrist.",
+      "publisher": "Google",
+      "url": "https://blog.google/products-and-platforms/products/google-health/fitbit-google-health-updates/",
+      "published_at": "2026-10-12T13:00:00Z"
+    },
+    "1fc121c6836d1abed79a18a5": {
+      "id": "1fc121c6836d1abed79a18a5",
+      "title": "Gemini helps me bring hands-on learning into the classroom.",
+      "excerpt": "A teacher uses Google Gemini to design interactive role-playing simulations and nutrition lessons. See how AI boosts classroom engagement.",
+      "publisher": "Google",
+      "url": "https://blog.google/products-and-platforms/products/education/english-teacher-gemini/",
+      "published_at": "2026-10-05T16:00:00Z"
+    },
+    "20c4b9d47cd46efaa7d91341": {
+      "id": "20c4b9d47cd46efaa7d91341",
+      "title": "Google thinks SpaceX’s Starship has to launch 1,800 times before space data centers get off the ground",
+      "excerpt": "Google launched its first advanced chip into orbit to pave the way for space data centers.",
+      "publisher": "TechCrunch",
+      "url": "https://techcrunch.com/2026/10/01/google-thinks-spacexs-starship-has-to-launch-1600-times-before-space-data-centers-get-off-the-ground/",
+      "published_at": "2026-10-01T19:18:03Z"
+    },
+    "24157dcdb45d26aebab22c4e": {
+      "id": "24157dcdb45d26aebab22c4e",
+      "title": "Google’s new SynthID website can identify AI-generated media",
+      "excerpt": "Google on Tuesday launched a new site that lets anyone verify whether a piece of media, be it an image, a video, or an audio clip, is generated using AI.",
+      "publisher": "TechCrunch",
+      "url": "https://techcrunch.com/2026/10/07/googles-new-synthid-website-can-identify-ai-generated-media/",
+      "published_at": "2026-10-07T14:00:00Z"
+    },
+    "2d8e70fb45cef7470a5baf36": {
+      "id": "2d8e70fb45cef7470a5baf36",
+      "title": "Building advertising for the way people use AI",
+      "excerpt": "OpenAI introduces a new visual ad format in ChatGPT and expands measurement tools, attribution partnerships, and brand suitability for advertisers.",
+      "publisher": "OpenAI",
+      "url": "https://openai.com/index/new-chatgpt-ads-format-and-measurement",
+      "published_at": "2026-10-05T10:00:00Z"
+    },
+    "2ff11c15230d666114622766": {
+      "id": "2ff11c15230d666114622766",
+      "title": "Can the AI industry persuade data center opponents by getting rid of NDAs?",
+      "excerpt": "On Equity, we debate the impact of data center moratoriums and whether the AI industry has a communication problem.",
+      "publisher": "TechCrunch",
+      "url": "https://techcrunch.com/2026/10/11/can-the-ai-industry-persuade-data-center-opponents-by-getting-rid-of-ndas/",
+      "published_at": "2026-10-11T16:52:33Z"
+    },
+    "34de0981eaae0131b15c4a8a": {
+      "id": "34de0981eaae0131b15c4a8a",
+      "title": "Google brings agentic AI to Gemini, starting with businesses",
+      "excerpt": "Google is turning Gemini into an AI agent that can plan, execute tasks, and work across business apps and systems. The agent can delegate work to subagents, use multiple AI models, and even gets its own workplace identity, complete with an email address.",
+      "publisher": "TechCrunch",
+      "url": "https://techcrunch.com/2026/10/08/google-brings-agentic-ai-to-gemini-starting-with-businesses/",
+      "published_at": "2026-10-08T18:18:00Z"
+    },
+    "366d9f4e5a40d0265e4812e8": {
+      "id": "366d9f4e5a40d0265e4812e8",
+      "title": "I replaced traditional coding tests with real conversations about how my students solve problems using AI.",
+      "excerpt": "Replace coding tests with AI-driven interviews using Google Gemini in Colab. See how this professor evaluates student judgment. Read the full report.",
+      "publisher": "Google",
+      "url": "https://blog.google/products-and-platforms/products/education/gemini-google-colab/",
+      "published_at": "2026-10-05T16:00:00Z"
+    },
+    "3b44381c0318cdccb4d00be7": {
+      "id": "3b44381c0318cdccb4d00be7",
+      "title": "World Teachers’ Day 2026",
+      "excerpt": "To celebrate World Teachers’ Day 2026, educators share their stories about how they use tech in the classroom.",
+      "publisher": "Google",
+      "url": "https://blog.google/products-and-platforms/products/education/world-teachers-day-2026/",
+      "published_at": "2026-10-05T16:00:00Z"
+    },
+    "3d7b9aab56c8f4fe22c00cc0": {
+      "id": "3d7b9aab56c8f4fe22c00cc0",
+      "title": "Introducing MentalHealthBench",
+      "excerpt": "MentalHealthBench is an expert-informed benchmark for evaluating helpful and safe AI responses across realistic mental health conversations.",
+      "publisher": "OpenAI",
+      "url": "https://openai.com/index/introducing-mentalhealthbench",
+      "published_at": "2026-09-23T10:00:00Z"
+    },
+    "50755f91349d56c40392bb3d": {
+      "id": "50755f91349d56c40392bb3d",
+      "title": "Google experiments with an AI-powered gaming platform",
+      "excerpt": "Google Labs is working on a new AI-powered game-creation platform called Playground for users to build browser-based games using simple text prompts.",
+      "publisher": "TechCrunch",
+      "url": "https://techcrunch.com/2026/10/07/google-experiments-with-an-ai-powered-gaming-platform/",
+      "published_at": "2026-10-07T14:36:23Z"
+    },
+    "527c5f7729d012989778182f": {
+      "id": "527c5f7729d012989778182f",
+      "title": "OpenAI’s math solutions aren’t meeting the field’s standards yet",
+      "excerpt": "OpenAI's flood of proofs deviated from the guidelines set by a group of mathematical researchers consulted by the frontier lab.",
+      "publisher": "TechCrunch",
+      "url": "https://techcrunch.com/2026/10/08/openais-math-solutions-arent-meeting-the-fields-standards-yet/",
+      "published_at": "2026-10-08T18:10:55Z"
+    },
+    "5a6c4821fe4b8d3aa5cb51c2": {
+      "id": "5a6c4821fe4b8d3aa5cb51c2",
+      "title": "Google Cloud introduces the Gemini agent.",
+      "excerpt": "Google Cloud’s new Gemini agent automates workflows by connecting to your business systems. See how it streamlines enterprise tasks in one prompt.",
+      "publisher": "Google",
+      "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gemini-at-work/",
+      "published_at": "2026-10-08T12:05:00Z"
+    },
+    "5eabcfd97d22a1c16aafb815": {
+      "id": "5eabcfd97d22a1c16aafb815",
+      "title": "Can ‘super intelligence’ and a non-binding safety pact solve AI’s image problem?",
+      "excerpt": "On Equity, we discussed the Trump administration's attempts to rebrand AI.",
+      "publisher": "TechCrunch",
+      "url": "https://techcrunch.com/2026/10/04/can-super-intelligence-and-a-non-binding-safety-pact-solve-ais-image-problem/",
+      "published_at": "2026-10-04T20:08:34Z"
+    },
+    "6381db252deeabb6b54b0421": {
+      "id": "6381db252deeabb6b54b0421",
+      "title": "Gemini 4 Argon: our next era of frontier intelligence",
+      "excerpt": "Announcing Gemini 4 Argon, our frontier model for real-world coding, enterprise knowledge work, and cyber defense, rolling out soon.",
+      "publisher": "Google",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/",
+      "published_at": "2026-09-30T20:00:00Z"
+    },
+    "67dac9f5f51307d87730bad3": {
+      "id": "67dac9f5f51307d87730bad3",
+      "title": "Amazon responds to data center backlash, says it no longer uses NDAs",
+      "excerpt": "The CEO of Amazon Web Services tried to push back against widespread suspicion of data centers.",
+      "publisher": "TechCrunch",
+      "url": "https://techcrunch.com/2026/10/03/amazon-responds-to-data-center-backlash-says-it-no-longer-uses-ndas/",
+      "published_at": "2026-10-03T18:43:57Z"
+    },
+    "6ac1d30f4cbf6f9faae829cc": {
+      "id": "6ac1d30f4cbf6f9faae829cc",
+      "title": "Gemini helps me give a voice to students who cannot write.",
+      "excerpt": "Special education teachers use Google Gemini to generate visual guides and voice prompts, empowering non-writing students. Read the full story.",
+      "publisher": "Google",
+      "url": "https://blog.google/products-and-platforms/products/education/special-education-gemini/",
+      "published_at": "2026-10-05T16:00:00Z"
+    },
+    "6b2b07b69aa63512d190a378": {
+      "id": "6b2b07b69aa63512d190a378",
+      "title": "Google Health: Evolving so you can focus on living better",
+      "excerpt": "What’s new from Google Health: Explore the new Fitbit Edge, expanded workout tracking, and dedicated women's health insights.",
+      "publisher": "Google",
+      "url": "https://blog.google/products-and-platforms/products/google-health/google-health-updates/",
+      "published_at": "2026-10-12T13:00:00Z"
+    },
+    "7137d7cc9af98a47f08e4630": {
+      "id": "7137d7cc9af98a47f08e4630",
+      "title": "Google Fitbit Edge: Our all-new smartest fitness tracker ever",
+      "excerpt": "Pre-order our newest fitness tracker and get access to our most advanced health tools — plus, a week of battery life from a single charge.",
+      "publisher": "Google",
+      "url": "https://blog.google/products-and-platforms/devices/fitbit/google-fitbit-edge/",
+      "published_at": "2026-10-12T13:00:00Z"
+    },
+    "73af55ea587bec41cd9897f4": {
+      "id": "73af55ea587bec41cd9897f4",
+      "title": "My students use Gemini to brainstorm creative ideas.",
+      "excerpt": "Fifth graders use Google Gemini to write songs about history and create art. See how this teacher integrates AI into the classroom.",
+      "publisher": "Google",
+      "url": "https://blog.google/products-and-platforms/products/education/teacher-voices-gemini-creativity/",
+      "published_at": "2026-10-05T16:00:00Z"
+    },
+    "7fbc7f2d590fe3c5dc0bc787": {
+      "id": "7fbc7f2d590fe3c5dc0bc787",
+      "title": "Amazon drops data center NDAs, and AI agents want your credit card",
+      "excerpt": "Amazon says it will stop using NDAs when negotiating data center deals with local governments, following a similar move from Microsoft earlier this year. Secrecy has fueled community backlash against AI infrastructure, with opposition leading to hundreds of proposed and enacted moratoriums from New York to San Francisco. Meanwhile, a wave of startups is betting that consumers will hand AI agents access […]",
+      "publisher": "TechCrunch",
+      "url": "https://techcrunch.com/podcast/amazon-drops-data-center-ndas-and-ai-agents-want-your-credit-card/",
+      "published_at": "2026-10-09T16:53:02Z"
+    },
+    "8480f2f9df3680b91e1a008d": {
+      "id": "8480f2f9df3680b91e1a008d",
+      "title": "From game days to daily life: The familiar faces teaming up with Google Health",
+      "excerpt": "See the athletes, creators, and wellness experts who are using Google Health to help make our technology better for everyone.",
+      "publisher": "Google",
+      "url": "https://blog.google/products-and-platforms/products/google-health/google-health-partnership-athletes-creators/",
+      "published_at": "2026-10-12T13:00:00Z"
+    },
+    "8c74b81f618ade177a2002c1": {
+      "id": "8c74b81f618ade177a2002c1",
+      "title": "Applying technology to understand and treat disease",
+      "excerpt": "In collaboration with scientists and research partners, Google is helping to make disease more detectable, treatable, and preventable — with the goal of improving health…",
+      "publisher": "Google",
+      "url": "https://blog.google/innovation-and-ai/technology/health/ai-health-research/",
+      "published_at": "2026-10-12T17:30:00Z"
+    },
+    "8da85c2ebe9dfa485bd2ef91": {
+      "id": "8da85c2ebe9dfa485bd2ef91",
+      "title": "ChatGPT is getting a lot more visual, with the launch of a new interface",
+      "excerpt": "OpenAI is launching a new user interface that will bring interactive visuals to ChatGPT.",
+      "publisher": "TechCrunch",
+      "url": "https://techcrunch.com/2026/10/07/chatgpt-is-getting-a-lot-more-visual-with-the-launch-of-a-new-interface/",
+      "published_at": "2026-10-07T18:00:19Z"
+    },
+    "8fc038c2bf575413009482ff": {
+      "id": "8fc038c2bf575413009482ff",
+      "title": "Our Project Suncatcher prototype satellite is in orbit.",
+      "excerpt": "Google's prototype satellite for Project Suncatcher, built in partnership with Planet, launched into orbit aboard the Transporter-18 rideshare mission with SpaceX.",
+      "publisher": "Google",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-prototype/",
+      "published_at": "2026-10-01T23:30:00Z"
+    },
+    "97444bbb8a512f1589ca4cb3": {
+      "id": "97444bbb8a512f1589ca4cb3",
+      "title": "OpenAI will start watermarking ChatGPT’s text in the EU",
+      "excerpt": "OpenAI will watermark ChatGPT and Codex text in the EU to comply with the AI Act. Editing can make the invisible marks harder to detect, it says.",
+      "publisher": "TechCrunch",
+      "url": "https://techcrunch.com/2026/10/05/openai-will-start-watermarking-chatgpts-text-in-the-eu/",
+      "published_at": "2026-10-05T20:36:48Z"
+    },
+    "a097ef0d441a7216b7cd0e23": {
+      "id": "a097ef0d441a7216b7cd0e23",
+      "title": "GPT-6 and Intelligent UI for everyone",
+      "excerpt": "GPT‑6 is rolling out globally in ChatGPT with Intelligent UI, delivering faster responses with visuals and interactive experiences you can explore and use directly.",
+      "publisher": "OpenAI",
+      "url": "https://openai.com/index/gpt-6-for-everyone",
+      "published_at": "2026-10-07T00:00:00Z"
+    },
+    "a0ec29c39f5f2711a72b1f50": {
+      "id": "a0ec29c39f5f2711a72b1f50",
+      "title": "OpenAI launches visual ads that appear alongside image generation results",
+      "excerpt": "The new ads will begin to appear later this month in the U.S. only for now, and will feature products and services from an initial test group of advertisers.",
+      "publisher": "TechCrunch",
+      "url": "https://techcrunch.com/2026/10/05/openai-launches-visual-ads-that-appear-alongside-image-generation-results/",
+      "published_at": "2026-10-05T15:14:24Z"
+    },
+    "b6aec8c05cfc3e2f0fe39756": {
+      "id": "b6aec8c05cfc3e2f0fe39756",
+      "title": "Introducing Playground: Create and play custom games",
+      "excerpt": "Playground is a new experimental gaming platform that lets you create, play, and share custom games.",
+      "publisher": "Google",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/playground-experimental-gaming-platform/",
+      "published_at": "2026-10-07T12:00:00Z"
+    },
+    "c259bfeb8d1ac60be0b18950": {
+      "id": "c259bfeb8d1ac60be0b18950",
+      "title": "It’s not AI anymore, it’s ‘super intelligence’ (according to the White House)",
+      "excerpt": "This week, the White House got nearly every major tech CEO in one room — Zuckerberg, Bezos, Musk, and Anthropic’s Dario Amodei among them — to sign an AI safety pledge that President Donald Trump called “morally binding.” Trump also signed an executive order officially rebranding AI as “super intelligence,” and meanwhile, Meta and OpenAI are putting friendlier faces on their AI products, even as the biggest money […]",
+      "publisher": "TechCrunch",
+      "url": "https://techcrunch.com/video/its-not-ai-anymore-its-super-intelligence-according-to-the-white-house/",
+      "published_at": "2026-10-02T17:48:16Z"
+    },
+    "cd0e05b27e96e3cea4ef6d9c": {
+      "id": "cd0e05b27e96e3cea4ef6d9c",
+      "title": "I teach my students that in the AI era, critical thinking comes first.",
+      "excerpt": "A California teacher uses Gemini to streamline lesson planning in Google Drive. See how she prioritizes critical thinking in the AI era.",
+      "publisher": "Google",
+      "url": "https://blog.google/products-and-platforms/products/education/teacher-stories-gemini-middle-school/",
+      "published_at": "2026-10-05T16:00:00Z"
+    },
+    "ce114c8ceafbd37630c08298": {
+      "id": "ce114c8ceafbd37630c08298",
+      "title": "Technology is helping my fellow math teachers trade weekend prep for personalized learning.",
+      "excerpt": "Teachers use Gemini to build custom K-6 math worksheets and save hours of prep time. See how Google AI transforms classroom instruction.",
+      "publisher": "Google",
+      "url": "https://blog.google/products-and-platforms/products/education/education-officer-gemini/",
+      "published_at": "2026-10-05T16:00:00Z"
+    },
+    "d2b5b29b4c815525619915dc": {
+      "id": "d2b5b29b4c815525619915dc",
+      "title": "Our approach to EU text provenance rules",
+      "excerpt": "How OpenAI is approaching text watermarking under EU rules. Learn where watermarks apply, how detection works, and why access starts with researchers.",
+      "publisher": "OpenAI",
+      "url": "https://openai.com/index/eu-text-provenance",
+      "published_at": "2026-10-05T15:00:00Z"
+    },
+    "d6233baa7d5321cb0fc775bb": {
+      "id": "d6233baa7d5321cb0fc775bb",
+      "title": "We're making it easier to identify AI-generated content globally.",
+      "excerpt": "We’re launching a standalone platform to help you easily identify whether online content was created using Google AI or tools from our industry partners.",
+      "publisher": "Google",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/synth-id-ai-content/",
+      "published_at": "2026-10-07T14:00:00Z"
+    },
+    "d6b9f5e651b1891e950e0096": {
+      "id": "d6b9f5e651b1891e950e0096",
+      "title": "Introducing GPT-6.1 Sol",
+      "excerpt": "Meet GPT-6.1 Sol: near-Astra intelligence for coding, computer use, and professional work at one-fifth of Astra’s standard API input and output token prices.",
+      "publisher": "OpenAI",
+      "url": "https://openai.com/index/introducing-gpt-6-1-sol",
+      "published_at": "2026-09-29T10:00:00Z"
+    },
+    "dd1a4ba899e07fb1f55c1ff8": {
+      "id": "dd1a4ba899e07fb1f55c1ff8",
+      "title": "Amazon and others are done keeping data center deals secret. Is it enough to build trust?",
+      "excerpt": "Amazon says it will stop using NDAs when negotiating data center deals with local governments, following a similar move from Microsoft earlier this year. Secrecy has fueled community backlash against AI infrastructure, with opposition leading to hundreds of proposed and enacted moratoriums from New York to San Francisco. Meanwhile, a wave of startups is betting that consumers will hand AI agents access […]",
+      "publisher": "TechCrunch",
+      "url": "https://techcrunch.com/video/amazon-and-others-are-done-keeping-data-center-deals-secret-is-it-enough-to-build-trust/",
+      "published_at": "2026-10-09T16:56:42Z"
+    },
+    "dec620cb7225d2434a9b02e6": {
+      "id": "dec620cb7225d2434a9b02e6",
+      "title": "Introducing dots",
+      "excerpt": "Dots by OpenAI are proactive assistants that can keep working across complex projects and everyday tasks. Learn how dots help you stay in control while work moves forward.",
+      "publisher": "OpenAI",
+      "url": "https://openai.com/index/introducing-dots",
+      "published_at": "2026-09-29T00:00:00Z"
+    },
+    "e19c9e6ee550c24438cc92ab": {
+      "id": "e19c9e6ee550c24438cc92ab",
+      "title": "My eighth-grade students built our school newscast from scratch with Gemini.",
+      "excerpt": "Eighth graders built The Cougar Rumble newscast using Gemini and Google Docs. See how these students streamlined their production workflow today.",
+      "publisher": "Google",
+      "url": "https://blog.google/products-and-platforms/products/education/gemini-student-newscast/",
+      "published_at": "2026-10-05T16:00:00Z"
+    },
+    "eae0d6541fc69932048003e7": {
+      "id": "eae0d6541fc69932048003e7",
+      "title": "Call it AI, call it Super Intelligence, only 2% of consumers are buying it",
+      "excerpt": "This week, the White House got nearly every major tech CEO in one room — Zuckerberg, Bezos, Musk, and Anthropic’s Dario Amodei among them — to sign an AI safety pledge that President Donald Trump called “morally binding.” Trump also signed an executive order officially rebranding AI as “super intelligence,” and meanwhile, Meta and OpenAI are putting friendlier faces on their AI products, even as the biggest money […]",
+      "publisher": "TechCrunch",
+      "url": "https://techcrunch.com/podcast/call-it-ai-call-it-super-intelligence-only-2-of-consumers-are-buying-it/",
+      "published_at": "2026-10-02T17:56:00Z"
+    },
+    "ee9cfb9e6e636de26ebcc9fa": {
+      "id": "ee9cfb9e6e636de26ebcc9fa",
+      "title": "Trump unveils his new Super Intelligence Force",
+      "excerpt": "This new task force is Trump's latest response to the debate over AI safety.",
+      "publisher": "TechCrunch",
+      "url": "https://techcrunch.com/2026/10/04/trump-unveils-his-new-super-intelligence-force/",
+      "published_at": "2026-10-04T15:15:10Z"
+    }
+  },
+  "uncertainties": [
+    "Project Suncatcher pairing uses TechCrunch’s “Google thinks SpaceX’s Starship has to launch 1,800 times…”: its excerpt says Google put an advanced chip in orbit for space data centers, but it does not name Suncatcher. Treat as a likely candidate, not unquestionable gold.",
+    "Google Health was described as five launch posts. The five selected posts are the central launch, related faces/athletes feature, Flo partnership, Fitbit Air, and Fitbit Edge. A same-day Google Health research post was retained separately as a topical hard negative.",
+    "Amazon and White House series have repeated or related coverage, but canonical-story boundaries across the follow-ups are not objective labels; pairwise episode relationships need human adjudication."
+  ],
+  "missing_ids": []
+}

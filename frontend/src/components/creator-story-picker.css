@@ -1,0 +1,10 @@
+.creator-story-picker { padding-top: 25px; border-top: 1px solid var(--border); margin-bottom: 28px; min-width: 0; }
+.creator-selected-stories > div, .creator-story-library > div { display: flex; align-items: center; gap: 13px; padding: 14px 0; border-top: 1px solid var(--border); }
+.creator-selected-stories > div > span, .creator-story-library > div > span { flex: 1; min-width: 0; }
+.creator-story-picker strong { display: block; font-size: 13px; line-height: 1.7; font-weight: 550; overflow-wrap: anywhere; }
+.creator-story-picker small { display: block; font-size: 11px; color: var(--muted-foreground); line-height: 1.7; margin-top: 4px; }
+.creator-story-library { max-height: 340px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.creator-story-library label { flex: 0 0 80px; }
+.creator-story-library [data-slot="button"] { flex-shrink: 0; }
+.creator-copied-stories .story-references { border-top: 0; padding-top: 5px; }
+@media (max-width: 760px) { .creator-story-library > div { flex-wrap: wrap; } .creator-story-library > div > span { flex-basis: 100%; } .creator-story-library label { flex: 1; } }

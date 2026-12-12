@@ -1,0 +1,787 @@
+{
+  "events":  [
+    {
+      "eventId":  "1",
+      "eventTime":  "2026-10-18T19:19:52.878807213Z",
+      "eventType":  "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId":  "1048904",
+      "workflowExecutionStartedEventAttributes":  {
+        "workflowType":  {
+          "name":  "rill.station-preparation.v1"
+        },
+        "taskQueue":  {
+          "name":  "rill-replay-fixtures",
+          "kind":  "TASK_QUEUE_KIND_NORMAL"
+        },
+        "input":  {
+          "payloads":  [
+            {
+              "metadata":  {
+                "encoding":  "anNvbi9wbGFpbg=="
+              },
+              "data":  "eyJpZCI6ImxlZ2FjeS1jaGlsZC1zdGF0aW9uIiwiZGVhZGxpbmUiOiIyMDI2LTEwLTE4VDE5OjI5OjUyLjg3Njg1MTQ2NVoifQ=="
+            }
+          ]
+        },
+        "workflowExecutionTimeout":  "0s",
+        "workflowRunTimeout":  "0s",
+        "workflowTaskTimeout":  "10s",
+        "originalExecutionRunId":  "01a15074-c72e-7c4d-972f-18b6db694fab",
+        "identity":  "58@fixture-worker@",
+        "firstExecutionRunId":  "01a15074-c72e-7c4d-972f-18b6db694fab",
+        "attempt":  1,
+        "firstWorkflowTaskBackoff":  "0s",
+        "header":  {},
+        "workflowId":  "legacy-child-station"
+      }
+    },
+    {
+      "eventId":  "2",
+      "eventTime":  "2026-10-18T19:19:52.879086711Z",
+      "eventType":  "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId":  "1048905",
+      "workflowTaskScheduledEventAttributes":  {
+        "taskQueue":  {
+          "name":  "rill-replay-fixtures",
+          "kind":  "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout":  "10s",
+        "attempt":  1
+      }
+    },
+    {
+      "eventId":  "3",
+      "eventTime":  "2026-10-18T19:19:52.883483225Z",
+      "eventType":  "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId":  "1048910",
+      "workflowTaskStartedEventAttributes":  {
+        "scheduledEventId":  "2",
+        "identity":  "58@fixture-worker@",
+        "requestId":  "021490fc-8cd0-4774-9a5d-833810200aad",
+        "historySizeBytes":  "380",
+        "workerVersion":  {
+          "buildId":  "6c9139ab7a8698ad2570d212d5ba0688"
+        }
+      }
+    },
+    {
+      "eventId":  "4",
+      "eventTime":  "2026-10-18T19:19:52.889044104Z",
+      "eventType":  "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId":  "1048915",
+      "workflowTaskCompletedEventAttributes":  {
+        "scheduledEventId":  "2",
+        "startedEventId":  "3",
+        "identity":  "58@fixture-worker@",
+        "workerVersion":  {
+          "buildId":  "6c9139ab7a8698ad2570d212d5ba0688"
+        },
+        "sdkMetadata":  {
+          "langUsedFlags":  [
+            3
+          ],
+          "sdkName":  "temporal-go",
+          "sdkVersion":  "1.50.0"
+        },
+        "meteringMetadata":  {}
+      }
+    },
+    {
+      "eventId":  "5",
+      "eventTime":  "2026-10-18T19:19:52.889102103Z",
+      "eventType":  "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+      "taskId":  "1048916",
+      "activityTaskScheduledEventAttributes":  {
+        "activityId":  "5",
+        "activityType":  {
+          "name":  "rill.station.prepare-publication.v1"
+        },
+        "taskQueue":  {
+          "name":  "rill-replay-fixtures",
+          "kind":  "TASK_QUEUE_KIND_NORMAL"
+        },
+        "header":  {},
+        "input":  {
+          "payloads":  [
+            {
+              "metadata":  {
+                "encoding":  "anNvbi9wbGFpbg=="
+              },
+              "data":  "eyJpZCI6ImxlZ2FjeS1jaGlsZC1zdGF0aW9uIiwiZGVhZGxpbmUiOiIyMDI2LTEwLTE4VDE5OjI5OjUyLjg3Njg1MTQ2NVoifQ=="
+            }
+          ]
+        },
+        "scheduleToCloseTimeout":  "599.993368240s",
+        "scheduleToStartTimeout":  "599.993368240s",
+        "startToCloseTimeout":  "599.993368240s",
+        "heartbeatTimeout":  "30s",
+        "workflowTaskCompletedEventId":  "4",
+        "retryPolicy":  {
+          "initialInterval":  "1s",
+          "backoffCoefficient":  2,
+          "maximumInterval":  "10s",
+          "maximumAttempts":  3,
+          "nonRetryableErrorTypes":  [
+            "InvalidOperation",
+            "PreparationChanged",
+            "InterruptedProviderAttempt"
+          ]
+        },
+        "useWorkflowBuildId":  true
+      }
+    },
+    {
+      "eventId":  "6",
+      "eventTime":  "2026-10-18T19:19:52.889149225Z",
+      "eventType":  "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+      "taskId":  "1048920",
+      "activityTaskStartedEventAttributes":  {
+        "scheduledEventId":  "5",
+        "identity":  "58@fixture-worker@",
+        "requestId":  "de0fb1dd-3b57-4843-9862-2b43173c817a",
+        "attempt":  1,
+        "workerVersion":  {
+          "buildId":  "6c9139ab7a8698ad2570d212d5ba0688"
+        }
+      }
+    },
+    {
+      "eventId":  "7",
+      "eventTime":  "2026-10-18T19:19:52.896942768Z",
+      "eventType":  "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+      "taskId":  "1048921",
+      "activityTaskCompletedEventAttributes":  {
+        "result":  {
+          "payloads":  [
+            {
+              "metadata":  {
+                "encoding":  "anNvbi9wbGFpbg=="
+              },
+              "data":  "eyJjb21wb3NpdGlvbl9pZCI6ImxlZ2FjeS1jaGlsZC1kaWFsb2d1ZSJ9"
+            }
+          ]
+        },
+        "scheduledEventId":  "5",
+        "startedEventId":  "6",
+        "identity":  "58@fixture-worker@"
+      }
+    },
+    {
+      "eventId":  "8",
+      "eventTime":  "2026-10-18T19:19:52.896961256Z",
+      "eventType":  "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId":  "1048922",
+      "workflowTaskScheduledEventAttributes":  {
+        "taskQueue":  {
+          "name":  "fixture-worker:0587bf9b-6326-47f8-be52-0b5843d81688",
+          "kind":  "TASK_QUEUE_KIND_STICKY",
+          "normalName":  "rill-replay-fixtures"
+        },
+        "startToCloseTimeout":  "10s",
+        "attempt":  1
+      }
+    },
+    {
+      "eventId":  "9",
+      "eventTime":  "2026-10-18T19:19:52.899537739Z",
+      "eventType":  "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId":  "1048926",
+      "workflowTaskStartedEventAttributes":  {
+        "scheduledEventId":  "8",
+        "identity":  "58@fixture-worker@",
+        "requestId":  "6a5b4dc4-f419-4585-90e6-634d7711ec5c",
+        "historySizeBytes":  "1292",
+        "workerVersion":  {
+          "buildId":  "6c9139ab7a8698ad2570d212d5ba0688"
+        }
+      }
+    },
+    {
+      "eventId":  "10",
+      "eventTime":  "2026-10-18T19:19:52.904339100Z",
+      "eventType":  "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId":  "1048930",
+      "workflowTaskCompletedEventAttributes":  {
+        "scheduledEventId":  "8",
+        "startedEventId":  "9",
+        "identity":  "58@fixture-worker@",
+        "workerVersion":  {
+          "buildId":  "6c9139ab7a8698ad2570d212d5ba0688"
+        },
+        "sdkMetadata":  {
+          "langUsedFlags":  [
+            7
+          ]
+        },
+        "meteringMetadata":  {}
+      }
+    },
+    {
+      "eventId":  "11",
+      "eventTime":  "2026-10-18T19:19:52.904879252Z",
+      "eventType":  "EVENT_TYPE_START_CHILD_WORKFLOW_EXECUTION_INITIATED",
+      "taskId":  "1048931",
+      "startChildWorkflowExecutionInitiatedEventAttributes":  {
+        "namespace":  "default",
+        "namespaceId":  "01a15074-a5f5-7875-9f3a-6c27f852b42e",
+        "workflowId":  "rill-dialogue-legacy-child-dialogue",
+        "workflowType":  {
+          "name":  "rill.dialogue.v1"
+        },
+        "taskQueue":  {
+          "name":  "rill-replay-fixtures",
+          "kind":  "TASK_QUEUE_KIND_NORMAL"
+        },
+        "input":  {
+          "payloads":  [
+            {
+              "metadata":  {
+                "encoding":  "anNvbi9wbGFpbg=="
+              },
+              "data":  "eyJpZCI6ImxlZ2FjeS1jaGlsZC1kaWFsb2d1ZSIsImRlYWRsaW5lIjoiMjAyNi0xMC0xOFQxOToyOTo1Mi44NzY4NTE0NjVaIn0="
+            }
+          ]
+        },
+        "workflowExecutionTimeout":  "0s",
+        "workflowRunTimeout":  "0s",
+        "workflowTaskTimeout":  "10s",
+        "parentClosePolicy":  "PARENT_CLOSE_POLICY_ABANDON",
+        "workflowTaskCompletedEventId":  "10",
+        "workflowIdReusePolicy":  "WORKFLOW_ID_REUSE_POLICY_REJECT_DUPLICATE",
+        "header":  {},
+        "inheritBuildId":  true
+      }
+    },
+    {
+      "eventId":  "12",
+      "eventTime":  "2026-10-18T19:19:52.913505051Z",
+      "eventType":  "EVENT_TYPE_CHILD_WORKFLOW_EXECUTION_STARTED",
+      "taskId":  "1048938",
+      "childWorkflowExecutionStartedEventAttributes":  {
+        "namespace":  "default",
+        "namespaceId":  "01a15074-a5f5-7875-9f3a-6c27f852b42e",
+        "initiatedEventId":  "11",
+        "workflowExecution":  {
+          "workflowId":  "rill-dialogue-legacy-child-dialogue",
+          "runId":  "01a15074-c74b-7716-a430-461bc6488c6e"
+        },
+        "workflowType":  {
+          "name":  "rill.dialogue.v1"
+        },
+        "header":  {}
+      }
+    },
+    {
+      "eventId":  "13",
+      "eventTime":  "2026-10-18T19:19:52.913568589Z",
+      "eventType":  "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId":  "1048939",
+      "workflowTaskScheduledEventAttributes":  {
+        "taskQueue":  {
+          "name":  "fixture-worker:0587bf9b-6326-47f8-be52-0b5843d81688",
+          "kind":  "TASK_QUEUE_KIND_STICKY",
+          "normalName":  "rill-replay-fixtures"
+        },
+        "startToCloseTimeout":  "10s",
+        "attempt":  1
+      }
+    },
+    {
+      "eventId":  "14",
+      "eventTime":  "2026-10-18T19:19:52.918038536Z",
+      "eventType":  "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId":  "1048947",
+      "workflowTaskStartedEventAttributes":  {
+        "scheduledEventId":  "13",
+        "identity":  "58@fixture-worker@",
+        "requestId":  "cbee44ab-8857-4980-9743-6a5fdb1a203a",
+        "historySizeBytes":  "2072",
+        "workerVersion":  {
+          "buildId":  "6c9139ab7a8698ad2570d212d5ba0688"
+        }
+      }
+    },
+    {
+      "eventId":  "15",
+      "eventTime":  "2026-10-18T19:19:52.922961423Z",
+      "eventType":  "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId":  "1048951",
+      "workflowTaskCompletedEventAttributes":  {
+        "scheduledEventId":  "13",
+        "startedEventId":  "14",
+        "identity":  "58@fixture-worker@",
+        "workerVersion":  {
+          "buildId":  "6c9139ab7a8698ad2570d212d5ba0688"
+        },
+        "sdkMetadata":  {},
+        "meteringMetadata":  {}
+      }
+    },
+    {
+      "eventId":  "16",
+      "eventTime":  "2026-10-18T19:19:52.984616869Z",
+      "eventType":  "EVENT_TYPE_CHILD_WORKFLOW_EXECUTION_COMPLETED",
+      "taskId":  "1049009",
+      "childWorkflowExecutionCompletedEventAttributes":  {
+        "result":  {
+          "payloads":  [
+            {
+              "metadata":  {
+                "encoding":  "anNvbi9wbGFpbg=="
+              },
+              "data":  "eyJzdGF0ZSI6ImRvbmUifQ=="
+            }
+          ]
+        },
+        "namespace":  "default",
+        "namespaceId":  "01a15074-a5f5-7875-9f3a-6c27f852b42e",
+        "workflowExecution":  {
+          "workflowId":  "rill-dialogue-legacy-child-dialogue",
+          "runId":  "01a15074-c74b-7716-a430-461bc6488c6e"
+        },
+        "workflowType":  {
+          "name":  "rill.dialogue.v1"
+        },
+        "initiatedEventId":  "11",
+        "startedEventId":  "12"
+      }
+    },
+    {
+      "eventId":  "17",
+      "eventTime":  "2026-10-18T19:19:52.984671071Z",
+      "eventType":  "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId":  "1049010",
+      "workflowTaskScheduledEventAttributes":  {
+        "taskQueue":  {
+          "name":  "fixture-worker:0587bf9b-6326-47f8-be52-0b5843d81688",
+          "kind":  "TASK_QUEUE_KIND_STICKY",
+          "normalName":  "rill-replay-fixtures"
+        },
+        "startToCloseTimeout":  "10s",
+        "attempt":  1
+      }
+    },
+    {
+      "eventId":  "18",
+      "eventTime":  "2026-10-18T19:19:52.992370453Z",
+      "eventType":  "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId":  "1049014",
+      "workflowTaskStartedEventAttributes":  {
+        "scheduledEventId":  "17",
+        "identity":  "58@fixture-worker@",
+        "requestId":  "4593a13c-3626-4fe9-be6a-24ceface75cf",
+        "historySizeBytes":  "2612",
+        "workerVersion":  {
+          "buildId":  "6c9139ab7a8698ad2570d212d5ba0688"
+        }
+      }
+    },
+    {
+      "eventId":  "19",
+      "eventTime":  "2026-10-18T19:19:53.006793162Z",
+      "eventType":  "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId":  "1049019",
+      "workflowTaskCompletedEventAttributes":  {
+        "scheduledEventId":  "17",
+        "startedEventId":  "18",
+        "identity":  "58@fixture-worker@",
+        "workerVersion":  {
+          "buildId":  "6c9139ab7a8698ad2570d212d5ba0688"
+        },
+        "sdkMetadata":  {},
+        "meteringMetadata":  {}
+      }
+    },
+    {
+      "eventId":  "20",
+      "eventTime":  "2026-10-18T19:19:53.006869787Z",
+      "eventType":  "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+      "taskId":  "1049020",
+      "activityTaskScheduledEventAttributes":  {
+        "activityId":  "20",
+        "activityType":  {
+          "name":  "rill.station.prepare-publication.v1"
+        },
+        "taskQueue":  {
+          "name":  "rill-replay-fixtures",
+          "kind":  "TASK_QUEUE_KIND_NORMAL"
+        },
+        "header":  {},
+        "input":  {
+          "payloads":  [
+            {
+              "metadata":  {
+                "encoding":  "anNvbi9wbGFpbg=="
+              },
+              "data":  "eyJpZCI6ImxlZ2FjeS1jaGlsZC1zdGF0aW9uIiwiZGVhZGxpbmUiOiIyMDI2LTEwLTE4VDE5OjI5OjUyLjg3Njg1MTQ2NVoifQ=="
+            }
+          ]
+        },
+        "scheduleToCloseTimeout":  "599.884481012s",
+        "scheduleToStartTimeout":  "599.884481012s",
+        "startToCloseTimeout":  "599.884481012s",
+        "heartbeatTimeout":  "30s",
+        "workflowTaskCompletedEventId":  "19",
+        "retryPolicy":  {
+          "initialInterval":  "1s",
+          "backoffCoefficient":  2,
+          "maximumInterval":  "10s",
+          "maximumAttempts":  3,
+          "nonRetryableErrorTypes":  [
+            "InvalidOperation",
+            "PreparationChanged",
+            "InterruptedProviderAttempt"
+          ]
+        },
+        "useWorkflowBuildId":  true
+      }
+    },
+    {
+      "eventId":  "21",
+      "eventTime":  "2026-10-18T19:19:53.006906549Z",
+      "eventType":  "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+      "taskId":  "1049023",
+      "activityTaskStartedEventAttributes":  {
+        "scheduledEventId":  "20",
+        "identity":  "58@fixture-worker@",
+        "requestId":  "a041f81f-07de-481d-96a1-a6e0ce610c6a",
+        "attempt":  1,
+        "workerVersion":  {
+          "buildId":  "6c9139ab7a8698ad2570d212d5ba0688"
+        }
+      }
+    },
+    {
+      "eventId":  "22",
+      "eventTime":  "2026-10-18T19:19:53.015951635Z",
+      "eventType":  "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+      "taskId":  "1049024",
+      "activityTaskCompletedEventAttributes":  {
+        "result":  {
+          "payloads":  [
+            {
+              "metadata":  {
+                "encoding":  "anNvbi9wbGFpbg=="
+              },
+              "data":  "eyJzdGF0ZSI6InB1Ymxpc2hlZCJ9"
+            }
+          ]
+        },
+        "scheduledEventId":  "20",
+        "startedEventId":  "21",
+        "identity":  "58@fixture-worker@"
+      }
+    },
+    {
+      "eventId":  "23",
+      "eventTime":  "2026-10-18T19:19:53.015974560Z",
+      "eventType":  "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId":  "1049025",
+      "workflowTaskScheduledEventAttributes":  {
+        "taskQueue":  {
+          "name":  "fixture-worker:0587bf9b-6326-47f8-be52-0b5843d81688",
+          "kind":  "TASK_QUEUE_KIND_STICKY",
+          "normalName":  "rill-replay-fixtures"
+        },
+        "startToCloseTimeout":  "10s",
+        "attempt":  1
+      }
+    },
+    {
+      "eventId":  "24",
+      "eventTime":  "2026-10-18T19:19:53.019521169Z",
+      "eventType":  "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId":  "1049029",
+      "workflowTaskStartedEventAttributes":  {
+        "scheduledEventId":  "23",
+        "identity":  "58@fixture-worker@",
+        "requestId":  "d03638ec-5880-41e6-bac7-12b27bb7a28b",
+        "historySizeBytes":  "3475",
+        "workerVersion":  {
+          "buildId":  "6c9139ab7a8698ad2570d212d5ba0688"
+        }
+      }
+    },
+    {
+      "eventId":  "25",
+      "eventTime":  "2026-10-18T19:19:53.026789532Z",
+      "eventType":  "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId":  "1049034",
+      "workflowTaskCompletedEventAttributes":  {
+        "scheduledEventId":  "23",
+        "startedEventId":  "24",
+        "identity":  "58@fixture-worker@",
+        "workerVersion":  {
+          "buildId":  "6c9139ab7a8698ad2570d212d5ba0688"
+        },
+        "sdkMetadata":  {},
+        "meteringMetadata":  {}
+      }
+    },
+    {
+      "eventId":  "26",
+      "eventTime":  "2026-10-18T19:19:53.026856271Z",
+      "eventType":  "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+      "taskId":  "1049035",
+      "activityTaskScheduledEventAttributes":  {
+        "activityId":  "26",
+        "activityType":  {
+          "name":  "rill.station.record-publication.v1"
+        },
+        "taskQueue":  {
+          "name":  "rill-replay-fixtures",
+          "kind":  "TASK_QUEUE_KIND_NORMAL"
+        },
+        "header":  {},
+        "input":  {
+          "payloads":  [
+            {
+              "metadata":  {
+                "encoding":  "anNvbi9wbGFpbg=="
+              },
+              "data":  "eyJpZCI6ImxlZ2FjeS1jaGlsZC1zdGF0aW9uIiwiZGVhZGxpbmUiOiIyMDI2LTEwLTE4VDE5OjI5OjUyLjg3Njg1MTQ2NVoifQ=="
+            }
+          ]
+        },
+        "scheduleToCloseTimeout":  "599.857330296s",
+        "scheduleToStartTimeout":  "599.857330296s",
+        "startToCloseTimeout":  "599.857330296s",
+        "heartbeatTimeout":  "30s",
+        "workflowTaskCompletedEventId":  "25",
+        "retryPolicy":  {
+          "initialInterval":  "1s",
+          "backoffCoefficient":  2,
+          "maximumInterval":  "10s",
+          "maximumAttempts":  3,
+          "nonRetryableErrorTypes":  [
+            "InvalidOperation",
+            "PreparationChanged",
+            "InterruptedProviderAttempt"
+          ]
+        },
+        "useWorkflowBuildId":  true
+      }
+    },
+    {
+      "eventId":  "27",
+      "eventTime":  "2026-10-18T19:19:53.027600668Z",
+      "eventType":  "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+      "taskId":  "1049038",
+      "activityTaskStartedEventAttributes":  {
+        "scheduledEventId":  "26",
+        "identity":  "58@fixture-worker@",
+        "requestId":  "20d0c72d-e27d-48c3-8eb1-2de1b2b6c0de",
+        "attempt":  1,
+        "workerVersion":  {
+          "buildId":  "6c9139ab7a8698ad2570d212d5ba0688"
+        }
+      }
+    },
+    {
+      "eventId":  "28",
+      "eventTime":  "2026-10-18T19:19:53.031297524Z",
+      "eventType":  "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+      "taskId":  "1049039",
+      "activityTaskCompletedEventAttributes":  {
+        "result":  {
+          "payloads":  [
+            {
+              "metadata":  {
+                "encoding":  "anNvbi9wbGFpbg=="
+              },
+              "data":  "eyJzdGF0ZSI6InJlY29yZGVkIn0="
+            }
+          ]
+        },
+        "scheduledEventId":  "26",
+        "startedEventId":  "27",
+        "identity":  "58@fixture-worker@"
+      }
+    },
+    {
+      "eventId":  "29",
+      "eventTime":  "2026-10-18T19:19:53.031329640Z",
+      "eventType":  "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId":  "1049040",
+      "workflowTaskScheduledEventAttributes":  {
+        "taskQueue":  {
+          "name":  "fixture-worker:0587bf9b-6326-47f8-be52-0b5843d81688",
+          "kind":  "TASK_QUEUE_KIND_STICKY",
+          "normalName":  "rill-replay-fixtures"
+        },
+        "startToCloseTimeout":  "10s",
+        "attempt":  1
+      }
+    },
+    {
+      "eventId":  "30",
+      "eventTime":  "2026-10-18T19:19:53.036747200Z",
+      "eventType":  "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId":  "1049044",
+      "workflowTaskStartedEventAttributes":  {
+        "scheduledEventId":  "29",
+        "identity":  "58@fixture-worker@",
+        "requestId":  "20fc901b-eb7c-4d40-b256-321c0f434569",
+        "historySizeBytes":  "4335",
+        "workerVersion":  {
+          "buildId":  "6c9139ab7a8698ad2570d212d5ba0688"
+        }
+      }
+    },
+    {
+      "eventId":  "31",
+      "eventTime":  "2026-10-18T19:19:53.047801105Z",
+      "eventType":  "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId":  "1049049",
+      "workflowTaskCompletedEventAttributes":  {
+        "scheduledEventId":  "29",
+        "startedEventId":  "30",
+        "identity":  "58@fixture-worker@",
+        "workerVersion":  {
+          "buildId":  "6c9139ab7a8698ad2570d212d5ba0688"
+        },
+        "sdkMetadata":  {},
+        "meteringMetadata":  {}
+      }
+    },
+    {
+      "eventId":  "32",
+      "eventTime":  "2026-10-18T19:19:53.047854355Z",
+      "eventType":  "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+      "taskId":  "1049050",
+      "activityTaskScheduledEventAttributes":  {
+        "activityId":  "32",
+        "activityType":  {
+          "name":  "rill.operation.finish.v1"
+        },
+        "taskQueue":  {
+          "name":  "rill-replay-fixtures",
+          "kind":  "TASK_QUEUE_KIND_NORMAL"
+        },
+        "header":  {},
+        "input":  {
+          "payloads":  [
+            {
+              "metadata":  {
+                "encoding":  "anNvbi9wbGFpbg=="
+              },
+              "data":  "eyJpZCI6ImxlZ2FjeS1jaGlsZC1zdGF0aW9uIiwiZGVhZGxpbmUiOiIyMDI2LTEwLTE4VDE5OjI5OjUyLjg3Njg1MTQ2NVoiLCJzdGF0ZSI6InJlYWR5Iiwic3RhZ2UiOiJyZWNvcmRpbmcifQ=="
+            }
+          ]
+        },
+        "scheduleToCloseTimeout":  "0s",
+        "scheduleToStartTimeout":  "0s",
+        "startToCloseTimeout":  "15s",
+        "heartbeatTimeout":  "0s",
+        "workflowTaskCompletedEventId":  "31",
+        "retryPolicy":  {
+          "initialInterval":  "1s",
+          "backoffCoefficient":  2,
+          "maximumInterval":  "30s"
+        },
+        "useWorkflowBuildId":  true
+      }
+    },
+    {
+      "eventId":  "33",
+      "eventTime":  "2026-10-18T19:19:53.047890793Z",
+      "eventType":  "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+      "taskId":  "1049053",
+      "activityTaskStartedEventAttributes":  {
+        "scheduledEventId":  "32",
+        "identity":  "58@fixture-worker@",
+        "requestId":  "d1b13571-489f-4eed-9b42-64b773f1bb60",
+        "attempt":  1,
+        "workerVersion":  {
+          "buildId":  "6c9139ab7a8698ad2570d212d5ba0688"
+        }
+      }
+    },
+    {
+      "eventId":  "34",
+      "eventTime":  "2026-10-18T19:19:53.050811870Z",
+      "eventType":  "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+      "taskId":  "1049054",
+      "activityTaskCompletedEventAttributes":  {
+        "result":  {
+          "payloads":  [
+            {
+              "metadata":  {
+                "encoding":  "anNvbi9wbGFpbg=="
+              },
+              "data":  "eyJzdGF0ZSI6InJlYWR5In0="
+            }
+          ]
+        },
+        "scheduledEventId":  "32",
+        "startedEventId":  "33",
+        "identity":  "58@fixture-worker@"
+      }
+    },
+    {
+      "eventId":  "35",
+      "eventTime":  "2026-10-18T19:19:53.050831395Z",
+      "eventType":  "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId":  "1049055",
+      "workflowTaskScheduledEventAttributes":  {
+        "taskQueue":  {
+          "name":  "fixture-worker:0587bf9b-6326-47f8-be52-0b5843d81688",
+          "kind":  "TASK_QUEUE_KIND_STICKY",
+          "normalName":  "rill-replay-fixtures"
+        },
+        "startToCloseTimeout":  "10s",
+        "attempt":  1
+      }
+    },
+    {
+      "eventId":  "36",
+      "eventTime":  "2026-10-18T19:19:53.057248670Z",
+      "eventType":  "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId":  "1049059",
+      "workflowTaskStartedEventAttributes":  {
+        "scheduledEventId":  "35",
+        "identity":  "58@fixture-worker@",
+        "requestId":  "83cc74fd-9d4a-48e7-8270-8fdfdfce3b08",
+        "historySizeBytes":  "5125",
+        "workerVersion":  {
+          "buildId":  "6c9139ab7a8698ad2570d212d5ba0688"
+        }
+      }
+    },
+    {
+      "eventId":  "37",
+      "eventTime":  "2026-10-18T19:19:53.061471024Z",
+      "eventType":  "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId":  "1049063",
+      "workflowTaskCompletedEventAttributes":  {
+        "scheduledEventId":  "35",
+        "startedEventId":  "36",
+        "identity":  "58@fixture-worker@",
+        "workerVersion":  {
+          "buildId":  "6c9139ab7a8698ad2570d212d5ba0688"
+        },
+        "sdkMetadata":  {},
+        "meteringMetadata":  {}
+      }
+    },
+    {
+      "eventId":  "38",
+      "eventTime":  "2026-10-18T19:19:53.061519098Z",
+      "eventType":  "EVENT_TYPE_WORKFLOW_EXECUTION_COMPLETED",
+      "taskId":  "1049064",
+      "workflowExecutionCompletedEventAttributes":  {
+        "result":  {
+          "payloads":  [
+            {
+              "metadata":  {
+                "encoding":  "anNvbi9wbGFpbg=="
+              },
+              "data":  "eyJzdGF0ZSI6InJlYWR5In0="
+            }
+          ]
+        },
+        "workflowTaskCompletedEventId":  "37"
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+.station-brief-form { max-width: 760px; }
+.station-brief-form fieldset { display: grid; gap: 12px; min-width: 0; border: 0; padding: 0; }
+.station-brief-form textarea { resize: vertical; min-height: 112px; }
+.station-brief-form .settings-help { margin: 0; }
+.station-brief-count { justify-self: end; color: var(--muted-foreground); font-size: 12px; font-variant-numeric: tabular-nums; }

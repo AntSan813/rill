@@ -1,0 +1,11 @@
+[Unit]
+Description=Rill daily local recovery schedule
+
+[Timer]
+OnCalendar=*-*-* 07:00:00 UTC
+RandomizedDelaySec=5min
+Persistent=true
+Unit=finalfm-backup.service
+
+[Install]
+WantedBy=timers.target

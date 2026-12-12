@@ -1,0 +1,412 @@
+{
+  "feed": [
+    {
+      "post": {
+        "uri": "at://did:plc:aaaaaaaaaaaaaaaaaaaaaaaa/app.bsky.feed.post/link",
+        "author": {
+          "did": "did:plc:aaaaaaaaaaaaaaaaaaaaaaaa",
+          "handle": "news.example",
+          "labels": []
+        },
+        "record": {
+          "text": "A new example tool helps readers. example.com/story...",
+          "createdAt": "2026-10-22T12:00:00Z",
+          "facets": [
+            {
+              "index": {
+                "byteStart": 34,
+                "byteEnd": 54
+              },
+              "features": [
+                {
+                  "$type": "app.bsky.richtext.facet#link",
+                  "uri": "https://www.example.com/tool"
+                }
+              ]
+            }
+          ]
+        },
+        "indexedAt": "2026-10-22T12:00:02Z",
+        "labels": [],
+        "embed": {
+          "$type": "app.bsky.embed.external#view",
+          "external": {
+            "uri": "https://www.example.com/tool?utm_source=sky",
+            "title": "Example tool launches",
+            "description": "A synthetic link-card description."
+          }
+        }
+      }
+    },
+    {
+      "post": {
+        "uri": "at://did:plc:aaaaaaaaaaaaaaaaaaaaaaaa/app.bsky.feed.post/image",
+        "author": {
+          "did": "did:plc:aaaaaaaaaaaaaaaaaaaaaaaa",
+          "handle": "news.example",
+          "labels": []
+        },
+        "record": {
+          "text": "Caf\u00e9 builders publish a useful new tool. example.com/story...",
+          "createdAt": "2026-10-22T13:00:00Z",
+          "facets": [
+            {
+              "index": {
+                "byteStart": 42,
+                "byteEnd": 62
+              },
+              "features": [
+                {
+                  "$type": "app.bsky.richtext.facet#link",
+                  "uri": "https://example.com/image"
+                }
+              ]
+            }
+          ]
+        },
+        "indexedAt": "2026-10-22T13:00:02Z",
+        "labels": [],
+        "embed": {
+          "$type": "app.bsky.embed.images#view",
+          "images": []
+        }
+      }
+    },
+    {
+      "post": {
+        "uri": "at://did:plc:aaaaaaaaaaaaaaaaaaaaaaaa/app.bsky.feed.post/quote",
+        "author": {
+          "did": "did:plc:aaaaaaaaaaaaaaaaaaaaaaaa",
+          "handle": "news.example",
+          "labels": []
+        },
+        "record": {
+          "text": "A useful change for software teams.",
+          "createdAt": "2026-10-22T14:00:00Z",
+          "facets": []
+        },
+        "indexedAt": "2026-10-22T14:00:02Z",
+        "labels": [],
+        "embed": {
+          "$type": "app.bsky.embed.record#view",
+          "record": {
+            "$type": "app.bsky.embed.record#viewRecord",
+            "author": {
+              "did": "did:plc:bbbbbbbbbbbbbbbbbbbbbbbb",
+              "handle": "reporter.example"
+            },
+            "value": {
+              "text": "Example introduces shared workspace controls.",
+              "facets": []
+            },
+            "embeds": [
+              {
+                "$type": "app.bsky.embed.external#view",
+                "external": {
+                  "uri": "https://example.com/workspace",
+                  "title": "Workspace controls launch",
+                  "description": "Teams gain a shared setting."
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "post": {
+        "uri": "at://did:plc:aaaaaaaaaaaaaaaaaaaaaaaa/app.bsky.feed.post/text",
+        "author": {
+          "did": "did:plc:aaaaaaaaaaaaaaaaaaaaaaaa",
+          "handle": "news.example",
+          "labels": []
+        },
+        "record": {
+          "text": "Local developers release a small useful tool. More context follows.",
+          "createdAt": "2026-10-22T15:00:00Z",
+          "facets": []
+        },
+        "indexedAt": "2026-10-22T15:00:02Z",
+        "labels": []
+      }
+    },
+    {
+      "post": {
+        "uri": "at://did:plc:aaaaaaaaaaaaaaaaaaaaaaaa/app.bsky.feed.post/media",
+        "author": {
+          "did": "did:plc:aaaaaaaaaaaaaaaaaaaaaaaa",
+          "handle": "news.example",
+          "labels": []
+        },
+        "record": {
+          "text": "A useful second perspective on this release.",
+          "createdAt": "2026-10-22T16:00:00Z",
+          "facets": []
+        },
+        "indexedAt": "2026-10-22T16:00:02Z",
+        "labels": [],
+        "embed": {
+          "$type": "app.bsky.embed.recordWithMedia#view",
+          "record": {
+            "record": {
+              "$type": "app.bsky.embed.record#viewRecord",
+              "author": {
+                "did": "did:plc:bbbbbbbbbbbbbbbbbbbbbbbb",
+                "handle": "reporter.example"
+              },
+              "value": {
+                "text": "A software team announces a useful feature.",
+                "facets": []
+              },
+              "embeds": []
+            }
+          },
+          "media": {
+            "$type": "app.bsky.embed.external#view",
+            "external": {
+              "uri": "https://example.com/media",
+              "title": "Media article title",
+              "description": "A synthetic media description."
+            }
+          }
+        }
+      }
+    },
+    {
+      "post": {
+        "uri": "at://did:plc:aaaaaaaaaaaaaaaaaaaaaaaa/app.bsky.feed.post/emptyquote",
+        "author": {
+          "did": "did:plc:aaaaaaaaaaaaaaaaaaaaaaaa",
+          "handle": "news.example",
+          "labels": []
+        },
+        "record": {
+          "text": "",
+          "createdAt": "2026-10-22T17:00:00Z",
+          "facets": []
+        },
+        "indexedAt": "2026-10-22T17:00:02Z",
+        "labels": [],
+        "embed": {
+          "$type": "app.bsky.embed.record#view",
+          "record": {
+            "$type": "app.bsky.embed.record#viewRecord",
+            "author": {
+              "did": "did:plc:bbbbbbbbbbbbbbbbbbbbbbbb",
+              "handle": "reporter.example"
+            },
+            "value": {
+              "text": "An independent team publishes useful results. example.com/story...",
+              "facets": [
+                {
+                  "index": {
+                    "byteStart": 46,
+                    "byteEnd": 66
+                  },
+                  "features": [
+                    {
+                      "$type": "app.bsky.richtext.facet#link",
+                      "uri": "https://example.com/results"
+                    }
+                  ]
+                }
+              ]
+            },
+            "embeds": []
+          }
+        }
+      }
+    },
+    {
+      "post": {
+        "uri": "at://did:plc:aaaaaaaaaaaaaaaaaaaaaaaa/app.bsky.feed.post/future",
+        "author": {
+          "did": "did:plc:aaaaaaaaaaaaaaaaaaaaaaaa",
+          "handle": "news.example",
+          "labels": []
+        },
+        "record": {
+          "text": "A future client clock cannot promote this post.",
+          "createdAt": "2027-01-01T00:00:00Z",
+          "facets": []
+        },
+        "indexedAt": "2026-10-22T18:00:02Z",
+        "labels": []
+      }
+    },
+    {
+      "post": {
+        "uri": "at://did:plc:aaaaaaaaaaaaaaaaaaaaaaaa/app.bsky.feed.post/repost",
+        "author": {
+          "did": "did:plc:aaaaaaaaaaaaaaaaaaaaaaaa",
+          "handle": "news.example",
+          "labels": []
+        },
+        "record": {
+          "text": "A synthetic report with enough words.",
+          "createdAt": "2026-10-22T10:00:00Z",
+          "facets": []
+        },
+        "indexedAt": "2026-10-22T10:00:02Z",
+        "labels": []
+      },
+      "reason": {
+        "$type": "app.bsky.feed.defs#reasonRepost"
+      }
+    },
+    {
+      "post": {
+        "uri": "at://did:plc:aaaaaaaaaaaaaaaaaaaaaaaa/app.bsky.feed.post/pin",
+        "author": {
+          "did": "did:plc:aaaaaaaaaaaaaaaaaaaaaaaa",
+          "handle": "news.example",
+          "labels": []
+        },
+        "record": {
+          "text": "A synthetic report with enough words.",
+          "createdAt": "2026-10-22T10:00:00Z",
+          "facets": []
+        },
+        "indexedAt": "2026-10-22T10:00:02Z",
+        "labels": []
+      },
+      "reason": {
+        "$type": "app.bsky.feed.defs#reasonPin"
+      }
+    },
+    {
+      "post": {
+        "uri": "at://did:plc:aaaaaaaaaaaaaaaaaaaaaaaa/app.bsky.feed.post/foreign",
+        "author": {
+          "did": "did:plc:bbbbbbbbbbbbbbbbbbbbbbbb",
+          "handle": "news.example",
+          "labels": []
+        },
+        "record": {
+          "text": "A synthetic report with enough words.",
+          "createdAt": "2026-10-22T10:00:00Z",
+          "facets": []
+        },
+        "indexedAt": "2026-10-22T10:00:02Z",
+        "labels": []
+      }
+    },
+    {
+      "post": {
+        "uri": "at://did:plc:aaaaaaaaaaaaaaaaaaaaaaaa/app.bsky.feed.post/reply",
+        "author": {
+          "did": "did:plc:aaaaaaaaaaaaaaaaaaaaaaaa",
+          "handle": "news.example",
+          "labels": []
+        },
+        "record": {
+          "text": "A synthetic report with enough words.",
+          "createdAt": "2026-10-22T10:00:00Z",
+          "facets": [],
+          "reply": {
+            "parent": {
+              "uri": "at://synthetic"
+            }
+          }
+        },
+        "indexedAt": "2026-10-22T10:00:02Z",
+        "labels": []
+      }
+    },
+    {
+      "post": {
+        "uri": "at://did:plc:aaaaaaaaaaaaaaaaaaaaaaaa/app.bsky.feed.post/label",
+        "author": {
+          "did": "did:plc:aaaaaaaaaaaaaaaaaaaaaaaa",
+          "handle": "news.example",
+          "labels": []
+        },
+        "record": {
+          "text": "A synthetic report with enough words.",
+          "createdAt": "2026-10-22T10:00:00Z",
+          "facets": []
+        },
+        "indexedAt": "2026-10-22T10:00:02Z",
+        "labels": [
+          {
+            "val": "sensitive"
+          }
+        ]
+      }
+    },
+    {
+      "post": {
+        "uri": "at://did:plc:aaaaaaaaaaaaaaaaaaaaaaaa/app.bsky.feed.post/missingquote",
+        "author": {
+          "did": "did:plc:aaaaaaaaaaaaaaaaaaaaaaaa",
+          "handle": "news.example",
+          "labels": []
+        },
+        "record": {
+          "text": "A synthetic report with enough words.",
+          "createdAt": "2026-10-22T10:00:00Z",
+          "facets": []
+        },
+        "indexedAt": "2026-10-22T10:00:02Z",
+        "labels": [],
+        "embed": {
+          "$type": "app.bsky.embed.record#view",
+          "record": {
+            "$type": "app.bsky.embed.record#viewNotFound"
+          }
+        }
+      }
+    },
+    {
+      "post": {
+        "uri": "at://did:plc:aaaaaaaaaaaaaaaaaaaaaaaa/app.bsky.feed.post/wow",
+        "author": {
+          "did": "did:plc:aaaaaaaaaaaaaaaaaaaaaaaa",
+          "handle": "news.example",
+          "labels": []
+        },
+        "record": {
+          "text": "wow",
+          "createdAt": "2026-10-22T10:00:00Z",
+          "facets": []
+        },
+        "indexedAt": "2026-10-22T10:00:02Z",
+        "labels": []
+      }
+    },
+    {
+      "post": {
+        "uri": "at://did:plc:aaaaaaaaaaaaaaaaaaaaaaaa/not.a.post/123",
+        "author": {
+          "did": "did:plc:aaaaaaaaaaaaaaaaaaaaaaaa",
+          "handle": "news.example",
+          "labels": []
+        },
+        "record": {
+          "text": "A synthetic report with enough words.",
+          "createdAt": "2026-10-22T10:00:00Z",
+          "facets": []
+        },
+        "indexedAt": "2026-10-22T10:00:02Z",
+        "labels": []
+      }
+    },
+    {
+      "post": {
+        "uri": "at://did:plc:aaaaaaaaaaaaaaaaaaaaaaaa/app.bsky.feed.post/baddate",
+        "author": {
+          "did": "did:plc:aaaaaaaaaaaaaaaaaaaaaaaa",
+          "handle": "news.example",
+          "labels": []
+        },
+        "record": {
+          "text": "A synthetic report with enough words.",
+          "createdAt": "not a date",
+          "facets": []
+        },
+        "indexedAt": "2026-10-22T10:00:02Z",
+        "labels": []
+      }
+    }
+  ]
+}

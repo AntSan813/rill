@@ -1,0 +1,40 @@
+# Template for a managed Linux host. Follow docs/deployment.md before installation.
+[Unit]
+Description=Rill invited service (%i slot)
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=finalfm
+Group=finalfm
+SupplementaryGroups=rill-operator
+RuntimeDirectory=finalfm-operator
+RuntimeDirectoryMode=0755
+# The slots share this directory; stopping either must preserve the other's
+# socket and the promoter-maintained operator.sock symlink. /run clears at boot.
+RuntimeDirectoryPreserve=yes
+StateDirectory=finalfm-secrets
+StateDirectoryMode=0700
+WorkingDirectory=/srv/finalfm/slots/%i/release
+EnvironmentFile=/srv/finalfm/slots/%i/secrets/runtime.env
+EnvironmentFile=/etc/finalfm/%i.env
+# Disable the background news worker by default; Production Stop is separate.
+Environment=FINALFM_REFRESH_INTERVAL=0
+# The stable lock is provisioned once outside /var/lib/finalfm, which restore replaces.
+# --no-fork makes the app MainPID, so mixed-mode SIGTERM reaches the app directly.
+ExecStartPre=/usr/bin/python3 /srv/finalfm/ops/slot_state.py --operator-alias %i
+ExecStart=/usr/bin/flock --shared --nonblock --no-fork /var/lib/finalfm-ops/maintenance.lock /srv/finalfm/slots/%i/release/finalfm -env= -addr=127.0.0.1:${FINALFM_SLOT_PORT} -operator-socket=/run/finalfm-operator/%i.sock -data=/var/lib/finalfm -web=/srv/finalfm/slots/%i/release/web -production -access-mode=invited -public-origin=${FINALFM_PUBLIC_ORIGIN} -refresh-interval=${FINALFM_REFRESH_INTERVAL}
+Restart=on-failure
+RestartSec=5
+OOMScoreAdjust=-500
+KillMode=mixed
+TimeoutStopSec=13min
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/finalfm /var/lib/finalfm-secrets /var/lib/finalfm-ops /run/finalfm-operator

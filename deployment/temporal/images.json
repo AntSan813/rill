@@ -1,0 +1,36 @@
+{
+  "verified_on": "2026-10-16",
+  "platform": "linux/amd64",
+  "images": [
+    {
+      "repository": "temporalio/server",
+      "version": "1.32.1",
+      "index_digest": "sha256:acecbab5b0b8ae9cf4012b508866ca97feda3709577bf157b537239f40029049",
+      "platform_digest": "sha256:2695f2564ec51aa84232bf3fa59b31e2cce99bec437a64f5bc487cbe21b2de0e",
+      "metadata": "https://hub.docker.com/v2/repositories/temporalio/server/tags/1.32.1"
+    },
+    {
+      "repository": "temporalio/admin-tools",
+      "version": "1.32.1",
+      "index_digest": "sha256:9ef0dc5b063bf4ffd5c1512de72e0e73e225bd2c7006a18ce69bd592a8862a83",
+      "platform_digest": "sha256:4fdaf9122f8beb448c823976232f6616a8cd94687f6984eeaf25c2b1457d5fed",
+      "metadata": "https://hub.docker.com/v2/repositories/temporalio/admin-tools/tags/1.32.1"
+    },
+    {
+      "repository": "temporalio/ui",
+      "version": "2.56.0",
+      "index_digest": "sha256:66d55d383bfb334ee0781f21a3b36c865b3f0f2262491a070bb2143394e9fe88",
+      "platform_digest": "sha256:ebe801a991fde21a96da9780ef8195e9a650073a82e569ea2aed14f4f5722d69",
+      "metadata": "https://hub.docker.com/v2/repositories/temporalio/ui/tags/2.56.0",
+      "verified_on": "2026-10-18",
+      "verification": "docker buildx imagetools inspect temporalio/ui:2.56.0"
+    },
+    {
+      "repository": "postgres",
+      "version": "16.15-bookworm",
+      "index_digest": "sha256:0ea6700a3b4f0ae6ce746519073558aed4d88a79d8d07622a9a644946c7319c4",
+      "platform_digest": "sha256:ec9f656f17c8b4dfebf49e58cf5c46d493d4846d4ea6d8b85d0637f68ee33bfc",
+      "metadata": "https://hub.docker.com/v2/repositories/library/postgres/tags/16.15-bookworm"
+    }
+  ]
+}

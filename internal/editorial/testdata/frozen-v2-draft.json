@@ -1,0 +1,87 @@
+{
+  "Task": "dialogue",
+  "Instructions": "Frozen writer instructions: 2-24 turns.",
+  "Input": {
+    "max_words": 450,
+    "channel": {
+      "curation": {
+        "max_segment_seconds": 180,
+        "long_form_seconds": 420,
+        "preferred_depth": "deep"
+      }
+    },
+    "story": {
+      "id": "frozen-story",
+      "sources": [
+        {
+          "id": "report-a",
+          "excerpt": "Frozen reporting."
+        }
+      ]
+    },
+    "judgment": {
+      "fit": true,
+      "weight": "deep"
+    }
+  },
+  "Schema": {
+    "additionalProperties": false,
+    "properties": {
+      "format": {
+        "enum": [
+          "two_host",
+          "solo_reporter"
+        ],
+        "type": "string"
+      },
+      "turns": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "host_id": {
+              "enum": [
+                "mara",
+                "jules"
+              ],
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "fact",
+                "question",
+                "commentary"
+              ],
+              "type": "string"
+            },
+            "source_ids": {
+              "items": {
+                "enum": [
+                  "report-a"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "host_id",
+            "text",
+            "kind",
+            "source_ids"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "turns",
+      "format"
+    ],
+    "type": "object"
+  },
+  "MaxOutputTokens": 1924
+}

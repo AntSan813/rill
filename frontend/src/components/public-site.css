@@ -1,0 +1,95 @@
+/* Public Sleeve surfaces share the app's fonts, themes, controls and shape scale. */
+.public-site { position: relative; height: 100dvh; min-height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+.public-header { width: 100%; max-width: 1440px; min-height: 76px; display: flex; align-items: center; gap: 60px; flex-shrink: 0; padding: 10px 60px; margin: 0 auto; }
+.public-header-short { display: none; }
+.public-header .wordmark { display: inline-flex; align-items: center; color: var(--foreground); }
+.public-header nav { display: flex; align-items: center; gap: 30px; }
+.public-header nav a { padding: 10px 0; font-size: 14px; font-weight: 600; color: var(--muted-foreground); text-decoration: none; }
+.public-header nav a:hover, .public-header nav a[aria-current] { color: var(--foreground); }
+.public-header-actions { display: flex; align-items: center; gap: 14px; margin-left: auto; }
+.public-scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scroll-behavior: smooth; }
+.public-scroll > main { max-width: 1320px; padding: 0 36px; margin: 0 auto; }
+.public-transcript [data-host="first"] { color: var(--host-first); }
+.public-transcript [data-host="second"] { color: var(--host-second); }
+.public-play { width: 52px; height: 52px; }
+.public-play svg { width: 22px !important; height: 22px !important; }
+.public-time { font-size: 11px; font-variant-numeric: tabular-nums; }
+.public-time > span { color: var(--muted-foreground); }
+.public-text-link { display: inline-flex; align-items: center; gap: 9px; color: var(--primary); font-size: 13px; font-weight: 600; text-decoration: none; }
+.public-text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.public-audio-error { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; color: var(--destructive); font-size: 12px; line-height: 1.6; }
+.public-audio-error button { text-decoration: underline; text-underline-offset: 3px; }
+.public-message { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 36px; min-width: 0; }
+.public-message > svg { color: var(--primary); flex-shrink: 0; }
+.public-message h2 { font: 600 28px/1.2 var(--font-heading); letter-spacing: -.6px; margin: 0; }
+.public-message p { color: var(--muted-foreground); line-height: 1.7; margin: 0; max-width: 44ch; }
+.public-loading { display: grid; gap: 14px; min-height: 230px; align-content: center; padding: 36px; }
+.public-loading > span:not(.sr-only) { display: block; width: 100%; height: 16px; background: var(--surface-raised); border-radius: 8px; }
+.public-loading > span:nth-child(2) { width: 77%; }
+.public-loading > span:nth-child(3) { width: 40%; margin-top: 20px; height: 38px; border-radius: 999px; }
+.public-footer { max-width: 1248px; display: flex; justify-content: space-between; gap: 24px; margin: 0 auto; padding: 28px 0 34px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted-foreground); }
+.public-footer > div { display: flex; gap: 28px; }
+.public-footer a { color: inherit; text-decoration: none; }
+.public-footer a:hover { color: var(--primary); }
+.public-evidence { border-top: 1px solid var(--border); padding-top: 21px; margin-top: 12px; }
+.public-evidence > summary { display: flex; align-items: center; gap: 9px; list-style: none; font-size: 14px; font-weight: 600; cursor: pointer; }
+.public-evidence > summary::-webkit-details-marker { display: none; }
+.public-evidence > summary > span { margin-left: auto; font-size: 22px; font-weight: 400; }
+.public-evidence[open] > summary > span { transform: rotate(45deg); }
+.public-evidence-body { padding-top: 20px; }
+.public-evidence-body h3 { margin: 28px 0 18px; font-size: 15px; font-weight: 650; }
+.public-evidence-body > h3:first-child { margin-top: 0; }
+.public-evidence-body > p { color: var(--muted-foreground); line-height: 1.7; font-size: 13px; }
+.public-transcript { display: flex; flex-direction: column; gap: 22px; }
+.public-transcript p { display: grid; gap: 7px; font-size: 15px; line-height: 1.8; }
+.public-transcript strong { font-size: 12px; }
+.public-sources { display: flex; flex-direction: column; gap: 14px; padding: 0; list-style: none; }
+.public-sources a { display: inline-flex; align-items: baseline; gap: 8px; color: var(--primary); line-height: 1.6; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.public-sources svg { flex-shrink: 0; align-self: center; }
+.public-evidence-body .public-content-note { margin-top: 28px; font-size: 12px; }
+.public-information { max-width: 760px; margin: 0 auto; padding: 55px 0 85px; min-height: calc(100dvh - 170px); }
+.public-information > h1 { margin: 0 0 46px; font: 600 clamp(40px, 5vw, 62px)/1.1 var(--font-heading); letter-spacing: -.04em; }
+.public-information section { margin-bottom: 32px; }
+.public-information section h2 { font: 600 23px/1.3 var(--font-heading); letter-spacing: -.3px; margin-bottom: 12px; }
+.public-information p { color: var(--muted-foreground); font-size: 16px; line-height: 1.85; }
+.public-information a:not([data-slot="button"]) { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.public-information > [data-slot="button"] { margin-top: 22px; }
+@media (min-width: 1440px) { .public-scroll > main { padding: 0 0; } .public-footer { max-width: 1320px; } }
+@media (max-width: 1100px) { .public-header { padding: 10px 36px; gap: 44px; } .public-footer { margin: 0 36px; } }
+@media (max-width: 767px) {
+  /* One side margin for every phone page, so content lines up with the logo. */
+  .public-site { --gutter: 20px; }
+  .public-header { min-height: 68px; padding: 10px var(--gutter); gap: 26px; }
+  .public-header nav { gap: 18px; }
+  .public-header nav a { font-size: 13px; }
+  .public-header nav a:last-child { display: none; }
+  .public-header-actions { gap: 7px; }
+  .public-header-actions [data-slot="button"] { height: 34px; font-size: 12px; }
+  /* With Listen and Create beside it, the full label doesn't fit a phone's header. */
+  .public-header-long { display: none; }
+  .public-header-short { display: inline; }
+  .public-scroll > main { width: 100%; padding: 0 var(--gutter); }
+  .public-play { width: 46px; height: 46px; }
+  .public-footer { margin: 0 var(--gutter); padding: 24px 0 30px; flex-wrap: wrap; gap: 20px; font-size: 11px; }
+  .public-footer > div { gap: 24px; }
+  .public-transcript p { font-size: 14px; }
+  .public-information { padding: 32px 0 50px; }
+  .public-information > h1 { font-size: 43px; margin-bottom: 34px; }
+  .public-information section h2 { font-size: 22px; }
+  .public-information p { font-size: 15px; }
+  .public-message { padding: 28px 22px; }
+  .public-message h2 { font-size: 25px; }
+}
+@media (max-width: 359px) {
+  .public-site { --gutter: 16px; }
+  .public-header { gap: 14px; }
+  .public-header nav { gap: 14px; }
+  .public-header-actions { gap: 0; }
+  .public-header-actions [data-slot="button"] { padding-inline: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .public-scroll { scroll-behavior: auto; } }
+/* The shared app's unlayered anchor reset otherwise overrides Tailwind's CTA text role. */
+.public-site a[data-slot="button"][data-variant="default"] { color: var(--primary-foreground); }
+.public-privacy-links { display: grid; gap: 14px; padding: 0; margin: 18px 0 0; list-style: none; }
+.public-privacy-links a { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; line-height: 1.6; }
+.public-privacy-links svg { flex-shrink: 0; }

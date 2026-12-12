@@ -1,0 +1,18 @@
+# Converge the serving selection before nginx starts accepting traffic.
+[Unit]
+Description=Reconcile Rill boot selection and upstream
+After=network-online.target
+Wants=network-online.target
+# Application slots have no boot enablement. Reconciliation starts the live
+# slot synchronously, so no ordering against application units belongs here.
+Before=nginx.service finalfm-backup.service finalfm-s3-backup.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/python3 /srv/finalfm/ops/promote.py --reconcile
+TimeoutStartSec=15min
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

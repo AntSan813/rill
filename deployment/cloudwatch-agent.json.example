@@ -1,0 +1,26 @@
+{
+  "agent": {
+    "region": "us-east-1",
+    "omit_hostname": true,
+    "run_as_user": "root"
+  },
+  "logs": {
+    "force_flush_interval": 5,
+    "logs_collected": {
+      "journald": {
+        "collect_list": [
+          {
+            "units": ["finalfm.service", "finalfm@blue.service", "finalfm@green.service", "finalfm-backup.service"],
+            "log_group_name": "/finalfm/beta/app",
+            "log_stream_name": "rill-host"
+          },
+          {
+            "units": ["finalfm-health.service"],
+            "log_group_name": "/finalfm/beta/health",
+            "log_stream_name": "rill-host"
+          }
+        ]
+      }
+    }
+  }
+}
