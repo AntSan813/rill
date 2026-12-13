@@ -8,7 +8,8 @@
 .insights-compare { display: flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 500; min-height: 40px; line-height: 1.45; color: var(--muted-foreground); }
 .insights-compare [data-slot="switch"] { width: 34px; height: 20px; padding: 2px; }
 .insights-compare [data-slot="switch-thumb"] { width: 14px; height: 14px; }
-.insights-compare [data-slot="switch-thumb"][data-state="checked"] { translate: 14px 0; transform: none; }
+/* Omit transform:none here: LightningCSS drops preceding translate declarations when transform:none follows in the same rule. */
+.insights-compare [data-slot="switch-thumb"][data-state="checked"] { --tw-translate-x: 14px; translate: 14px 0; }
 .insights-period { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 7px 16px; grid-column: 1/-1; border-top: 1px solid var(--border); padding-top: 12px; color: var(--muted-foreground); font-size: 11px; line-height: 1.5; }
 .insights-custom-range { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: -8px 0 20px; font-size: 12px; }
 .insights-custom-range label { display: grid; gap: 6px; min-width: 0; }

@@ -12,4 +12,5 @@
 .segment-rating-actions { display:flex; flex-wrap:wrap; gap:.5rem; }
 .segment-rating-caption { font-size:.75rem; color:var(--muted-foreground); }
 .segment-rating-history { display:flex; flex-wrap:wrap; gap:.5rem; font-size:.75rem; }
-@media(max-width:600px) { .segment-rating-sheet { top:auto; bottom:0; translate:-50% 0; transform:none; max-width:100%; border-radius:1.25rem 1.25rem 0 0; max-height:90dvh; } }
+/* Omit transform:none here: LightningCSS drops preceding translate declarations when transform:none follows in the same rule. */
+@media(max-width:600px) { .segment-rating-sheet { top:auto; bottom:0; --tw-translate-x:-50%; --tw-translate-y:0; translate:-50% 0; max-width:100%; border-radius:1.25rem 1.25rem 0 0; max-height:90dvh; } }

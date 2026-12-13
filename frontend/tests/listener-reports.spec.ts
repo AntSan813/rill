@@ -143,6 +143,8 @@ test("Admin status errors offer the same reporter without interrupting audio", a
 });
 
 test("incident envelope freezes at open; failed sends retain draft and exact idempotent retry", async ({ page }) => {
+  // Injects structured errors into /src/lib/client-errors.ts module state.
+  if (process.env.FINALFM_E2E_BUILT === "1") await page.setExtraHTTPHeaders({ "X-Rill-Dev-Fixture": "1" });
   const state = await application(page, { lostReport: true });
   await startBoundaryStation(page); await page.clock.runFor(1200);
   await page.evaluate(async () => {

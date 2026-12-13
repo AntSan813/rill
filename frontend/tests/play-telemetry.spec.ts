@@ -51,7 +51,7 @@ test("signed-in starts and completions have exact bodies, audible bands and the 
   await expect.poll(async () => { await tick(page); return state.plays.length; }).toBe(2);
   expect(state.plays[1]).toEqual({ ...first, end: { reason: "completed", position_ms: 60_000, duration_ms: 60_000, audible_ms: 60_000, covered_mask: 1_048_575 } });
   expect(state.completions).toHaveLength(1); // Existing fixture validates the exact completion assertion.
-  expect(state.heartbeats.some(value => value.listened_ms >= 5000)).toBe(true);
+  await expect.poll(() => state.heartbeats.some(value => value.listened_ms >= 5000)).toBe(true);
 });
 
 for (const reason of ["completed", "paused", "unknown"] as const) test(`70-second device speech with a 60-second estimate sends a valid ${reason} end`, async ({ page }) => {
@@ -93,6 +93,8 @@ test("end duration preserves the server tolerance boundary and becomes unknown a
   await page.goto("/");
   await expect(page.getByRole("button", { name: "Play", exact: true }).first()).toBeVisible();
   await page.evaluate(async () => {
+    const { discoverSession } = await import("/src/lib/session.ts");
+    await discoverSession();
     const { PlayTelemetry } = await import("/src/lib/play-telemetry.ts");
     const telemetry = new PlayTelemetry(() => ({ session_id: "tolerance-session", player_style: "cover", lighter_visuals: true }));
     for (const position of [62, 62.001]) {
@@ -200,7 +202,8 @@ test("a native media failure closes the play and batches its structured diagnost
   });
   await tick(page, 10_001);
   await expect.poll(async () => { await tick(page); return batches.length; }).toBe(1);
-  expect(batches[0]).toEqual({ errors: [{ kind: "media_error", name: "MediaError", code: "3", frame: "", route: "/", build: "development", client: "desktop_browser", play_id: state.plays[0].play_id, station_id: "ai-tech" }] });
+  const expectedBuild = process.env.FINALFM_E2E_BUILT === "1" ? expect.stringMatching(/^asset\.[A-Za-z0-9_-]{8}$/) : "development";
+  expect(batches[0]).toEqual({ errors: [{ kind: "media_error", name: "MediaError", code: "3", frame: "", route: "/", build: expectedBuild, client: "desktop_browser", play_id: state.plays[0].play_id, station_id: "ai-tech" }] });
   expect(state.plays.find(value => value.end)?.end?.reason).toBe("error");
   expect(JSON.stringify(batches)).not.toMatch(/private|message|stack|https?:/);
 });
@@ -222,15 +225,17 @@ test("blocked autoplay reports the failure and failed first audio without creati
 
 for (const status of [400, 401, 404]) test(`telemetry ${status} is silent and never retried; unsupported endpoints stay disabled`, async ({ page }) => {
   const state = await signedFixture(page, route => route.fulfill({ status, json: { error: "fixture_telemetry_failure" } }));
+  const firstPlay = page.waitForResponse(value => new URL(value.url()).pathname.endsWith("/plays") && value.status() === status);
   await startBoundaryStation(page); await tick(page);
+  await firstPlay;
   await expect.poll(() => state.plays.length).toBe(1);
   await page.getByRole("button", { name: "Pause", exact: true }).first().click(); await tick(page);
   await page.getByRole("button", { name: "Play", exact: true }).first().click();
   await expect(page.getByText("Now playing", { exact: true })).toBeVisible(); await tick(page, 20_001);
+  await expect.poll(() => state.heartbeats.some(value => value.listened_ms >= 5000)).toBe(true);
   const startID = state.plays[0].play_id;
   expect(state.plays.filter(value => value.play_id === startID && !value.end)).toHaveLength(1);
   if (status !== 400) expect(state.plays).toHaveLength(1);
-  expect(state.heartbeats.some(value => value.listened_ms >= 5000)).toBe(true);
 });
 
 for (const status of [429, 500, "network"] as const) test(`telemetry ${status} has at most one delayed retry`, async ({ page }) => {
@@ -268,7 +273,7 @@ test("10-second telemetry responses never hold playback, skipping or heartbeats"
   await startBoundaryStation(page); await tick(page);
   await expect.poll(() => state.plays.length).toBe(1);
   await tick(page, 5001);
-  expect(state.heartbeats.some(value => value.listened_ms >= 5000)).toBe(true);
+  await expect.poll(() => state.heartbeats.some(value => value.listened_ms >= 5000)).toBe(true);
   await page.getByRole("button", { name: "Next story", exact: true }).first().click();
   await expect(page.locator(".current-story h2")).toHaveText("Boundary story B");
   await expect(page.getByText("Now playing", { exact: true })).toBeVisible();

@@ -143,6 +143,8 @@ test("sign-out delivers the departing account's final heard sponsor receipt befo
 });
 
 test("sign-out bounds an unresponsive sponsor receipt and never delivers it as the next account", async ({ page, context }) => {
+  // Directly inspects /src/lib/session.ts and /src/lib/sponsor-spots.ts module state.
+  if (process.env.FINALFM_E2E_BUILT === "1") await page.setExtraHTTPHeaders({ "X-Rill-Dev-Fixture": "1" });
   await sponsorProbe(context);
   const f = await systemFixture(context, { ids: ["a", "b", "c"], cached: ["a", "b", "c"] });
   f.enableAds(); f.sponsorSpots.push(fictionalSponsor());
