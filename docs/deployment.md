@@ -1,12 +1,54 @@
 # Candidate builds and managed-service recovery
 
-This guide covers named managed hosts and verified Linux release deployment. Production runs on the `primary` target, the `rill-host` virtual machine at `192.0.2.10`, behind Cloudflare Tunnel. `cloudflare-tunnel` is the only supported ingress. The predecessor was deleted on 2026-10-19; see the retirement record. Persistent SQLite/audio storage and local recovery archives remain on the managed host. Private Amazon Simple Storage Service (S3) recovery to `REPLACE_WITH_BACKUP_BUCKET` is parked and remains unverified. Initial launch disables the news worker and persists Production Stop. Cloud log delivery and remaining beta checks are separate from installation; record promotion and recovery checks in your operations log.
+This guide covers static Linux/amd64 release builds, fresh managed-host provisioning, blue/green deployment, encrypted runtime secrets, and disaster recovery behind Cloudflare Tunnel (`cloudflare-tunnel` is the only supported managed-host ingress). Persistent SQLite/audio storage and local recovery archives stay on the managed host; optional Amazon Simple Storage Service (S3) cloud recovery is documented in [s3-backups.md](s3-backups.md). Initial launch disables the news worker and persists Production Stop until you verify health and explicitly enable production.
 
-Provision AWS resources in a dedicated AWS account and verify the account identity before creating resources. Use dedicated least-privilege credentials rather than ambient workstation AWS profiles.
+For a quick single-machine install without managing systemd or SOPS, use Docker Compose or build from source in the [Quickstart](../README.md#quickstart).
+
+## Fresh host setup
+
+Before running `--bootstrap-host` or any deployment command from a fresh checkout, initialize your local operator state (none of these personal files are tracked in git):
+
+1. **Create your local host inventory** from the committed example (`deployment/hosts.json` is gitignored):
+   ```sh
+   cp deployment/hosts.example.json deployment/hosts.json
+   ```
+   Edit `deployment/hosts.json` with your target host's IP/hostname, SSH deploy user (with passwordless `sudo` on Ubuntu 24.04 amd64), dedicated SSH key filename, and `"ingress": "cloudflare-tunnel"`.
+2. **Set your repository identity** (only needed if downloading CI release artifacts with `--github-revision`; defaults to `owner/rill`):
+   ```sh
+   export RILL_DEPLOY_REPOSITORY="<your-github-owner>/<your-repo>"
+   ```
+3. **Prepare a dedicated SSH identity and pinned `known_hosts`** under `~/.config/finalfm-deploy/ssh/`:
+   ```sh
+   mkdir -p ~/.config/finalfm-deploy/ssh
+   chmod 700 ~/.config/finalfm-deploy ~/.config/finalfm-deploy/ssh
+   ssh-keygen -t ed25519 -f ~/.config/finalfm-deploy/ssh/rill-deploy-ed25519 -N ""
+   ssh-keyscan -H <host-ip> > ~/.config/finalfm-deploy/ssh/known_hosts
+   ```
+   Install the `.pub` key in the deploy user's `~/.ssh/authorized_keys` on the target host, verify the pinned fingerprint, and confirm passwordless `sudo -n true` works.
+4. **Configure SOPS and age encryption** (required before encrypting `deployment/runtime.sops.env` or running `deployment/import_server_secrets.py`):
+   Install `age` and `sops`, generate a dedicated age key outside the repository, and create `.sops.yaml` with your public recipient:
+   ```sh
+   age-keygen -o ~/.config/finalfm-deploy/age.key
+   chmod 600 ~/.config/finalfm-deploy/age.key
+   ```
+   Create `.sops.yaml` in your private operator fork/branch pointing to the public `age1...` key printed above:
+   ```yaml
+   creation_rules:
+     - path_regex: ^deployment/runtime\.sops\.env$
+       age: age1<your-public-recipient>
+   ```
+   Keep plaintext `deployment/runtime.env`, `deployment/hosts.json`, and `age.key` / `*.agekey` out of git (all are listed in `.gitignore`), and back up `~/.config/finalfm-deploy/age.key` in a password manager.
+5. **Inspect and bootstrap the host** once steps 1–3 are complete:
+   ```sh
+   python3 deployment/deploy.py --host primary --bootstrap-host --check
+   python3 deployment/deploy.py --host primary --bootstrap-host
+   ```
+
+Provision any optional AWS backup resources in a dedicated AWS account using dedicated least-privilege credentials rather than ambient workstation AWS profiles.
 
 ## Hosts
 
-[hosts.example.json](../deployment/hosts.example.json) contains nonsecret named deploy targets. `primary` is the default and the only configured target.
+[hosts.example.json](../deployment/hosts.example.json) shows the nonsecret schema for named deploy targets; copy it to `deployment/hosts.json` as shown in [Fresh host setup](#fresh-host-setup). The example table below uses RFC 5737 documentation addresses:
 
 | Target | Address | Deploy user | Dedicated key filename | Ingress |
 | --- | --- | --- | --- | --- |
@@ -129,24 +171,28 @@ After a future move, retain the stopped source, pinned operator access and prote
 
 ## Verification and one target artifact
 
-Run full checks once when the final feature branch is ready to merge. Keep GitHub free and private; [AGENTS.md](../AGENTS.md) requires passing current checks before an agent merges, even without server-enforced branch protection. Do not run full CI on ordinary pushes, draft PR creation or after merge.
-
-Local checks and deployment are the current operating mode. The pre-merge Actions workflow remains disabled. Use a separate checkout so release bundling cannot replace the frontend served by the development checkout:
+Run full checks before merging changes or promoting a release candidate. Use a separate checkout when running `make ci` alongside active frontend development so release bundling does not replace the assets served by your working tree:
 
 ```sh
 npm ci
+npm exec --workspace frontend -- playwright install chromium
 make ci
 ```
 
 `make ci` runs documentation, Go race/vet, deployment/recovery unit tests, collector tests and browser-shard coverage checks, builds one Linux archive with its TypeScript/frontend check, then runs Playwright against that bundled frontend with `FINALFM_E2E_BUILT=1`. Normal app pages reuse the release assets; component fixtures and tests that deliberately hold or replace source modules use development imports on the same server. Standalone `npm run test:e2e` retains ordinary development pages. Select installed Chromium through `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` when needed. Tests make no paid provider request. Local browser runs use up to four available CPU workers with no retries and automatic failure screenshots; full traces are an explicit diagnostic option (`--trace=retain-on-failure`). There is no repeated release build, isolated recovery smoke or final aggregation job in routine CI.
 
-When hosted checks resume, manually dispatch [Pre-merge checks](../.github/workflows/verify.yml) on the final feature branch. The tests/build job uploads its one archive, then four browser groups download its frontend and run in parallel. Workflow success itself requires all five jobs. An uploaded archive is insufficient if any browser group fails. The local `deploy.py --github-revision` command requires the successful run for that PR's exact head and the same source tree as the selected main revision. No test or build runs on main or the production host.
+In GitHub Actions, [Pre-merge checks](../.github/workflows/verify.yml) runs on pushes to `main`, pull requests, and manual `workflow_dispatch`. The `release` job runs non-browser checks and uploads one archive, then four browser shards download its frontend and run in parallel. Workflow success requires all five jobs; an uploaded archive is insufficient if any browser shard fails. The local `deploy.py --github-revision` command requires the successful run for that PR's exact head and the same source tree as the selected main revision.
 
-**Go 1.27.1** and **Node 22.23.2** are pinned in [build.env](../deployment/build.env). Native GCC/binutils, static libc development files, `pkg-config` and `libopus-dev` are required; hosted CI selects `gcc-13` on Ubuntu 24.04. The build refuses a missing static `libopus.a` before compiling. The single archive contains `finalfm`, `finalfm-access`, `web/`, `release.json` and `FILES.sha256`. The manifest records the tested commit, Git tree, full source digest, binaries, recording writer policy and toolchain, including the libopus version and static archive SHA-256; external `SHA256SUMS` identifies the archive. Opus is linked into the static binary, so no runtime encoder package or subprocess is required. Output is under ignored `.tools/release/`, with `artifact.path` selecting the successful build. Record the digest when promoting; different compiler images need not produce identical bytes.
+**Go 1.27.1** and **Node 22.23.2** are pinned in [build.env](../deployment/build.env). Native GCC/binutils, static libc development files, `pkg-config` and `libopus-dev` are required; hosted CI selects `gcc-13` on Ubuntu 24.04. The build refuses a missing static `libopus.a` before compiling. The single archive contains `finalfm`, `finalfm-access`, `web/`, `LICENSE`, `licenses/OFL.txt`, `release.json` and `FILES.sha256` (binary names stay `finalfm`/`finalfm-access` inside release tarballs for backward-compatible host systemd units; see [compatibility identifiers](branding.md#compatibility-identifiers)). The manifest records the tested commit, Git tree, full source digest, binaries, recording writer policy and toolchain, including the libopus version and static archive SHA-256; external `SHA256SUMS` identifies the archive. Opus is linked into the static binary, so no runtime encoder package or subprocess is required. Output is under ignored `.tools/release/`, with `artifact.path` selecting the successful build. Record the digest when promoting; different compiler images need not produce identical bytes.
 
 ### Opus recording rollout
 
-Opus storage requires two separate releases. This source tree is Release A: it reads, serves and backs up both legacy WAV and Opus MP4 while `WriteOpusRecordings` remains `false`. Install its reviewed host tools with `python3 deployment/deploy.py --host primary --install-host-tools` before promotion. Verify mixed-format online backup/recovery and startup-seeded Opus serving, and retain a verified, deployed A as the allowed rollback target before Release B writes its first Opus recording. Release B is a separate one-line switch to `true`; only new 24/48 kHz recordings use Opus, with other supported sample rates retaining WAV. Existing recordings are never converted. Once any metadata contains `"format":"opus"`, rollback below A is invalid: older binaries cannot find those recordings and may purchase speech again. A local artifact check does not establish either deployment milestone or physical-device playback quality. The source switch is `const WriteOpusRecordings` in [audio.go](../internal/audio/audio.go). Build A with `python3 scripts/release.py` and require `recording_writer: "wav"` in the artifact manifest; run the same tests and artifact smoke with that policy. Before B, require successful release checks plus Safari/iPhone/CarPlay seeking, end trimming, sustained background boundaries and human listening verification. Then build a separate B artifact and require `recording_writer: "opus"`. The smoke checks its artifact manifest rather than assuming the current checkout’s writer policy.
+This source tree has `const WriteOpusRecordings = true` in [audio.go](../internal/audio/audio.go). Release builds from this tree emit `recording_writer: "opus"` in `release.json`:
+
+- **Writer policy:** New 24 kHz and 48 kHz recordings are encoded as 32 kbps mono VBR Opus inside MP4 containers (`audio/mp4`, metadata `"format":"opus"`). Other supported sample rates retain WAV, and existing legacy WAV recordings are never transcoded.
+- **Reader and backup compatibility:** Current binaries read, serve, seek, and back up both legacy WAV and Opus MP4 recordings seamlessly.
+- **Rollback floor:** Once any recording metadata contains `"format":"opus"`, you must not roll back to a historical pre-Opus binary that lacks Opus reader support — older binaries cannot locate Opus recordings and would attempt to re-synthesize speech. For a fresh deployment, stay on Opus-capable releases (`recording_writer: "opus"`). If you are upgrading a legacy WAV-only host from before dual-format Opus support existed, first deploy a dual-format WAV-writing bridge release (`WriteOpusRecordings = false`, `recording_writer: "wav"`) and retain it as the rollback target before deploying a `recording_writer: "opus"` artifact.
+- **Smoke verification:** `make smoke` reads `recording_writer` from the candidate's `release.json` manifest and verifies the corresponding container format (including Opus codec entry, decoder config, and edit-list encoder-delay trimming when `recording_writer` is `"opus"`). Real-device playback checks (Safari, iOS, CarPlay seeking and boundary transitions) remain separate manual verification.
 
 `make release-check` and `make smoke` remain optional maintenance tools. They are not part of routine pre-merge CI or deployment.
 

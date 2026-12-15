@@ -4,12 +4,12 @@ Thank you for your interest in contributing to **Rill**.
 
 ## Prerequisites
 
-Rill compiles a single Go binary with CGO (`mattn/go-sqlite3` and static/system `libopus`) and bundles a React 19 + TypeScript frontend built with Vite.
+Rill runs as one Go server (plus the `rill-access` operator CLI) compiled with CGO (`mattn/go-sqlite3` and static/system `libopus`), serving built React 19 + TypeScript web assets (`frontend/dist`) and local SQLite storage.
 
 - **Go** `1.26+` (pinned release builds use `1.27.1`, see `deployment/build.env`)
-- **Node.js** `22.12+` and `npm`
+- **Node.js** `22.22+` and `npm` (pinned release builds use `22.23.2`)
 - **C compiler & Opus headers**: `gcc`, `pkg-config`, and `libopus-dev` (Linux) or `opus` + `pkg-config` (macOS)
-- **Python 3.10+** (for docs checks, deployment tests, and agent-station collector tests)
+- **Python 3.10+** (for `make check` doc verification, deployment tests, and agent-station collector tests)
 
 ### Installing Native Dependencies
 
@@ -44,16 +44,22 @@ make frontend-dev  # Terminal 2 — Vite dev server on 127.0.0.1:5179
 
 ## Verification Gates
 
+Install Playwright's Chromium binary once on a fresh machine before running browser tests:
+
+```bash
+npx playwright install chromium
+```
+
 Run the relevant checks before opening a pull request:
 
 | Command | What It Checks |
 |---|---|
-| `make check` | Markdown link & anchor integrity (`scripts/check-docs.py`), `go vet ./...`, and TypeScript `tsc --noEmit` |
+| `make check` | Markdown link & anchor integrity (`scripts/check-docs.py`, requires Python 3), `go vet ./...`, and TypeScript `tsc --noEmit` |
 | `make test` | Full Go test suite with race detector (`go test -race ./...`) |
 | `go test ./...` | Standard Go unit & integration suite (excludes opt-in `-tags=perf` benchmarks) |
 | `make test-release` | Python deployment, recovery, backup, and schema portability suite (`deployment/*_test.py`) |
 | `make test-collector` | Local coding-agent session collector tests (`scripts/agent-station/test_collector.py`) |
-| `make test-web` | Playwright end-to-end browser test suite (uses closed fixtures; zero paid provider calls) |
+| `make test-web` | Playwright end-to-end browser test suite (requires Chromium installed above; uses closed fixtures with zero paid provider calls) |
 
 ## Pull Request Guidelines
 

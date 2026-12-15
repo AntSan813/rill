@@ -55,7 +55,7 @@
     </g>
 
     <text x="226" y="144" font-size="20" font-weight="500" fill="#e6d9ea" letter-spacing="-0.2">Your world, in conversation.</text>
-    <text x="226" y="175" font-size="13" font-weight="400" fill="#a894ae">Self-hosted AI audio newsroom  ·  Grounded multi-host scripts  ·  Durable Temporal workflows</text>
+    <text x="226" y="175" font-size="13.5" font-weight="400" fill="#b8a5be">Self-hosted AI audio newsroom  ·  Source-grounded scripts  ·  Finite listening</text>
   </g>
 
   <g transform="translate(696, 44)">

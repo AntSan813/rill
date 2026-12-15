@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 404" width="1160" height="404" role="img" aria-label="How Rill works: Sources to Curation, Grounded Script and Fact-Check, Voice Synthesis, and Listen Stage">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 426" width="1160" height="426" role="img" aria-label="How Rill works: Sources, Curation, Draft and Review or Zero-Key Excerpts, Voice Synthesis or Browser Speech, and Listen Stage over SQLite, Multi-Provider AI, and Optional Temporal">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#1b1422"/>
@@ -12,88 +12,88 @@
     </marker>
   </defs>
 
-  <rect x="2" y="2" width="1156" height="400" rx="20" fill="url(#bg)" stroke="#4a3a55" stroke-width="1.5"/>
+  <rect x="2" y="2" width="1156" height="422" rx="20" fill="url(#bg)" stroke="#4a3a55" stroke-width="1.5"/>
 
   <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
     <!-- Header -->
-    <text x="36" y="46" font-size="22" font-weight="700" fill="#f7eff6" letter-spacing="-0.3">How Rill Works</text>
-    <text x="36" y="70" font-size="13.5" fill="#c5b4c7">Public feeds in, grounded multi-host audio out — running in a single self-hosted binary</text>
+    <text x="36" y="46" font-size="24" font-weight="700" fill="#f7eff6" letter-spacing="-0.3">How Rill Works</text>
+    <text x="36" y="72" font-size="15" fill="#c9b8cb">Public sources in, cited multi-host audio out — one Go server, built web assets, and local SQLite</text>
 
-    <!-- Main 5-Stage Horizontal Flow (y=104..228, h=124) -->
-    <!-- Stage 1: Sources (x=36..218, w=182, cx=127) -->
-    <rect x="36" y="104" width="182" height="124" rx="14" fill="#2e2238" stroke="#5b4968" stroke-width="1.3"/>
-    <text x="54" y="132" font-size="11" font-weight="700" fill="#f7c04a" letter-spacing="0.9">1 · SOURCES</text>
-    <text x="54" y="156" font-size="15" font-weight="700" fill="#f7eff6">Collect News</text>
-    <text x="54" y="182" font-size="12.5" fill="#c5b4c7">RSS &amp; Atom feeds</text>
-    <text x="54" y="202" font-size="12.5" fill="#c5b4c7">Websites &amp; Bluesky</text>
+    <!-- Main 5-Stage Horizontal Flow (y=102..242, h=140) -->
+    <!-- Stage 1: Sources (x=36..226, w=190, cx=131) -->
+    <rect x="36" y="102" width="190" height="140" rx="14" fill="#2e2238" stroke="#5b4968" stroke-width="1.4"/>
+    <text x="52" y="131" font-size="12.5" font-weight="700" fill="#f7c04a" letter-spacing="0.8">1 · SOURCES</text>
+    <text x="52" y="160" font-size="17" font-weight="700" fill="#f7eff6">Collect News</text>
+    <text x="52" y="189" font-size="14" fill="#d3c4d6">RSS, Atom, sites</text>
+    <text x="52" y="212" font-size="14" fill="#d3c4d6">&amp; Bluesky feeds</text>
 
-    <line x1="218" y1="166" x2="246" y2="166" stroke="#f7c04a" stroke-width="2" marker-end="url(#arrowGold)"/>
+    <line x1="226" y1="172" x2="250" y2="172" stroke="#f7c04a" stroke-width="2.2" marker-end="url(#arrowGold)"/>
 
-    <!-- Stage 2: Curation (x=252..442, w=190, cx=347) -->
-    <rect x="252" y="104" width="190" height="124" rx="14" fill="#2e2238" stroke="#5b4968" stroke-width="1.3"/>
-    <text x="270" y="132" font-size="11" font-weight="700" fill="#f7c04a" letter-spacing="0.9">2 · CURATION</text>
-    <text x="270" y="156" font-size="15" font-weight="700" fill="#f7eff6">Shape Stations</text>
-    <text x="270" y="182" font-size="12.5" fill="#c5b4c7">Cluster storylines &amp;</text>
-    <text x="270" y="202" font-size="12.5" fill="#c5b4c7">apply Producer Briefs</text>
+    <!-- Stage 2: Curation (x=256..450, w=194, cx=353) -->
+    <rect x="256" y="102" width="194" height="140" rx="14" fill="#2e2238" stroke="#5b4968" stroke-width="1.4"/>
+    <text x="272" y="131" font-size="12.5" font-weight="700" fill="#f7c04a" letter-spacing="0.8">2 · CURATION</text>
+    <text x="272" y="160" font-size="17" font-weight="700" fill="#f7eff6">Shape Stations</text>
+    <text x="272" y="189" font-size="14" fill="#d3c4d6">Cluster storylines</text>
+    <text x="272" y="212" font-size="14" fill="#d3c4d6">&amp; Producer Brief</text>
 
-    <line x1="442" y1="166" x2="470" y2="166" stroke="#f7c04a" stroke-width="2" marker-end="url(#arrowGold)"/>
+    <line x1="450" y1="172" x2="474" y2="172" stroke="#f7c04a" stroke-width="2.2" marker-end="url(#arrowGold)"/>
 
-    <!-- Stage 3: Grounded Script & Review (x=476..682, w=206, cx=579) -->
-    <rect x="476" y="104" width="206" height="124" rx="14" fill="#32233d" stroke="#ff94a8" stroke-opacity="0.75" stroke-width="1.4"/>
-    <text x="494" y="132" font-size="11" font-weight="700" fill="#ff94a8" letter-spacing="0.9">3 · SCRIPT &amp; CHECK</text>
-    <text x="494" y="156" font-size="15" font-weight="700" fill="#f7eff6">Write &amp; Fact-Check</text>
-    <text x="494" y="182" font-size="12.5" fill="#c5b4c7">Two-host cited draft</text>
-    <text x="494" y="202" font-size="12.5" fill="#c5b4c7">Independent reviewer</text>
+    <!-- Stage 3: Script & Review (x=480..692, w=212, cx=586) -->
+    <rect x="480" y="102" width="212" height="140" rx="14" fill="#32233d" stroke="#ff94a8" stroke-opacity="0.8" stroke-width="1.5"/>
+    <text x="496" y="131" font-size="12.5" font-weight="700" fill="#ff94a8" letter-spacing="0.8">3 · SCRIPT &amp; REVIEW</text>
+    <text x="496" y="160" font-size="17" font-weight="700" fill="#f7eff6">Draft &amp; Check</text>
+    <text x="496" y="189" font-size="14" fill="#d3c4d6">Cited script + review</text>
+    <text x="496" y="212" font-size="13.5" fill="#b4a0b9">or zero-key excerpts</text>
 
-    <line x1="682" y1="166" x2="710" y2="166" stroke="#f7c04a" stroke-width="2" marker-end="url(#arrowGold)"/>
+    <line x1="692" y1="172" x2="716" y2="172" stroke="#f7c04a" stroke-width="2.2" marker-end="url(#arrowGold)"/>
 
-    <!-- Stage 4: Voice Synthesis (x=716..918, w=202, cx=817) -->
-    <rect x="716" y="104" width="202" height="124" rx="14" fill="#2e2238" stroke="#5b4968" stroke-width="1.3"/>
-    <text x="734" y="132" font-size="11" font-weight="700" fill="#f7c04a" letter-spacing="0.9">4 · AUDIO</text>
-    <text x="734" y="156" font-size="15" font-weight="700" fill="#f7eff6">Synthesize Voices</text>
-    <text x="734" y="182" font-size="12.5" fill="#c5b4c7">Multi-host TTS &amp;</text>
-    <text x="734" y="202" font-size="12.5" fill="#c5b4c7">cached audio clips</text>
+    <!-- Stage 4: Voice Synthesis (x=722..924, w=202, cx=823) -->
+    <rect x="722" y="102" width="202" height="140" rx="14" fill="#2e2238" stroke="#5b4968" stroke-width="1.4"/>
+    <text x="738" y="131" font-size="12.5" font-weight="700" fill="#f7c04a" letter-spacing="0.8">4 · AUDIO</text>
+    <text x="738" y="160" font-size="17" font-weight="700" fill="#f7eff6">Voice Synthesis</text>
+    <text x="738" y="189" font-size="14" fill="#d3c4d6">Cached Opus TTS</text>
+    <text x="738" y="212" font-size="13.5" fill="#b4a0b9">or browser speech</text>
 
-    <line x1="918" y1="166" x2="946" y2="166" stroke="#8fe0b0" stroke-width="2" marker-end="url(#arrowMint)"/>
+    <line x1="924" y1="172" x2="948" y2="172" stroke="#8fe0b0" stroke-width="2.2" marker-end="url(#arrowMint)"/>
 
-    <!-- Stage 5: Listen Stage (x=952..1124, w=172, cx=1038) -->
-    <rect x="952" y="104" width="172" height="124" rx="14" fill="#2e2238" stroke="#8fe0b0" stroke-opacity="0.75" stroke-width="1.4"/>
-    <text x="970" y="132" font-size="11" font-weight="700" fill="#8fe0b0" letter-spacing="0.9">5 · LISTEN</text>
-    <text x="970" y="156" font-size="15" font-weight="700" fill="#f7eff6">Tune In</text>
-    <text x="970" y="182" font-size="12.5" fill="#c5b4c7">Finite story queue</text>
-    <text x="970" y="202" font-size="12.5" fill="#c5b4c7">Synced citations</text>
+    <!-- Stage 5: Listen Stage (x=954..1124, w=170, cx=1039) -->
+    <rect x="954" y="102" width="170" height="140" rx="14" fill="#2e2238" stroke="#8fe0b0" stroke-opacity="0.8" stroke-width="1.5"/>
+    <text x="970" y="131" font-size="12.5" font-weight="700" fill="#8fe0b0" letter-spacing="0.8">5 · LISTEN</text>
+    <text x="970" y="160" font-size="17" font-weight="700" fill="#f7eff6">Tune In</text>
+    <text x="970" y="189" font-size="14" fill="#d3c4d6">Finite queue</text>
+    <text x="970" y="212" font-size="14" fill="#d3c4d6">Synced sources</text>
 
     <!-- Shared horizontal platform bus tying all 5 pipeline stages to the 3 foundation pillars -->
-    <line x1="127" y1="250" x2="1038" y2="250" stroke="#5b4968" stroke-width="1.3" stroke-dasharray="4 4"/>
-    <line x1="127" y1="228" x2="127" y2="250" stroke="#5b4968" stroke-width="1.3" stroke-dasharray="4 4"/>
-    <line x1="347" y1="228" x2="347" y2="250" stroke="#5b4968" stroke-width="1.3" stroke-dasharray="4 4"/>
-    <line x1="579" y1="228" x2="579" y2="250" stroke="#5b4968" stroke-width="1.3" stroke-dasharray="4 4"/>
-    <line x1="817" y1="228" x2="817" y2="250" stroke="#5b4968" stroke-width="1.3" stroke-dasharray="4 4"/>
-    <line x1="1038" y1="228" x2="1038" y2="250" stroke="#5b4968" stroke-width="1.3" stroke-dasharray="4 4"/>
-    <line x1="206" y1="250" x2="206" y2="272" stroke="#5b4968" stroke-width="1.3" stroke-dasharray="4 4"/>
-    <line x1="580" y1="250" x2="580" y2="272" stroke="#5b4968" stroke-width="1.3" stroke-dasharray="4 4"/>
-    <line x1="954" y1="250" x2="954" y2="272" stroke="#5b4968" stroke-width="1.3" stroke-dasharray="4 4"/>
+    <line x1="131" y1="264" x2="1039" y2="264" stroke="#5b4968" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <line x1="131" y1="242" x2="131" y2="264" stroke="#5b4968" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <line x1="353" y1="242" x2="353" y2="264" stroke="#5b4968" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <line x1="586" y1="242" x2="586" y2="264" stroke="#5b4968" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <line x1="823" y1="242" x2="823" y2="264" stroke="#5b4968" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <line x1="1039" y1="242" x2="1039" y2="264" stroke="#5b4968" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <line x1="206" y1="264" x2="206" y2="286" stroke="#5b4968" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <line x1="580" y1="264" x2="580" y2="286" stroke="#5b4968" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <line x1="954" y1="264" x2="954" y2="286" stroke="#5b4968" stroke-width="1.4" stroke-dasharray="4 4"/>
 
-    <!-- Platform Foundation Layer (3 clean cards, y=272..368, h=96) -->
+    <!-- Platform Foundation Layer (3 clean cards, y=286..394, h=108) -->
     <!-- Pillar 1: Local Storage (cx=206) -->
-    <rect x="36" y="272" width="340" height="96" rx="12" fill="#251b2e" stroke="#4a3a55" stroke-width="1.2"/>
-    <circle cx="58" cy="300" r="5" fill="#f7c04a"/>
-    <text x="72" y="305" font-size="14" font-weight="700" fill="#f7eff6">Local SQLite Storage</text>
-    <text x="54" y="329" font-size="12" fill="#c5b4c7">Feeds, stations, scripts, weekly budgets, and</text>
-    <text x="54" y="348" font-size="12" fill="#c5b4c7">listening progress live in one local database.</text>
+    <rect x="36" y="286" width="340" height="108" rx="12" fill="#251b2e" stroke="#4a3a55" stroke-width="1.3"/>
+    <circle cx="58" cy="316" r="5.5" fill="#f7c04a"/>
+    <text x="73" y="322" font-size="15.5" font-weight="700" fill="#f7eff6">Local SQLite Storage</text>
+    <text x="54" y="350" font-size="13.5" fill="#d3c4d6">Feeds, stations, scripts, weekly caps,</text>
+    <text x="54" y="372" font-size="13.5" fill="#d3c4d6">and history live in one local database.</text>
 
     <!-- Pillar 2: Multi-Provider AI (cx=580) -->
-    <rect x="408" y="272" width="344" height="96" rx="12" fill="#251b2e" stroke="#4a3a55" stroke-width="1.2"/>
-    <circle cx="430" cy="300" r="5" fill="#ff94a8"/>
-    <text x="444" y="305" font-size="14" font-weight="700" fill="#f7eff6">Bring Your Own Providers</text>
-    <text x="426" y="329" font-size="12" fill="#c5b4c7">Route Anthropic, OpenAI, Gemini, or OpenRouter</text>
-    <text x="426" y="348" font-size="12" fill="#c5b4c7">per role — or run free in zero-key preview mode.</text>
+    <rect x="408" y="286" width="344" height="108" rx="12" fill="#251b2e" stroke="#4a3a55" stroke-width="1.3"/>
+    <circle cx="430" cy="316" r="5.5" fill="#ff94a8"/>
+    <text x="445" y="322" font-size="15.5" font-weight="700" fill="#f7eff6">Bring Your Own Providers</text>
+    <text x="426" y="350" font-size="13.5" fill="#d3c4d6">Route Anthropic, OpenAI, Gemini, or</text>
+    <text x="426" y="372" font-size="13.5" fill="#d3c4d6">OpenRouter — or run zero-key preview.</text>
 
     <!-- Pillar 3: Optional Temporal (cx=954) -->
-    <rect x="784" y="272" width="340" height="96" rx="12" fill="#251b2e" stroke="#b9a6ff" stroke-opacity="0.55" stroke-width="1.2"/>
-    <circle cx="806" cy="300" r="5" fill="#b9a6ff"/>
-    <text x="820" y="305" font-size="14" font-weight="700" fill="#f7eff6">Optional Temporal Durability</text>
-    <text x="802" y="329" font-size="12" fill="#c5b4c7">Runs in-process by default. Enable Temporal for</text>
-    <text x="802" y="348" font-size="12" fill="#c5b4c7">resumable retries, backoff, and crash recovery.</text>
+    <rect x="784" y="286" width="340" height="108" rx="12" fill="#251b2e" stroke="#b9a6ff" stroke-opacity="0.6" stroke-width="1.3"/>
+    <circle cx="806" cy="316" r="5.5" fill="#b9a6ff"/>
+    <text x="821" y="322" font-size="15.5" font-weight="700" fill="#f7eff6">Optional Temporal Durability</text>
+    <text x="802" y="350" font-size="13.5" fill="#d3c4d6">Runs in-process by default. Enable</text>
+    <text x="802" y="372" font-size="13.5" fill="#d3c4d6">Temporal for durable retries &amp; recovery.</text>
   </g>
 </svg>

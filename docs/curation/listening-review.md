@@ -10,7 +10,7 @@ Saved **Audio cue / Host segue** preferences now add a quick boundary between st
 
 A real Jules/Puck line lasted **5.76 seconds**: “Let's look at how startups are navigating OpenAI's practical guide for the GPT-6 family of models.” This introduces the guide described in the next published segment. The native LAN check had approximately 5 ms before the line and 14 ms after it, using existing recordings and seeking the first story near its end. Further preparation was blocked in the audit browser to bound cost. These timings verify playback mechanics; they do not establish subjective delivery quality.
 
-Two trial lines were rejected before speech. The valid writing/voice pair cost $0.0019036 estimated; all trial attempts totaled $0.0023378, and cached playback added no attempts. Those costs use saved model rates rather than an invoice. More story pairs are needed to assess acceptance rate and conversational variety. Obsidian's `personal/projects/finalfm/Transitions.md` contains edited versions of the same boundary with a cue and a host line, plus the isolated line. Detailed verification.
+Two trial lines were rejected before speech. The valid writing/voice pair cost $0.0019036 estimated; all trial attempts totaled $0.0023378, and cached playback added no attempts. Those costs use saved model rates rather than an invoice. More story pairs are needed to assess acceptance rate and conversational variety.
 
 ## Observed before and after
 

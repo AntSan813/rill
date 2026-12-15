@@ -27,7 +27,7 @@ Editorial services depend on provider interfaces. Published evidence, casts, sna
 
 Use `scripts/go.sh` for the installed or local Go toolchain/caches. `make check` validates documentation links, Go vet and TypeScript. `make test` runs the Go race suite; `make test-web` runs browser fixtures; `make build` builds the frontend and server. Build replacement is atomic so an existing process can continue until explicitly restarted.
 
-Audio builds and tests require cgo, `pkg-config` and the reference Opus development library. On Debian/Ubuntu, install them with `sudo apt-get install build-essential pkg-config libopus-dev`. Release builds link `libopus.a` statically and record its version and SHA-256 in the manifest; the deployed host needs no Opus package or encoder subprocess. Providers continue returning PCM. The `WriteOpusRecordings` constant in `internal/audio/audio.go` selects WAV writes for Release A and Opus MP4 writes for Release B; only 24/48 kHz PCM uses Opus, while other supported rates retain WAV.
+Audio builds and tests require cgo, `pkg-config` and the reference Opus development library. On Debian/Ubuntu, install them with `sudo apt-get install build-essential pkg-config libopus-dev`. Release builds link `libopus.a` statically and record its version and SHA-256 in the manifest; the deployed host needs no Opus package or encoder subprocess. Providers continue returning PCM. `WriteOpusRecordings` in `internal/audio/audio.go` is `true`, so new 24/48 kHz recordings are encoded as 32 kbps VBR Opus MP4 while other supported sample rates retain WAV and existing legacy WAV recordings remain readable without transcoding.
 
 `make test-collector` runs the local session collector's Python fixtures. It is part of `make ci`; it reads fictional records and makes no live ingestion or provider request.
 
@@ -38,12 +38,10 @@ Browser checks use fictional news, synthetic silence and local transport fixture
 | Command | Purpose |
 | --- | --- |
 | `python3 scripts/check-docs.py` | Check repository Markdown destinations and heading anchors. |
-| `python3 scripts/check-vault.py` | Check local Obsidian links, native drawings and preview consistency. |
-| `python3 scripts/export-research.py --include-planning` | Export private research and product specifications for repository reference. |
 | `python3 scripts/curation-diagram.py --output <directory>` | Generate native implementation and target-experience drawings. |
 | `node scripts/render-diagrams.mjs <directory>` | Validate SVG text bounds and render portable PNG previews. |
 
-The vault is not a CI dependency. Diagram previews and app captures distinguish implemented behavior, design fixtures and research proposals.
+Diagram previews and app captures distinguish implemented behavior, design fixtures and research proposals.
 
 ## References
 

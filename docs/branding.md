@@ -1,6 +1,6 @@
 # Rill product identity
 
-The product name is **Rill**. The chosen domain is **your-domain.example**. Rill replaces the FinalFM working name; station names, creator identities and published content remain independent of the platform name.
+The product name is **Rill**, replacing the FinalFM working name; station names, creator identities and published content remain independent of the platform name.
 
 ## Application identity
 
@@ -14,19 +14,15 @@ The following names retain their existing values so an identity update can run a
 
 | Identifier | Compatibility contract |
 | --- | --- |
-| `github.com/AntSan813/rill`, `cmd/rill`, `cmd/rill-access` | Existing Go imports, build and operator entry points. |
+| `github.com/AntSan813/rill`, `cmd/rill`, `cmd/rill-access` | Go module, local `make build` / Docker executable names (`rill`, `rill-access`), and operator entry points. |
+| `finalfm`, `finalfm-access` inside Linux release archives | Static Linux release packaging (`scripts/release.py`) and systemd host deployment units retain these binary names for backward-compatible host upgrades. |
 | `finalfm.sqlite`, account IDs and publication/media identities | Existing accounts, private data, coverage, recordings and immutable history. |
 | `finalfm.*` browser storage and session cookies | Existing themes, listener/station preferences, account coordination and pending completion occurrences on the same origin. |
 | `FINALFM_*`, `X-FinalFM-*` | Existing configuration and trusted-local protocol identifiers; invited-mode authorization remains server-owned. |
 | `finalfm-house-card-v1` | Existing persisted beta-preview selection; the card is application inventory, not an editorial publication. |
 | Service names, Unix account, `/srv/finalfm`, `/var/lib/finalfm`, certificate labels and `FinalFM/Beta` metrics | Existing release installation, recovery archives, maintenance locks and monitoring. |
-| `personal/projects/finalfm` in Obsidian | Portable vault links, native Bases, diagram assets and existing references. |
 
 Historical captures, experiment records, original design boards and review documents may retain the working name. They remain evidence of the version actually inspected.
-
-## Domain rollout
-
-The active invited app is [your-domain.example](https://your-domain.example), registered with Cloudflare DNS. Since 2026-10-19 it is served from the managed host through Cloudflare Tunnel; the tunnel's public hostname replaces the earlier DNS-only A record, and Cloudflare terminates HTTPS. The [hosts guide](deployment.md#hosts) describes the configuration. Verification records the October 7 domain cutover on the previous host and the October 19 move.
 
 ## References
 
