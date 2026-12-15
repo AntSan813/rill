@@ -192,7 +192,7 @@ func asyncFinitePreparation(t *testing.T, h http.Handler, ctx context.Context, p
 	if err != nil {
 		t.Fatal(err)
 	}
-	r := httptest.NewRequest(http.MethodPost, path+"/prepare", bytes.NewReader(data)).WithContext(ctx)
+	r := httptest.NewRequest(http.MethodPost, "http://127.0.0.1:8768"+path+"/prepare", bytes.NewReader(data)).WithContext(ctx)
 	r.Header.Set("Content-Type", "application/json")
 	if cookie != nil {
 		r.AddCookie(cookie)

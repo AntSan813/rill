@@ -16,3 +16,7 @@ playwright-report/
 test-results/
 *.tsbuildinfo
 .tools/
+deployment/hosts.json
+deployment/runtime.env
+age.key
+*.agekey

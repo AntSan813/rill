@@ -198,7 +198,7 @@ func TestDrainWaitsForHTTPAndAudioBeforeStoreClose(t *testing.T) {
 		t.Fatal("draining endpoint stayed ready")
 	}
 	health := httptest.NewRecorder()
-	ready.ServeHTTP(health, httptest.NewRequest("GET", "/health", nil))
+	ready.ServeHTTP(health, httptest.NewRequest("GET", "http://127.0.0.1:8768/health", nil))
 	if health.Code != 200 {
 		t.Fatal("liveness changed during drain")
 	}

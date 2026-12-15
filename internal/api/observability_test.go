@@ -22,7 +22,7 @@ func TestRequestReferenceRetainsOnlySafeMetadata(t *testing.T) {
 	service, handler := setup(t, providers.DisabledSpeech{})
 	var logs bytes.Buffer
 	service.Logger = slog.New(slog.NewJSONHandler(&logs, nil))
-	r := httptest.NewRequest(http.MethodPost, "/v1/channels/private-station-marker/produce?token=private-query-marker", strings.NewReader(`{"count":1,"private":"private-body-marker"}`))
+	r := httptest.NewRequest(http.MethodPost, "http://127.0.0.1:8768/v1/channels/private-station-marker/produce?token=private-query-marker", strings.NewReader(`{"count":1,"private":"private-body-marker"}`))
 	r.Header.Set("Content-Type", "application/json")
 	r.Header.Set("Cookie", "secret=private-cookie-marker")
 	r.Header.Set("Authorization", "Bearer private-authorization-marker")
@@ -138,14 +138,14 @@ func TestObservedMediaPreservesRangeAndConditionalReads(t *testing.T) {
 	path := "/v1/segments/" + show.Items[0].SegmentID + "/audio"
 	request(t, handler, "POST", path, map[string]any{}, 200)
 	full := request(t, handler, "GET", path, nil, 200)
-	r := httptest.NewRequest("GET", path, nil)
+	r := httptest.NewRequest("GET", "http://127.0.0.1:8768"+path, nil)
 	r.Header.Set("Range", "bytes=0-15")
 	w := httptest.NewRecorder()
 	handler.ServeHTTP(w, r)
 	if w.Code != http.StatusPartialContent || !bytes.Equal(w.Body.Bytes(), full.Body.Bytes()[:16]) || w.Header().Get("Content-Range") == "" {
 		t.Fatalf("request diagnostics changed media range delivery: %d %v", w.Code, w.Header())
 	}
-	r = httptest.NewRequest("GET", path, nil)
+	r = httptest.NewRequest("GET", "http://127.0.0.1:8768"+path, nil)
 	r.Header.Set("If-None-Match", full.Header().Get("ETag"))
 	w = httptest.NewRecorder()
 	handler.ServeHTTP(w, r)

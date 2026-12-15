@@ -166,7 +166,7 @@ func TestModelInstructionHistoryLimitsChangesAndOmitsUnknownPredecessor(t *testi
 	if strings.Contains(denied.Body.String(), "Saved instruction") || strings.Contains(denied.Body.String(), "instruction_history") {
 		t.Fatal("local history read bypassed administrator mode", denied.Body.String())
 	}
-	admin := map[string]string{"X-FinalFM-Admin": "true"}
+	admin := map[string]string{"X-FinalFM-Admin": "true", "Origin": "http://localhost:5173"}
 	response := secureRequest(t, h, nil, "GET", modelSettingsPath, nil, 200, admin)
 	history := readInstructionHistory(t, response.Body.Bytes())
 	if len(history[domain.RoleWriter]) != 5 {

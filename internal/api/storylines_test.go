@@ -324,14 +324,14 @@ func TestStorylineCachedTranscriptAudioRequiresAcceptedBaseline(t *testing.T) {
 		}
 		actorRequest(t, h, actor, http.MethodGet, "/v1/segments/"+follow.ID, nil, want)
 		for _, method := range []string{http.MethodGet, http.MethodHead} {
-			r := httptest.NewRequest(method, "/v1/segments/"+follow.ID+"/audio?listener="+actor, nil)
+			r := httptest.NewRequest(method, "http://127.0.0.1:8768/v1/segments/"+follow.ID+"/audio?listener="+actor, nil)
 			w := httptest.NewRecorder()
 			h.ServeHTTP(w, r)
 			if w.Code != want {
 				t.Fatalf("%s cached audio for %s: %d %s", method, actor, w.Code, w.Body.String())
 			}
 		}
-		r := httptest.NewRequest(http.MethodGet, "/v1/segments/"+follow.ID+"/audio?listener="+actor, nil)
+		r := httptest.NewRequest(http.MethodGet, "http://127.0.0.1:8768/v1/segments/"+follow.ID+"/audio?listener="+actor, nil)
 		r.Header.Set("Range", "bytes=0-43")
 		w := httptest.NewRecorder()
 		h.ServeHTTP(w, r)

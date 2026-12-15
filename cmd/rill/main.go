@@ -8,6 +8,7 @@ import (
 	"log/slog"
 	"net"
 	"net/http"
+	"net/url"
 	"os"
 	"os/signal"
 	"os/user"
@@ -49,6 +50,7 @@ func runMain() int {
 	webDir := flag.String("web", "frontend/dist", "built frontend directory; empty disables static serving")
 	envFile := flag.String("env", ".env", "local environment file; process variables take precedence; empty disables loading")
 	checkConfig := flag.Bool("check-config", false, "validate provider configuration without API calls or starting the server")
+	healthcheck := flag.Bool("healthcheck", false, "probe HTTP liveness against -addr /health and exit 0 if healthy")
 	accessMode := flag.String("access-mode", "local", "local trusts prototype headers; invited requires authenticated account sessions")
 	publicOrigin := flag.String("public-origin", "", "exact HTTPS app origin required for invited account access")
 	production := flag.Bool("production", false, "refuse startup unless invited account access and HTTPS public origin are configured")
@@ -59,6 +61,9 @@ func runMain() int {
 	articleCaptureTimeout := flag.Duration("article-capture-timeout", feeds.FullerEvidenceRefreshTimeout, "shared article capture time budget per refresh")
 	articleCaptureRequests := flag.Int("article-capture-requests", feeds.FullerEvidenceRequestsPerRefresh, "maximum article requests per refresh, including redirects")
 	flag.Parse()
+	if *healthcheck {
+		return runHealthcheck(*addr)
+	}
 	var logHandler slog.Handler = slog.NewTextHandler(os.Stderr, nil)
 	if *production {
 		logHandler = slog.NewJSONHandler(os.Stderr, &slog.HandlerOptions{ReplaceAttr: func(_ []string, attr slog.Attr) slog.Attr {
@@ -176,15 +181,16 @@ func runMain() int {
 	}
 	var seedArticles []domain.Article
 	if *seed != "" {
-		var body struct {
-			Articles []domain.Article `json:"articles"`
-		}
 		raw, err := os.ReadFile(*seed)
-		if err != nil || json.Unmarshal(raw, &body) != nil {
+		if err != nil {
 			logger.Error("invalid seed file")
 			os.Exit(1)
 		}
-		seedArticles = body.Articles
+		seedArticles, err = parseSeedArticles(raw, time.Now().UTC())
+		if err != nil {
+			logger.Error("invalid seed file")
+			os.Exit(1)
+		}
 	}
 	channel := domain.DefaultChannel()
 	if speech.Info().Name == "gemini" {
@@ -241,14 +247,15 @@ func runMain() int {
 	}
 	origins := []string{"http://localhost:5179", "http://127.0.0.1:5179", "http://localhost:5173", "http://127.0.0.1:5173"}
 	if value := os.Getenv("FINALFM_ALLOWED_ORIGINS"); value != "" {
-		origins = strings.Split(value, ",")
+		origins = splitCSV(value)
 	}
+	allowedHosts := localAllowedHosts(host, os.Getenv("FINALFM_ALLOWED_HOSTS"), os.Getenv("RILL_PUBLIC_ORIGIN"), os.Getenv("FINALFM_PUBLIC_ORIGIN"))
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	processID := rand.Text()
 	audioCtx, abortAudio := context.WithCancel(context.Background())
 	defer abortAudio()
-	service := &api.Server{Store: db, Producer: producer, Audio: &audio.Manager{Dir: filepath.Join(*dataDir, "audio"), Speech: speech, Models: models, Context: audioCtx, Admission: admission, Claims: db, ProcessID: processID}, Models: models, Production: admission, Feeds: sources, FeedClient: feedClient, DynamicSources: true, AllowedOrigins: origins, Logger: logger}
+	service := &api.Server{Store: db, Producer: producer, Audio: &audio.Manager{Dir: filepath.Join(*dataDir, "audio"), Speech: speech, Models: models, Context: audioCtx, Admission: admission, Claims: db, ProcessID: processID}, Models: models, Production: admission, Feeds: sources, FeedClient: feedClient, DynamicSources: true, AllowedOrigins: origins, AllowedHosts: allowedHosts, Logger: logger}
 	if *accessMode == "invited" {
 		service.Auth, err = auth.New(db, *publicOrigin)
 		if err != nil {
@@ -331,4 +338,30 @@ func runMain() int {
 func configureStoryJudge(producer *editorial.Producer) {
 	producer.JudgeTextProvider = producer.JudgeProvider
 	producer.JudgePromptIdentity = func(ctx context.Context) string { return producer.RoleSettingsFingerprint(ctx, domain.RoleJudge) }
+}
+
+func splitCSV(value string) []string {
+	parts := strings.Split(value, ",")
+	out := make([]string, 0, len(parts))
+	for _, part := range parts {
+		if trimmed := strings.TrimSpace(part); trimmed != "" {
+			out = append(out, trimmed)
+		}
+	}
+	return out
+}
+
+func localAllowedHosts(listenHost, extraHosts string, publicOrigins ...string) []string {
+	hosts := []string{}
+	if ip := net.ParseIP(listenHost); ip != nil && ip.IsPrivate() {
+		hosts = append(hosts, listenHost)
+	}
+	hosts = append(hosts, splitCSV(extraHosts)...)
+	for _, origin := range publicOrigins {
+		u, err := url.Parse(strings.TrimSpace(origin))
+		if err == nil && (u.Scheme == "http" || u.Scheme == "https") && u.Hostname() != "" {
+			hosts = append(hosts, u.Hostname())
+		}
+	}
+	return hosts
 }

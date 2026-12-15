@@ -85,7 +85,7 @@ func TestDurableRejectedPreparationRequiresAdministratorRetry(t *testing.T) {
 	request(t, h, "POST", path+"/prepare", body, 422)
 	url := "/v1/admin/production/operations/" + operation.ID + "/retry"
 	request(t, h, "POST", url, nil, 403)
-	r := httptest.NewRequest("POST", url, nil)
+	r := httptest.NewRequest("POST", "http://127.0.0.1:8768"+url, nil)
 	r.Header.Set("X-FinalFM-Admin", "true")
 	response := httptest.NewRecorder()
 	h.ServeHTTP(response, r)

@@ -1,4 +1,5 @@
 {
+  "relative_to_now": true,
   "articles": [
     {
       "id": "demo-01-open-weights-inference",

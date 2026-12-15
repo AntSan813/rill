@@ -1,10 +1,11 @@
-# Quickstart (zero API keys required):
+# Quickstart (zero API keys required; enforces weekly limits & Production Stop when keys are added):
 #   docker compose up
 #   Open http://127.0.0.1:8768
 #
-# Optional durable Temporal dev server:
+# Optional durable Temporal dev server (Temporal UI on http://127.0.0.1:8233):
 #   FINALFM_TEMPORAL_ENABLED=true FINALFM_TEMPORAL_ADDRESS=temporal:7233 \
 #   FINALFM_TEMPORAL_NAMESPACE=default FINALFM_TEMPORAL_TLS=false \
+#   FINALFM_TEMPORAL_ALLOW_INSECURE_PRIVATE=true \
 #   docker compose --profile temporal up
 
 services:
@@ -16,33 +17,54 @@ services:
       - "127.0.0.1:8768:8768"
     volumes:
       - rill-data:/data
+    env_file:
+      - path: .env
+        required: false
+    # Forward all documented .env.example variables when set in the caller's shell
+    # without clobbering values loaded from .env above.
     environment:
-      FINALFM_TEXT_PROVIDER: "${FINALFM_TEXT_PROVIDER:-auto}"
-      FINALFM_SPEECH_PROVIDER: "${FINALFM_SPEECH_PROVIDER:-auto}"
-      FINALFM_TEXT_MODEL: "${FINALFM_TEXT_MODEL:-}"
-      FINALFM_SPEECH_MODEL: "${FINALFM_SPEECH_MODEL:-}"
-      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
-      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
-      ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
-      FINALFM_PROVIDER_KEY_OPENROUTER: "${FINALFM_PROVIDER_KEY_OPENROUTER:-}"
-      FINALFM_PUBLIC_ORIGIN: "${FINALFM_PUBLIC_ORIGIN:-}"
-      FINALFM_PUBLIC_CONTACT: "${FINALFM_PUBLIC_CONTACT:-}"
-      FINALFM_TEMPORAL_ENABLED: "${FINALFM_TEMPORAL_ENABLED:-false}"
-      FINALFM_TEMPORAL_ADDRESS: "${FINALFM_TEMPORAL_ADDRESS:-}"
-      FINALFM_TEMPORAL_NAMESPACE: "${FINALFM_TEMPORAL_NAMESPACE:-default}"
-      FINALFM_TEMPORAL_TASK_QUEUE: "${FINALFM_TEMPORAL_TASK_QUEUE:-rill-workflows-v1}"
-      FINALFM_TEMPORAL_TLS: "${FINALFM_TEMPORAL_TLS:-false}"
+      - FINALFM_TEXT_PROVIDER
+      - FINALFM_SPEECH_PROVIDER
+      - FINALFM_TEXT_MODEL
+      - FINALFM_SPEECH_MODEL
+      - GEMINI_API_KEY
+      - OPENAI_API_KEY
+      - ANTHROPIC_API_KEY
+      - FINALFM_PROVIDER_KEY_OPENROUTER
+      - FINALFM_PROVIDER_KEY_DEEPSEEK
+      - FINALFM_COMPATIBLE_BASE_URL
+      - FINALFM_COMPATIBLE_API_KEY
+      - FINALFM_ALLOW_PRIVATE_COMPATIBLE_ENDPOINTS
+      - FINALFM_ALLOWED_ORIGINS
+      - FINALFM_ALLOWED_HOSTS
+      - FINALFM_PUBLIC_ORIGIN
+      - RILL_PUBLIC_ORIGIN
+      - FINALFM_PUBLIC_CONTACT
+      - RILL_PUBLIC_CONTACT
+      - FINALFM_TEMPORAL_ENABLED
+      - FINALFM_TEMPORAL_ADDRESS
+      - FINALFM_TEMPORAL_NAMESPACE
+      - FINALFM_TEMPORAL_TASK_QUEUE
+      - FINALFM_TEMPORAL_TLS
+      - FINALFM_TEMPORAL_ALLOW_INSECURE_PRIVATE
+      - FINALFM_TEMPORAL_API_KEY
+      - FINALFM_TEMPORAL_PRODUCTION_DEADLINE
+      - FINALFM_SMTP_ADDR
+      - FINALFM_SMTP_FROM
+      - FINALFM_SMTP_USERNAME
+      - FINALFM_SMTP_PASSWORD
+      - FINALFM_SMTP_TLS
     restart: unless-stopped
 
   temporal:
     profiles: ["temporal"]
-    image: temporalio/temporal:latest
-    command: ["server", "start-dev", "--ip", "0.0.0.0", "--port", "7233", "--ui-port", "8233", "--db-filename", "/temporal/dev.db"]
+    image: temporalio/temporal:1.10.2
+    command: ["server", "start-dev", "--ip", "0.0.0.0", "--port", "7233", "--ui-port", "8233", "--db-filename", "/home/temporal/dev.db"]
     ports:
       - "127.0.0.1:7233:7233"
       - "127.0.0.1:8233:8233"
     volumes:
-      - rill-temporal-dev:/temporal
+      - rill-temporal-dev:/home/temporal
     restart: unless-stopped
 
 volumes:

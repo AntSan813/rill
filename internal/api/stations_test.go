@@ -29,7 +29,7 @@ func actorRequest(t *testing.T, h http.Handler, actor, method, path string, body
 			t.Fatal(err)
 		}
 	}
-	r := httptest.NewRequest(method, path, bytes.NewReader(data))
+	r := httptest.NewRequest(method, "http://127.0.0.1:8768"+path, bytes.NewReader(data))
 	r.Header.Set("X-FinalFM-Listener", actor)
 	if body != nil {
 		r.Header.Set("Content-Type", "application/json")
@@ -168,7 +168,7 @@ func TestStationDirectoryOwnershipSharingAndVersionsWithoutProviders(t *testing.
 		t.Fatal("station reads/saves changed the public cast or called speech")
 	}
 	// The trusted Admin header is the explicit way to edit a system station.
-	r := httptest.NewRequest("PATCH", "/v1/channels/ai-tech", strings.NewReader(`{"settings_version":1,"description":"Public station, revised by Admin."}`))
+	r := httptest.NewRequest("PATCH", "http://127.0.0.1:8768/v1/channels/ai-tech", strings.NewReader(`{"settings_version":1,"description":"Public station, revised by Admin."}`))
 	r.Header.Set("Content-Type", "application/json")
 	r.Header.Set("X-FinalFM-Listener", "alice")
 	r.Header.Set("X-FinalFM-Admin", "true")
@@ -207,7 +207,7 @@ func TestPrivateStationsStayHiddenFromAdministrators(t *testing.T) {
 		if body != nil {
 			data, _ = json.Marshal(body)
 		}
-		r := httptest.NewRequest(method, path, bytes.NewReader(data))
+		r := httptest.NewRequest(method, "http://127.0.0.1:8768"+path, bytes.NewReader(data))
 		r.Header.Set("X-FinalFM-Listener", "operator")
 		r.Header.Set("X-FinalFM-Admin", "true")
 		if body != nil {

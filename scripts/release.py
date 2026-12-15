@@ -83,6 +83,18 @@ def recording_writer():
     return "opus" if policy[1] == "true" else "wav"
 
 
+def copy_licenses(stage):
+    project_license = ROOT / "LICENSE"
+    font_license = ROOT / "frontend/src/fonts/OFL.txt"
+    for source in (project_license, font_license):
+        if not source.is_file() or source.is_symlink():
+            raise SystemExit(f"Required license file is missing: {source.relative_to(ROOT)}")
+    shutil.copyfile(project_license, stage / "LICENSE")
+    licenses_dir = stage / "licenses"
+    licenses_dir.mkdir(exist_ok=True)
+    shutil.copyfile(font_license, licenses_dir / "OFL.txt")
+
+
 def build(stage, identity, pins, env):
     opus = opus_toolchain(env)
     writer = recording_writer()
@@ -105,6 +117,7 @@ def build(stage, identity, pins, env):
         if "INTERP" in headers or "(NEEDED)" in headers:
             raise SystemExit(f"Release binary unexpectedly requires a dynamic runtime: {name}")
     shutil.copytree(ROOT / "frontend/dist", stage / "web")
+    copy_licenses(stage)
     compiler = env["CC"]
     libc = Path(output([compiler, "-print-file-name=libc.a"]))
     libgcc = Path(output([compiler, "-print-libgcc-file-name"]))

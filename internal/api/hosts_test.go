@@ -96,7 +96,7 @@ func TestVoiceValidationAndCachedAuditionHaveNoEditorialSideEffects(t *testing.T
 	}
 	request(t, h, "POST", "/v1/channels/ai-tech/voice-auditions", body, 200)
 	request(t, h, "HEAD", audition.URL, nil, 200)
-	r := httptest.NewRequest("GET", audition.URL, nil)
+	r := httptest.NewRequest("GET", "http://127.0.0.1:8768"+audition.URL, nil)
 	r.Header.Set("Range", "bytes=0-43")
 	rangeResponse := httptest.NewRecorder()
 	h.ServeHTTP(rangeResponse, r)

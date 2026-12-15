@@ -27,7 +27,11 @@ func secureRequest(t *testing.T, h http.Handler, cookie *http.Cookie, method, pa
 			t.Fatal(err)
 		}
 	}
-	r := httptest.NewRequest(method, secureOrigin+path, bytes.NewReader(data))
+	target := secureOrigin + path
+	if cookie == nil && strings.HasPrefix(headers["Origin"], "http://localhost:") {
+		target = "http://127.0.0.1:8768" + path
+	}
+	r := httptest.NewRequest(method, target, bytes.NewReader(data))
 	if cookie != nil {
 		r.AddCookie(cookie)
 	}

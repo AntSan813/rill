@@ -2,6 +2,9 @@
   "name": "rill",
   "license": "MIT",
   "private": true,
+  "engines": {
+    "node": ">=22.22.0"
+  },
   "workspaces": [
     "frontend"
   ],

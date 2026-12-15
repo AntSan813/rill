@@ -52,6 +52,22 @@ class OpusBuildTests(unittest.TestCase):
                 with self.assertRaisesRegex(SystemExit, "explicit WriteOpusRecordings"):
                     release.recording_writer()
 
+    def test_copy_licenses_bundles_project_and_font_notices(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "src"
+            stage = Path(directory) / "stage"
+            stage.mkdir()
+            (root / "frontend/src/fonts").mkdir(parents=True)
+            (root / "LICENSE").write_text("MIT License\n")
+            (root / "frontend/src/fonts/OFL.txt").write_text("SIL Open Font License 1.1\n")
+            with patch.object(release, "ROOT", root):
+                release.copy_licenses(stage)
+                self.assertEqual((stage / "LICENSE").read_text(), "MIT License\n")
+                self.assertEqual((stage / "licenses/OFL.txt").read_text(), "SIL Open Font License 1.1\n")
+                (root / "frontend/src/fonts/OFL.txt").unlink()
+                with self.assertRaisesRegex(SystemExit, "Required license file is missing"):
+                    release.copy_licenses(stage)
+
 
 if __name__ == "__main__":
     unittest.main()

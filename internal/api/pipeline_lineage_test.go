@@ -32,7 +32,7 @@ func TestPipelineLineageAPIReadOnlyDetailsAndValidation(t *testing.T) {
 	beforeCounts, _ := s.Store.PipelineCounts(context.Background())
 	beforeEvents, _ := s.Store.Events(context.Background(), "", "", 200)
 	beforeUsage, _ := s.Store.UsageEvents(context.Background(), time.Time{}, "")
-	admin := map[string]string{"X-FinalFM-Admin": "true", "X-FinalFM-Listener": "lineage-admin"}
+	admin := map[string]string{"X-FinalFM-Admin": "true", "X-FinalFM-Listener": "lineage-admin", "Origin": "http://localhost:5173"}
 	response := secureRequest(t, h, nil, "GET", "/v1/admin/pipeline/lineage", nil, 200, admin)
 	var graph store.LineageGraph
 	if e = json.Unmarshal(response.Body.Bytes(), &graph); e != nil {

@@ -17,19 +17,22 @@ const (
 )
 
 type Config struct {
-	Enabled            bool
-	Address            string
-	Namespace          string
-	TaskQueue          string
-	APIKey             string
-	TLS                bool
-	ProductionDeadline time.Duration
+	Enabled              bool
+	Address              string
+	Namespace            string
+	TaskQueue            string
+	APIKey               string
+	TLS                  bool
+	AllowInsecurePrivate bool
+	ProductionDeadline   time.Duration
 	// WorkerStopTimeout is supplied by the application's shared drain bound.
 	WorkerStopTimeout time.Duration
 }
 
 // ConfigFromEnv validates local configuration without contacting Temporal.
-// Loopback self-hosted services may use plaintext; remote services require TLS.
+// Loopback self-hosted services may use plaintext; remote services require TLS
+// unless FINALFM_TEMPORAL_ALLOW_INSECURE_PRIVATE explicitly opts in for a
+// private-network/container endpoint without API keys.
 func ConfigFromEnv() (Config, error) {
 	cfg := Config{
 		Address:   strings.TrimSpace(os.Getenv("FINALFM_TEMPORAL_ADDRESS")),
@@ -39,6 +42,9 @@ func ConfigFromEnv() (Config, error) {
 	}
 	var err error
 	if cfg.Enabled, err = envBool("FINALFM_TEMPORAL_ENABLED", false); err != nil {
+		return Config{}, err
+	}
+	if cfg.AllowInsecurePrivate, err = envBool("FINALFM_TEMPORAL_ALLOW_INSECURE_PRIVATE", false); err != nil {
 		return Config{}, err
 	}
 	defaultTLS := cfg.APIKey != "" || (cfg.Address != "" && !loopbackAddress(cfg.Address))
@@ -104,8 +110,13 @@ func (c Config) Validate() error {
 	if strings.ContainsAny(c.APIKey, "\r\n") {
 		return errors.New("FINALFM_TEMPORAL_API_KEY must be one line")
 	}
-	if !c.TLS && (!loopbackAddress(c.Address) || c.APIKey != "") {
-		return errors.New("FINALFM_TEMPORAL_TLS must be enabled for remote services or API keys")
+	if !c.TLS {
+		if c.APIKey != "" {
+			return errors.New("FINALFM_TEMPORAL_TLS must be enabled for remote services or API keys")
+		}
+		if !loopbackAddress(c.Address) && !(c.AllowInsecurePrivate && privateNetworkAddress(c.Address)) {
+			return errors.New("FINALFM_TEMPORAL_TLS must be enabled for remote services or API keys")
+		}
 	}
 	return nil
 }
@@ -120,4 +131,25 @@ func loopbackAddress(address string) bool {
 	}
 	ip := net.ParseIP(host)
 	return ip != nil && ip.IsLoopback()
+}
+
+// privateNetworkAddress reports whether address targets loopback, an RFC 1918 /
+// ULA private IP literal, or an internal container/LAN hostname (single-label
+// service name such as "temporal", or *.internal / *.local).
+func privateNetworkAddress(address string) bool {
+	if loopbackAddress(address) {
+		return true
+	}
+	host, _, err := net.SplitHostPort(address)
+	if err != nil || host == "" {
+		return false
+	}
+	if ip := net.ParseIP(host); ip != nil {
+		return ip.IsPrivate()
+	}
+	trimmed := strings.ToLower(strings.TrimSuffix(host, "."))
+	if trimmed == "" {
+		return false
+	}
+	return !strings.Contains(trimmed, ".") || strings.HasSuffix(trimmed, ".internal") || strings.HasSuffix(trimmed, ".local")
 }

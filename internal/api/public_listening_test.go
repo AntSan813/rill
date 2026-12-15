@@ -325,7 +325,7 @@ func TestPublicListeningAdvertisingLocalModeNeverExposesNetworkPlacements(t *tes
 	if err != nil {
 		t.Fatal(err)
 	}
-	value := decodeListenerPolicy(t, secureRequest(t, h, nil, "GET", "/v1/public/ad-policy?effective_tier=free", nil, 200, map[string]string{"X-FinalFM-Admin": "true", "X-FinalFM-Listener": "local-browser"}))
+	value := decodeListenerPolicy(t, secureRequest(t, h, nil, "GET", "/v1/public/ad-policy?effective_tier=free", nil, 200, map[string]string{"X-FinalFM-Admin": "true", "X-FinalFM-Listener": "local-browser", "Origin": "http://localhost:5173"}))
 	if value.Revision != saved.Revision || value.Basis != saved.Basis || value.Enabled || value.EffectiveTier != nil || value.Google != nil || value.Interval != nil {
 		t.Fatal("trusted-local public policy exposed advertising placements or inferred a commercial plan", value)
 	}

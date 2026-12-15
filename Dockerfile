@@ -7,8 +7,9 @@ COPY package.json package-lock.json ./
 COPY frontend/package.json ./frontend/
 RUN npm ci
 COPY frontend ./frontend
+COPY scripts/release-vite.mjs ./scripts/release-vite.mjs
 COPY internal/api/public_content.json ./internal/api/public_content.json
-RUN npm run build
+RUN npm run typecheck && node scripts/release-vite.mjs
 
 # Stage 2: Compile Go binaries with CGO (SQLite3 + libopus)
 FROM golang:1.26-bookworm AS go-builder
@@ -38,6 +39,8 @@ WORKDIR /app
 COPY --from=go-builder /out/rill /usr/local/bin/rill
 COPY --from=go-builder /out/rill-access /usr/local/bin/rill-access
 COPY --from=frontend-builder /src/frontend/dist /app/web
+COPY LICENSE /app/LICENSE
+COPY frontend/src/fonts/OFL.txt /app/licenses/OFL.txt
 RUN mkdir -p /data && chown -R rill:rill /app /data
 
 USER rill
@@ -48,7 +51,7 @@ ENV FINALFM_TEXT_PROVIDER=auto \
     FINALFM_SPEECH_PROVIDER=auto
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-  CMD ["/bin/sh", "-c", "exec 3<>/dev/tcp/127.0.0.1/8768 && printf 'GET /health HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n' >&3 && grep -q '\"ok\"' <&3"]
+  CMD ["/usr/local/bin/rill", "-healthcheck"]
 
 ENTRYPOINT ["/usr/local/bin/rill"]
-CMD ["-addr", "0.0.0.0:8768", "-data", "/data", "-web", "/app/web", "-env", ""]
+CMD ["-addr", "0.0.0.0:8768", "-data", "/data", "-web", "/app/web", "-env", "", "-production-controls"]

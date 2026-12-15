@@ -27,7 +27,7 @@ func TestProviderMetadataSavesShareOneRevision(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		r := httptest.NewRequest(http.MethodPut, modelSettingsPath+"/providers/custom", bytes.NewReader(raw))
+		r := httptest.NewRequest(http.MethodPut, "http://127.0.0.1:8768"+modelSettingsPath+"/providers/custom", bytes.NewReader(raw))
 		r.Header.Set("Content-Type", "application/json")
 		r.Header.Set("X-FinalFM-Admin", "true")
 		r.Header.Set("Origin", "http://localhost:5173")

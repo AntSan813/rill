@@ -49,7 +49,7 @@ func TestFeedbackCurrentContextNeverCopiesProviderErrorOrPrivateScript(t *testin
 	s := &Server{Store: db, Producer: &editorial.Producer{Store: db, Channel: channel}, Now: func() time.Time { return at.Add(time.Hour) }}
 	// Legacy worker diagnostics cannot describe current listener-owned jobs.
 	s.news = NewsStatus{ProductionError: "RAW PROVIDER ERROR request_secret=NEVER_COPY_THIS connector=https://private.example", Producing: true, ProductionRetryAt: at.Add(2 * time.Hour)}
-	r := httptest.NewRequest("GET", "/v1/admin/feedback/"+receipt.ID, nil)
+	r := httptest.NewRequest("GET", "http://127.0.0.1:8768/v1/admin/feedback/"+receipt.ID, nil)
 	r.Header.Set("X-FinalFM-Admin", "true")
 	w := httptest.NewRecorder()
 	s.Handler().ServeHTTP(w, r)

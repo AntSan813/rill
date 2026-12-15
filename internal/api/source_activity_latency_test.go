@@ -124,7 +124,7 @@ func TestSourceActivityLatencyFixture(t *testing.T) {
 	handler := s.Handler()
 	latencies := make([]time.Duration, 0, samples)
 	for i := 0; i < warmups+samples; i++ {
-		request := httptest.NewRequest(http.MethodGet, "/v1/sources/activity", nil)
+		request := httptest.NewRequest(http.MethodGet, "http://127.0.0.1:8768/v1/sources/activity", nil)
 		request.Header.Set("X-FinalFM-Listener", "fixture-owner")
 		response := httptest.NewRecorder()
 		start := time.Now()

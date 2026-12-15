@@ -35,6 +35,7 @@ func TestSourceCaptureStatsShowRecentActualAttemptsAndRequireAdministrator(t *te
 			t.Fatal(err)
 		}
 	}
+	s.AllowedOrigins = append(s.AllowedOrigins, secureOrigin)
 	w := secureRequest(t, h, nil, "GET", "/v1/admin/sources/capture-stats", nil, 200, articleAdminHeaders)
 	var response struct {
 		From, To time.Time
@@ -75,6 +76,7 @@ func TestSourceCaptureStatsShowRecentActualAttemptsAndRequireAdministrator(t *te
 
 func TestSourceCaptureStatsCachesForThirtySecondsAndRechecksAuthorization(t *testing.T) {
 	s, h := setup(t, providers.DisabledSpeech{})
+	s.AllowedOrigins = append(s.AllowedOrigins, secureOrigin)
 	clock := now
 	s.Now = func() time.Time { return clock }
 	path := "/v1/admin/sources/capture-stats"
@@ -98,6 +100,7 @@ func TestSourceCaptureStatsCachesForThirtySecondsAndRechecksAuthorization(t *tes
 
 func TestSourceCaptureStatsCacheKeepsActorsSeparate(t *testing.T) {
 	s, h := setup(t, providers.DisabledSpeech{})
+	s.AllowedOrigins = append(s.AllowedOrigins, secureOrigin)
 	alice := saveArticleSource(t, s.Store, "Alice statistics fixture", "alice.example", "alice", "public", nil)
 	bob := saveArticleSource(t, s.Store, "Bob statistics fixture", "bob.example", "bob", "public", nil)
 	for _, actor := range []string{"alice", "bob", "alice"} {

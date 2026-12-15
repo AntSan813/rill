@@ -140,7 +140,7 @@ func transitionAwait[T any](t *testing.T, channel <-chan T) T {
 func asyncTransition(h http.Handler, ctx context.Context, actor, path string) <-chan *httptest.ResponseRecorder {
 	result := make(chan *httptest.ResponseRecorder, 1)
 	go func() {
-		r := httptest.NewRequest(http.MethodPost, path, strings.NewReader("{}")).WithContext(ctx)
+		r := httptest.NewRequest(http.MethodPost, "http://127.0.0.1:8768"+path, strings.NewReader("{}")).WithContext(ctx)
 		r.Header.Set("Content-Type", "application/json")
 		r.Header.Set("X-FinalFM-Listener", actor)
 		w := httptest.NewRecorder()

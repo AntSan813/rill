@@ -8,7 +8,9 @@ import (
 	"io"
 	"log/slog"
 	"mime"
+	"net"
 	"net/http"
+	"net/url"
 	"os"
 	"path"
 	"path/filepath"
@@ -38,6 +40,7 @@ type Server struct {
 	DynamicSources               bool
 	Connectors                   acquisition.Registry
 	AllowedOrigins               []string
+	AllowedHosts                 []string
 	Now                          func() time.Time
 	Logger                       *slog.Logger
 	WebDir                       string
@@ -239,6 +242,10 @@ func (s *Server) Handler() http.Handler {
 		if strings.HasPrefix(r.URL.Path, "/v1/") {
 			w.Header().Set("Cache-Control", "private, no-store")
 		}
+		if s.Auth == nil && !auth.IsOperator(r.Context()) && !s.validLocalHost(r.Host) {
+			apiError(w, 403, "host_not_allowed", "This host is not allowed")
+			return
+		}
 		origin := r.Header.Get("Origin")
 		if origin != "" && !auth.IsOperator(r.Context()) {
 			allowed := s.Auth != nil && s.Auth.ValidOrigin(r)
@@ -272,6 +279,74 @@ func (s *Server) Handler() http.Handler {
 		protected.ServeHTTP(w, r)
 	})
 	return s.observeRequests(mux, s.operatorAccess(transport))
+}
+
+func splitHostHeader(raw string) (host, port string, ok bool) {
+	raw = strings.TrimSpace(raw)
+	if raw == "" || strings.ContainsAny(raw, " \t\r\n/@?\\") {
+		return "", "", false
+	}
+	if strings.HasPrefix(raw, "[") {
+		if strings.HasSuffix(raw, "]") {
+			inner := raw[1 : len(raw)-1]
+			if net.ParseIP(inner) == nil {
+				return "", "", false
+			}
+			return inner, "", true
+		}
+		h, p, err := net.SplitHostPort(raw)
+		if err != nil || net.ParseIP(h) == nil || !validPortNumber(p) {
+			return "", "", false
+		}
+		return h, p, true
+	}
+	if strings.Contains(raw, ":") {
+		h, p, err := net.SplitHostPort(raw)
+		if err != nil || h == "" || !validPortNumber(p) {
+			return "", "", false
+		}
+		return h, p, true
+	}
+	return raw, "", true
+}
+
+func validPortNumber(p string) bool {
+	n, err := strconv.Atoi(p)
+	return err == nil && n >= 1 && n <= 65535
+}
+
+// validLocalHost blocks DNS-rebinding Host headers on unauthenticated local-mode
+// requests (including same-origin GETs that omit an Origin header).
+func (s *Server) validLocalHost(raw string) bool {
+	host, port, ok := splitHostHeader(raw)
+	if !ok {
+		return false
+	}
+	if strings.EqualFold(host, "localhost") {
+		return true
+	}
+	if ip := net.ParseIP(host); ip != nil && ip.IsLoopback() {
+		return true
+	}
+	for _, allowed := range s.AllowedHosts {
+		ah, ap, aok := splitHostHeader(allowed)
+		if !aok {
+			continue
+		}
+		if strings.EqualFold(host, ah) && (ap == "" || ap == port) {
+			return true
+		}
+	}
+	for _, origin := range s.AllowedOrigins {
+		u, err := url.Parse(strings.TrimSpace(origin))
+		if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Hostname() == "" {
+			continue
+		}
+		if strings.EqualFold(host, u.Hostname()) {
+			return true
+		}
+	}
+	return false
 }
 func writeJSON(w http.ResponseWriter, status int, value any) {
 	w.Header().Set("Content-Type", "application/json")

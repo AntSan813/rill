@@ -162,7 +162,7 @@ func TestSegmentVoiceMapDescribesTheSavedRecordingWithoutVoicingIt(t *testing.T)
 	if provider.calls.Load() != 1 || w.Header().Get("ETag") == "" {
 		t.Fatal("the voice map voiced again or lost its recording identity")
 	}
-	r := httptest.NewRequest("GET", mapPath, nil)
+	r := httptest.NewRequest("GET", "http://127.0.0.1:8768"+mapPath, nil)
 	r.Header.Set("If-None-Match", w.Header().Get("ETag"))
 	cached := httptest.NewRecorder()
 	handler.ServeHTTP(cached, r)

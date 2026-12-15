@@ -54,7 +54,7 @@ func request(t *testing.T, h http.Handler, method, path string, body any, status
 			t.Fatal(err)
 		}
 	}
-	r := httptest.NewRequest(method, path, bytes.NewReader(data))
+	r := httptest.NewRequest(method, "http://127.0.0.1:8768"+path, bytes.NewReader(data))
 	if body != nil {
 		r.Header.Set("Content-Type", "application/json")
 	}
@@ -152,14 +152,14 @@ func TestAudioIsExplicitCachedAndSeekable(t *testing.T) {
 	if w.Header().Get("Content-Type") != expectedRecordingContentType(24000) || !expectedRecordingContainer(w.Body.Bytes(), 24000) {
 		t.Fatal("audio endpoint has the wrong recording format")
 	}
-	r := httptest.NewRequest("GET", path, nil)
+	r := httptest.NewRequest("GET", "http://127.0.0.1:8768"+path, nil)
 	r.Header.Set("Range", "bytes=0-43")
 	partial := httptest.NewRecorder()
 	h.ServeHTTP(partial, r)
 	if partial.Code != 206 || partial.Body.Len() != 44 || partial.Header().Get("Content-Range") == "" {
 		t.Fatal("audio seeking failed")
 	}
-	r = httptest.NewRequest("GET", path, nil)
+	r = httptest.NewRequest("GET", "http://127.0.0.1:8768"+path, nil)
 	r.Header.Set("If-None-Match", w.Header().Get("ETag"))
 	cached := httptest.NewRecorder()
 	h.ServeHTTP(cached, r)
@@ -177,7 +177,7 @@ func TestBadRequestsAndBrowserOrigins(t *testing.T) {
 	request(t, h, "POST", "/v1/channels/ai-tech/produce", map[string]int{"unknown": 1}, 400)
 	request(t, h, "POST", "/v1/sources/import", map[string]any{"articles": []any{}}, 400)
 	for _, body := range []string{`{`, `{} {}`, `{"count":"five"}`} {
-		r := httptest.NewRequest("POST", "/v1/channels/ai-tech/produce", bytes.NewBufferString(body))
+		r := httptest.NewRequest("POST", "http://127.0.0.1:8768/v1/channels/ai-tech/produce", bytes.NewBufferString(body))
 		r.Header.Set("Content-Type", "application/json")
 		w := httptest.NewRecorder()
 		h.ServeHTTP(w, r)
@@ -187,7 +187,7 @@ func TestBadRequestsAndBrowserOrigins(t *testing.T) {
 	}
 	request(t, h, "POST", "/v1/sources/refresh", nil, 415)
 	for _, origin := range []string{"http://localhost:5173", "https://untrusted.example"} {
-		r := httptest.NewRequest("POST", "/v1/sources/refresh", bytes.NewBufferString(`{}`))
+		r := httptest.NewRequest("POST", "http://127.0.0.1:8768/v1/sources/refresh", bytes.NewBufferString(`{}`))
 		r.Header.Set("Origin", origin)
 		r.Header.Set("Content-Type", "application/json")
 		if origin == "http://localhost:5173" {

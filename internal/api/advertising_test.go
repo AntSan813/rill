@@ -296,7 +296,7 @@ func TestAdvertisingAPIUnseededReadsNeverCreateSettings(t *testing.T) {
 	if _, err := fixtureSQL.ExecContext(ctx, "DELETE FROM system_settings WHERE key=?", store.AdvertisingSetting); err != nil {
 		t.Fatal(err)
 	}
-	server := &api.Server{Store: db, Now: func() time.Time { return now }}
+	server := &api.Server{Store: db, AllowedOrigins: []string{secureOrigin}, Now: func() time.Time { return now }}
 	handler := server.Handler()
 	admin := map[string]string{"X-FinalFM-Admin": "true"}
 	for _, path := range []string{"/v1/admin/settings/advertising", "/v1/listeners/local-browser/ad-policy"} {

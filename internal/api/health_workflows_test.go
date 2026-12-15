@@ -26,7 +26,7 @@ func (healthWorkflowRuntime) Execute(context.Context, string, string, any) (clie
 }
 
 func healthRequest(handler http.Handler, peer string, headers map[string]string) *httptest.ResponseRecorder {
-	r := httptest.NewRequest(http.MethodGet, "/health/workflows", nil)
+	r := httptest.NewRequest(http.MethodGet, "http://127.0.0.1:8768/health/workflows", nil)
 	r.RemoteAddr = peer
 	for name, value := range headers {
 		r.Header.Set(name, value)

@@ -77,7 +77,7 @@ func TestListenerPreferencesPartialSavesAndActorMatching(t *testing.T) {
 		}
 		request(t, h, "PATCH", "/v1/listeners/alice/preferences", body, status)
 	}
-	r := httptest.NewRequest(http.MethodGet, "/v1/listeners/alice/preferences", nil)
+	r := httptest.NewRequest(http.MethodGet, "http://127.0.0.1:8768/v1/listeners/alice/preferences", nil)
 	r.Header.Set("X-FinalFM-Listener", "bob")
 	w = httptest.NewRecorder()
 	h.ServeHTTP(w, r)

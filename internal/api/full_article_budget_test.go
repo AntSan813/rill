@@ -67,7 +67,7 @@ func TestFullArticleRefreshDoesNotHoldFeedSlotsDuringCapture(t *testing.T) {
 	requestCtx, cancel := context.WithTimeout(ctx, 5*time.Second)
 	defer cancel()
 	go func() {
-		r := httptest.NewRequest("POST", "/v1/sources/refresh", strings.NewReader("{}"))
+		r := httptest.NewRequest("POST", "http://127.0.0.1:8768/v1/sources/refresh", strings.NewReader("{}"))
 		r = r.WithContext(requestCtx)
 		r.Header.Set("Content-Type", "application/json")
 		w := httptest.NewRecorder()
