@@ -159,7 +159,7 @@ func TestStoryMatchingRealPairsScriptedPlumbing(t *testing.T) {
 
 func TestStoryMatchingPublisherSeriesInOneAtomicBatch(t *testing.T) {
 	fixture := readMatchingFixture(t)
-	for _, name := range []string{"google_health_launch_2026-10-12", "world_teachers_day_2026-10-05", "amazon_data_center_nda_series", "white_house_super_intelligence_event"} {
+	for _, name := range []string{"helios_wellness_launch_2026-10-12", "educators_showcase_2026-10-05", "meridian_datacenter_nda_series", "capitol_summit_accord_series"} {
 		t.Run(name, func(t *testing.T) {
 			db, _ := matchingDatabase(t)
 			group := fixture.Groups[name]
